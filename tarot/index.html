@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タロット占い ― 猫タロット</title>
+<meta name="description" content="22匹の猫が占うタロット。今日の1枚と、過去・現在・未来の3枚引き。">
+<link rel="stylesheet" href="../css/style.css?v=14">
+</head>
+<body data-root="../" data-page="tarot">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+<canvas id="sparks" class="sparks" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../">猫タロット</a>
+  <nav class="site-nav" aria-label="サイトのメニュー">
+    <a href="../tarot/" data-page="tarot">占う</a>
+    <a href="../reading/" data-page="reading">本格占い</a>
+    <a href="../cats/" data-page="cats">猫たち</a>
+    <a href="../stamps/" data-page="stamps">スタンプ</a>
+  </nav>
+</header>
+
+<main>
+  <section id="fortune" class="section">
+    <h1 class="page-title"><span class="h-en">Fortune</span>タロット占い</h1>
+    <p class="section-lead">知りたいことを心に思いうかべてから、カードを引いてね。</p>
+
+    <div class="modes" role="tablist" aria-label="占いの形式">
+      <button class="mode is-active" role="tab" aria-selected="true" data-mode="1">
+        <b>今日の1枚</b><small>いまのきみへ</small>
+      </button>
+      <button class="mode" role="tab" aria-selected="false" data-mode="3">
+        <b>過去・現在・未来</b><small>3枚で流れを読む</small>
+      </button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="slots" id="slots" aria-live="polite"></div>
+      <div class="deck" id="deck" aria-hidden="true"></div>
+      <div class="fan" id="fan" role="group" aria-label="伏せたカード"></div>
+    </div>
+    <p class="hint" id="hint"></p>
+
+    <div class="actions">
+      <button class="btn" id="drawBtn">カードを混ぜる</button>
+    </div>
+
+    <div class="readings" id="readings"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>またいつでも、猫たちに会いにきてね。</p>
+  <p class="note">占いの結果は、日々を楽しむためのヒントです。</p>
+  <p class="note"><a href="../privacy/">プライバシーについて</a></p>
+</footer>
+
+<script src="../js/common.js?v=14"></script>
+<script src="../js/cards.js?v=14"></script>
+<script src="../js/tarot.js?v=14"></script>
+</body>
+</html>

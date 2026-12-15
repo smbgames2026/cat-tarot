@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LINEスタンプ ― 猫タロット</title>
+<meta name="description" content="猫タロットの猫たちが、毎日使えるひと言のLINEスタンプになりました。金と紺のアールヌーヴォー調、24個入り。">
+<link rel="stylesheet" href="../css/style.css?v=14">
+</head>
+<body data-root="../" data-page="stamps">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../">猫タロット</a>
+  <nav class="site-nav" aria-label="サイトのメニュー">
+    <a href="../tarot/" data-page="tarot">占う</a>
+    <a href="../reading/" data-page="reading">本格占い</a>
+    <a href="../cats/" data-page="cats">猫たち</a>
+    <a href="../stamps/" data-page="stamps">スタンプ</a>
+  </nav>
+</header>
+
+<main>
+  <section class="section">
+    <h1 class="page-title"><span class="h-en">LINE Stickers</span>LINEスタンプ</h1>
+    <div class="stamp-hero">
+      <img src="../img/stamps/main.webp" alt="猫タロットのスタンプ（メイン画像）" width="200" height="200">
+      <div>
+        <p class="stamp-title">猫タロット アールヌーヴォー</p>
+        <p>旅に出た銀色の猫と、仲間の猫たちがタロットの大アルカナを演じる、金と紺のスタンプ。<br>
+          「おはよう」「ありがとう」「了解」など、毎日使えるひと言が24個。</p>
+        <div data-stamp-buy></div>
+      </div>
+    </div>
+    <div class="stamp-grid" id="stampGrid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>またいつでも、猫たちに会いにきてね。</p>
+  <p class="note">占いの結果は、日々を楽しむためのヒントです。</p>
+  <p class="note"><a href="../privacy/">プライバシーについて</a></p>
+</footer>
+
+<script src="../js/common.js?v=14"></script>
+<script src="../js/cards.js?v=14"></script>
+<script>
+  // スタンプ一覧（1〜22 はカード 0〜XXI、23 は裏面、24 は逆位置）
+  (function () {
+    var S = window.Site, C = window.CARDS;
+    var extra = [{ name: "裏面", say: "よろしく" }, { name: "逆位置", say: "ごめん！" }];
+    var html = "";
+    for (var n = 1; n <= 24; n++) {
+      var c = n <= 22 ? C[n - 1] : extra[n - 23];
+      html += '<figure class="stamp"><img src="' + S.stampImg(n) + '" alt="' + S.esc(c.say) + '（' + c.name + '）" loading="lazy">' +
+        "<figcaption>" + c.name + "</figcaption></figure>";
+    }
+    document.getElementById("stampGrid").innerHTML = html;
+  })();
+</script>
+</body>
+</html>

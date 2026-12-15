@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>猫たちの紹介 ― 猫タロット</title>
+<meta name="description" content="猫タロットの22匹の猫たちのプロフィール。">
+<link rel="stylesheet" href="../css/style.css?v=14">
+</head>
+<body data-root="../" data-page="cats">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../">猫タロット</a>
+  <nav class="site-nav" aria-label="サイトのメニュー">
+    <a href="../tarot/" data-page="tarot">占う</a>
+    <a href="../reading/" data-page="reading">本格占い</a>
+    <a href="../cats/" data-page="cats">猫たち</a>
+    <a href="../stamps/" data-page="stamps">スタンプ</a>
+  </nav>
+</header>
+
+<main>
+  <section id="cast" class="section">
+    <h1 class="page-title"><span class="h-en">Characters</span>猫たちの紹介</h1>
+    <p class="section-lead">愚者の猫は旅に出て、21匹の猫たちに出会う。最後の「世界」で旅はひとまわり。<br>カードをタップすると、くわしい紹介が開くよ。</p>
+    <div class="cast-grid" id="castGrid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>またいつでも、猫たちに会いにきてね。</p>
+  <p class="note">占いの結果は、日々を楽しむためのヒントです。</p>
+  <p class="note"><a href="../privacy/">プライバシーについて</a></p>
+</footer>
+
+<dialog class="profile" id="profile">
+  <form method="dialog"><button class="close" aria-label="閉じる">×</button></form>
+  <div class="profile-body" id="profileBody"></div>
+</dialog>
+
+<script src="../js/common.js?v=14"></script>
+<script src="../js/cards.js?v=14"></script>
+<script src="../js/cats.js?v=14"></script>
+</body>
+</html>
