@@ -690,3 +690,23 @@ button { font: inherit; color: inherit; }
 .share-btn:hover { background: rgba(222, 184, 110, .15); }
 .share-x { background: #0f1419; border-color: #3a3f45; }
 .share-line { background: #06c755; border-color: #06c755; color: #fff; }
+
+/* ---- くわしい読み ---- */
+.r-posline { margin: 12px 0 0; padding-left: 10px; border-left: 3px solid var(--gold); font-size: 15px; color: var(--gold-hi); }
+.r-detail { margin: 14px 0 6px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 15px; }
+.r-detail dt { font-family: var(--display); color: var(--gold); white-space: nowrap; }
+.r-detail dd { margin: 0; }
+.r-lucky { color: var(--gold-hi); }
+.r-more { margin-top: 10px; }
+.r-more summary { cursor: pointer; font-family: var(--display); color: var(--gold); font-size: 14px; }
+.r-more[open] summary { margin-bottom: 4px; }
+.mini-summary {
+  order: 97; padding: 16px 20px; border-radius: 14px; border: 1px solid var(--gold);
+  background: linear-gradient(180deg, rgba(36, 48, 85, .9), rgba(20, 28, 50, .9));
+}
+.mini-summary h3 { margin: 0 0 6px; text-align: center; font-family: var(--display); color: var(--gold); font-size: 19px; }
+.mini-summary p, .summary p { margin: 8px 0; }
+@media (max-width: 560px) {
+  .r-detail { grid-template-columns: 1fr; gap: 2px; }
+  .r-detail dd { margin-bottom: 6px; }
+}

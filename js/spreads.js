@@ -14,29 +14,29 @@ window.SPREADS = [
     id: "celtic", name: "ケルト十字", count: 10, ar: "1 / .95", cw: 12,
     lead: "10枚で、悩みの根っこから行く先までをじっくり読む",
     pos: [
-      { label: "現状", note: "いまの状況", x: 32, y: 50 },
-      { label: "障害", note: "立ちはだかっているもの", x: 32, y: 50, rot: 90 },
-      { label: "顕在意識", note: "頭で考えていること・目標", x: 32, y: 15 },
-      { label: "潜在意識", note: "心の奥にある本当の気持ち", x: 32, y: 85 },
-      { label: "過去", note: "ここまでの流れ", x: 10, y: 50 },
-      { label: "近い未来", note: "これから起きそうなこと", x: 54, y: 50 },
-      { label: "本人", note: "きみの立場・姿勢", x: 84, y: 87 },
-      { label: "周囲", note: "まわりの人や環境", x: 84, y: 62 },
-      { label: "願いと不安", note: "望んでいること・おそれていること", x: 84, y: 37 },
-      { label: "最終結果", note: "このまま進んだ先", x: 84, y: 12 }
+      { label: "現状", note: "いまの状況", x: 32, y: 50, type: "present" },
+      { label: "障害", note: "立ちはだかっているもの", x: 32, y: 50, rot: 90, type: "obstacle" },
+      { label: "顕在意識", note: "頭で考えていること・目標", x: 32, y: 15, type: "mind" },
+      { label: "潜在意識", note: "心の奥にある本当の気持ち", x: 32, y: 85, type: "heart" },
+      { label: "過去", note: "ここまでの流れ", x: 10, y: 50, type: "past" },
+      { label: "近い未来", note: "これから起きそうなこと", x: 54, y: 50, type: "future" },
+      { label: "本人", note: "きみの立場・姿勢", x: 84, y: 87, type: "present" },
+      { label: "周囲", note: "まわりの人や環境", x: 84, y: 62, type: "others" },
+      { label: "願いと不安", note: "望んでいること・おそれていること", x: 84, y: 37, type: "heart" },
+      { label: "最終結果", note: "このまま進んだ先", x: 84, y: 12, type: "outcome" }
     ]
   },
   {
     id: "hexagram", name: "ヘキサグラム", count: 7, ar: "1 / 1.12", cw: 13,
     lead: "六芒星の形で、相手との関係や気持ちのゆくえを読む",
     pos: [
-      { label: "過去", note: "ふたり（または状況）のこれまで", x: 50, y: 10 },
-      { label: "現在", note: "いまの状態", x: 82, y: 66 },
-      { label: "未来", note: "これからの流れ", x: 18, y: 66 },
-      { label: "対策", note: "どうすればいいか", x: 50, y: 90 },
-      { label: "相手・周囲", note: "相手やまわりの気持ち", x: 82, y: 34 },
-      { label: "本人の気持ち", note: "きみの本当の気持ち", x: 18, y: 34 },
-      { label: "最終結果", note: "このまま進んだ先", x: 50, y: 50 }
+      { label: "過去", note: "ふたり（または状況）のこれまで", x: 50, y: 10, type: "past" },
+      { label: "現在", note: "いまの状態", x: 82, y: 66, type: "present" },
+      { label: "未来", note: "これからの流れ", x: 18, y: 66, type: "future" },
+      { label: "対策", note: "どうすればいいか", x: 50, y: 90, type: "advice" },
+      { label: "相手・周囲", note: "相手やまわりの気持ち", x: 82, y: 34, type: "others" },
+      { label: "本人の気持ち", note: "きみの本当の気持ち", x: 18, y: 34, type: "heart" },
+      { label: "最終結果", note: "このまま進んだ先", x: 50, y: 50, type: "outcome" }
     ]
   },
   {
@@ -61,11 +61,11 @@ window.SPREADS = [
     id: "choice", name: "二択", count: 5, ar: "1 / .82", cw: 14, choice: true,
     lead: "AとBで迷ったときに、それぞれの先をくらべる",
     pos: [
-      { label: "現状", note: "いまのきみ", x: 50, y: 80 },
-      { label: "Aの近い未来", note: "Aを選んだときの流れ", x: 22, y: 50 },
-      { label: "Bの近い未来", note: "Bを選んだときの流れ", x: 78, y: 50 },
-      { label: "Aの結果", note: "Aを選んだ先", x: 22, y: 18 },
-      { label: "Bの結果", note: "Bを選んだ先", x: 78, y: 18 }
+      { label: "現状", note: "いまのきみ", x: 50, y: 80, type: "present" },
+      { label: "Aの近い未来", note: "Aを選んだときの流れ", x: 22, y: 50, type: "future" },
+      { label: "Bの近い未来", note: "Bを選んだときの流れ", x: 78, y: 50, type: "future" },
+      { label: "Aの結果", note: "Aを選んだ先", x: 22, y: 18, type: "outcome" },
+      { label: "Bの結果", note: "Bを選んだ先", x: 78, y: 18, type: "outcome" }
     ]
   }
 ];
@@ -75,6 +75,8 @@ window.SPREADS = [
   var h = window.SPREADS[2];
   h.pos.forEach(function (p, k) {
     var a = (195 + 30 * k) * Math.PI / 180;
+    p.type = "house";
+    p.area = p.label.replace(/^第\d+ハウス /, "");
     p.x = 50 + 40 * Math.cos(a);
     p.y = 50 - 40 * Math.sin(a);
   });

@@ -1,7 +1,7 @@
 // 本格占いのページ（reading/）: テーマと並べ方を選ぶ → 混ぜる → 扇から必要な枚数を選ぶ → 盤の上でめくる → 1枚ずつの読み＋全体のまとめ
 (function () {
   "use strict";
-  var S = window.Site, CARDS = window.CARDS, THEMES = window.THEMES, SPREADS = window.SPREADS;
+  var S = window.Site, R = window.Reading, CARDS = window.CARDS, THEMES = window.THEMES, SPREADS = window.SPREADS;
   var ASTRO = window.ASTRO, LINES = window.THEME_LINES;
   var reduce = S.reduce, $ = S.$, cardImg = S.cardImg, esc = S.esc, wait = S.wait, burst = S.burst, BACK = S.BACK;
 
@@ -202,10 +202,12 @@
       '<div><p class="r-no">' + c.no + " · " + c.en + "</p><h3>" + c.name +
       '<span class="badge' + (d.rev ? " rev" : "") + '">' + (d.rev ? "逆位置" : "正位置") + "</span></h3>" +
       '<p class="r-key">' + m.key + "</p></div></div>" +
+      R.posLine(p.type, c, d.rev, p.area) +
       themeLine(d) +
       '<p class="r-text">' + m.text + "</p>" +
-      '<p class="r-astro">対応する星：' + ASTRO[d.i] + "</p>" +
-      '<p class="r-cat">— ' + c.cat + "より</p>";
+      '<p class="r-cat">— ' + c.cat + "より</p>" +
+      R.detailHTML(d.i, d.rev, false) +
+      '<p class="r-astro">対応する星：' + ASTRO[d.i] + "（" + R.element(d.i) + "）</p>";
     readings.appendChild(el);
   }
 
@@ -243,6 +245,9 @@
         "どちらも一長一短。最後はきみが「楽しそう」と思えるほうを選んで。") + "</p>");
       last = a >= b ? 3 : 4;
     }
+    if (spread.id === "celtic") out.push(R.flowSummary(picks[4], picks[9], "過去", "最終結果"));
+    if (spread.id === "hexagram") out.push(R.flowSummary(picks[0], picks[6], "過去", "最終結果"));
+    out.push(R.elementSummary(picks));
     var heroes = picks.filter(function (d) { return CARDS[d.i].hero; });
     if (heroes.length) out.push("<p>主役の猫が顔を出したよ。旅の" + (heroes.some(function (d) { return d.i === 0; }) ? "はじまり" : "ひと区切り") + "が近いのかも。</p>");
     if (theme.id !== "all") out.push("<p>" + theme.label + "については、" + LINES[picks[last].i][theme.id][picks[last].rev ? 1 : 0] + "</p>");

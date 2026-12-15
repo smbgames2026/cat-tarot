@@ -203,7 +203,7 @@ window.CARDS = [
 
 // 3枚引きの位置
 window.SPREAD = [
-  { label: "過去", note: "これまでのきみ" },
-  { label: "現在", note: "いまのきみ" },
-  { label: "未来", note: "これからのきみ" }
+  { label: "過去", note: "これまでのきみ", type: "past" },
+  { label: "現在", note: "いまのきみ", type: "present" },
+  { label: "未来", note: "これからのきみ", type: "future" }
 ];

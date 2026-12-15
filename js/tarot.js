@@ -1,7 +1,7 @@
 // タロット占いのページ（tarot/）
 (function () {
   "use strict";
-  var S = window.Site, CARDS = window.CARDS;
+  var S = window.Site, CARDS = window.CARDS, R = window.Reading;
   var reduce = S.reduce, $ = S.$, cardImg = S.cardImg, esc = S.esc;
   var SPREAD = window.SPREAD, BACK = S.BACK, wait = S.wait, burst = S.burst;
   var stage = $("stage"), slots = $("slots"), deckEl = $("deck"), fan = $("fan");
@@ -118,6 +118,11 @@
       drawBtn.textContent = "もう一度占う";
       setTimeout(function () {
         drawBtn.hidden = false;
+        if (mode === 3) {   // 3枚引きの小さなまとめ（流れと四元素）
+          readings.insertAdjacentHTML("beforeend", '<div class="mini-summary"><h3>3枚のまとめ</h3>' +
+            R.flowSummary(picks[0], picks[2], "過去", "未来") + R.elementSummary(picks) + "</div>");
+          readings.lastElementChild.style.order = 97;
+        }
         readings.insertAdjacentHTML("beforeend", S.shareBlock(shareText()));
         readings.lastElementChild.style.order = 98;
         readings.insertAdjacentHTML("beforeend", S.stampPromo(picks.map(function (x) { return x.i; })));
@@ -149,8 +154,10 @@
       '<div><p class="r-no">' + c.no + " · " + c.en + "</p><h3>" + c.name +
       '<span class="badge' + (d.rev ? " rev" : "") + '">' + (d.rev ? "逆位置" : "正位置") + "</span></h3>" +
       '<p class="r-key">' + m.key + "</p></div></div>" +
+      (mode === 3 ? R.posLine(SPREAD[p].type, c, d.rev) : "") +
       '<p class="r-text">' + m.text + "</p>" +
-      '<p class="r-cat">— ' + c.cat + "より</p>";
+      '<p class="r-cat">— ' + c.cat + "より</p>" +
+      R.detailHTML(d.i, d.rev, mode === 1);
     readings.appendChild(el);
     if (mode === 1 || picks.every(function (x) { return x.open; })) {
       setTimeout(function () { el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }); }, 60);
