@@ -187,7 +187,7 @@
     $: $,
     burst: burst,
     cardImg: function (i) { return root + "img/cards/" + String(i).padStart(2, "0") + ".webp"; },
-    BACK: root + "img/cards/back.webp?v=4",
+    BACK: root + "img/cards/back.webp?v=6",
     esc: function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); },
     wait: function (ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
   };
