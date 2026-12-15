@@ -676,3 +676,17 @@ button { font: inherit; color: inherit; }
 .doc ul { padding-left: 1.3em; }
 .doc a, .footer a { color: var(--gold); }
 .doc-date { text-align: right; opacity: .7; font-size: 14px; margin-top: 30px; }
+
+/* ---- 結果のシェア ---- */
+.share { order: 98; text-align: center; padding: 14px 10px 4px; }
+.summary .share { margin-top: 18px; border-top: 1px solid rgba(222, 184, 110, .25); }
+.share-lead { margin: 0 0 8px; font-family: var(--display); color: var(--gold); font-size: 15px; }
+.share-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.share-btn {
+  display: inline-block; font-family: var(--display); font-size: 14px; text-decoration: none; cursor: pointer;
+  padding: 7px 16px; border-radius: 999px; color: var(--cream);
+  border: 1px solid rgba(222, 184, 110, .5); background: rgba(27, 37, 66, .8);
+}
+.share-btn:hover { background: rgba(222, 184, 110, .15); }
+.share-x { background: #0f1419; border-color: #3a3f45; }
+.share-line { background: #06c755; border-color: #06c755; color: #fff; }

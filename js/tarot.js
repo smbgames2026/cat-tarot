@@ -118,10 +118,24 @@
       drawBtn.textContent = "もう一度占う";
       setTimeout(function () {
         drawBtn.hidden = false;
+        readings.insertAdjacentHTML("beforeend", S.shareBlock(shareText()));
+        readings.lastElementChild.style.order = 98;
         readings.insertAdjacentHTML("beforeend", S.stampPromo(picks.map(function (x) { return x.i; })));
         readings.lastElementChild.style.order = 99;
       }, reduce ? 0 : 1000);
     }
+  }
+
+  // シェアする文（猫タロットらしく、カード名・正逆・キーワード・猫）
+  function shareText() {
+    function ori(d) { return d.rev ? "逆位置" : "正位置"; }
+    if (mode === 1) {
+      var d = picks[0], c = CARDS[d.i];
+      return "今日の1枚は「" + c.name + "」（" + ori(d) + "）\n" + (d.rev ? c.rev.key : c.up.key) + "\n— " + c.cat + "より";
+    }
+    return "過去・現在・未来を占ったよ\n" + picks.map(function (d, k) {
+      return SPREAD[k].label + "「" + CARDS[d.i].name + "」（" + ori(d) + "）";
+    }).join("\n");
   }
 
   function showReading(p) {

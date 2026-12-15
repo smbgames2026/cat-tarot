@@ -145,7 +145,40 @@
       '<p class="sp-links"><a href="' + root + 'stamps/">スタンプを全部見る</a></p>' + stampButton() + "</aside>";
   }
 
+  // ---- 結果のシェア ---------------------------------------------------------------
+  // X・LINE へは、押したときだけ移動する（ページから自動で送るものはない）。送る文に、二択で入力した名前などは入れない
+  var HASHTAG = "猫タロット";
+  function pageUrl() {
+    var c = document.querySelector('link[rel="canonical"]');
+    return c ? c.href : location.href.split("#")[0];
+  }
+  function shareBlock(text) {
+    var url = pageUrl(), enc = encodeURIComponent;
+    var x = "https://twitter.com/intent/tweet?text=" + enc(text) + "&url=" + enc(url) + "&hashtags=" + enc(HASHTAG);
+    var line = "https://line.me/R/share?text=" + enc(text + "\n" + url);
+    return '<div class="share" data-text="' + esc(text) + '"><p class="share-lead">結果をシェアする</p><div class="share-btns">' +
+      '<a class="share-btn share-x" href="' + x + '" target="_blank" rel="noopener">X でポスト</a>' +
+      '<a class="share-btn share-line" href="' + line + '" target="_blank" rel="noopener">LINE で送る</a>' +
+      (navigator.share ? '<button class="share-btn share-more" type="button">ほかのアプリ</button>' : "") +
+      '<button class="share-btn share-copy" type="button">文をコピー</button></div></div>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".share-more, .share-copy");
+    if (!b) return;
+    var box = b.closest(".share"), text = box.dataset.text, url = pageUrl();
+    if (b.classList.contains("share-more")) {
+      navigator.share({ title: "猫タロット", text: text + " #" + HASHTAG, url: url }).catch(function () {});
+    } else {
+      (navigator.clipboard ? navigator.clipboard.writeText(text + " #" + HASHTAG + "\n" + url) : Promise.reject())
+        .then(function () { b.textContent = "コピーしました"; })
+        .catch(function () { b.textContent = "コピーできませんでした"; });
+      setTimeout(function () { b.textContent = "文をコピー"; }, 2500);
+    }
+  });
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
   window.Site = {
+    shareBlock: shareBlock,
     stampImg: stampImg,
     stampPromo: stampPromo,
     stampTitle: STAMP_TITLE,

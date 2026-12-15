@@ -251,7 +251,11 @@
 
     // 宣伝は、まとめの要のカードを先頭に、引いたカードの猫を見せる
     var promo = [picks[last].i].concat(picks.map(function (d) { return d.i; }));
-    summary.innerHTML = '<h3><span class="h-en">Summary</span>全体のまとめ</h3>' + out.join("") + S.stampPromo(promo);
+    // シェアする文：テーマと並べ方、要のカード（二択の名前は入れない）
+    var lc = CARDS[picks[last].i], lastLabel = spread.choice ? "選んだ先" : spread.pos[last].label.replace(/^第\d+ハウス /, "");
+    var share = (theme.id === "all" ? "" : theme.label + "を") + spread.name + "で占ったよ\n" +
+      lastLabel + "は「" + lc.name + "」（" + (picks[last].rev ? "逆位置" : "正位置") + "）\n「" + lc.say + "」— " + lc.cat + "より";
+    summary.innerHTML = '<h3><span class="h-en">Summary</span>全体のまとめ</h3>' + out.join("") + S.shareBlock(share) + S.stampPromo(promo);
     summary.hidden = false;
     againBtn.hidden = false;
     setTimeout(function () { summary.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }, 80);
