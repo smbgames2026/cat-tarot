@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじめてのタロット占い ― やり方と読み方のコツ ― 猫タロット</title>
+<meta name="description" content="タロット占いがはじめての人へ。質問の決め方、カードの引き方、正位置と逆位置、並べ方の選び方、読み方のコツを、猫たちのカードといっしょにやさしく解説します。">
+<!-- OGP -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="猫タロット">
+<meta property="og:title" content="はじめてのタロット占い ― やり方と読み方のコツ">
+<meta property="og:description" content="質問の決め方、カードの引き方、正位置と逆位置、読み方のコツを、猫たちのカードといっしょにやさしく解説します。">
+<meta property="og:url" content="https://smbgames2026.github.io/cat-tarot/guide/">
+<meta property="og:image" content="https://smbgames2026.github.io/cat-tarot/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://smbgames2026.github.io/cat-tarot/guide/">
+<link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/guide/">
+<link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/guide/">
+<link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/guide/">
+<!-- /OGP -->
+<link rel="stylesheet" href="../css/style.css?v=25">
+</head>
+<body data-root="../" data-page="guide">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../">猫タロット</a>
+  <nav class="site-nav" aria-label="サイトのメニュー">
+    <a href="../tarot/" data-page="tarot">占う</a>
+    <a href="../reading/" data-page="reading">本格占い</a>
+    <a href="../cats/" data-page="cats">猫たち</a>
+    <a href="../stamps/" data-page="stamps">スタンプ</a>
+    <a class="lang-switch" href="../en/guide/" hreflang="en" lang="en"><span class="ls-long">English</span><span class="ls-short" aria-hidden="true">EN</span></a>
+  </nav>
+</header>
+
+<main>
+  <article class="section doc guide">
+    <h1 class="page-title"><span class="h-en" aria-hidden="true">Guide</span>はじめての<wbr>タロット占い</h1>
+    <p class="section-lead">むずかしい決まりは、ほとんどありません。<br>カードの絵をながめて、心に浮かんだことを大切にすれば、それがもう占いです。</p>
+
+    <nav class="toc" aria-label="もくじ">
+      <ol>
+        <li><a href="#about">タロットってなに？</a></li>
+        <li><a href="#question">占う前に：質問を決める</a></li>
+        <li><a href="#draw">カードの引き方</a></li>
+        <li><a href="#reverse">正位置と逆位置</a></li>
+        <li><a href="#spreads">並べ方の選び方</a></li>
+        <li><a href="#reading">読み方のコツ</a></li>
+        <li><a href="#example">占いの例</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="about">タロットってなに？</h2>
+    <p>タロットは、絵が描かれたカードを引いて、そこに描かれた場面から今の自分を見つめなおす占いです。カードには「大アルカナ」と呼ばれる22枚と、「小アルカナ」と呼ばれる56枚があり、このサイトでは物語の中心になる大アルカナ22枚を使います。</p>
+    <p>22枚は、0番の「愚者」が旅に出て、さまざまな相手と出会い、21番の「世界」にたどり着くまでの物語としても読めます。猫タロットでは、銀色の旅する猫が愚者で、旅の途中で出会う21匹の猫たちが、ほかのカードを受け持っています。</p>
+    <figure class="g-row" aria-label="愚者、魔術師、世界のカード">
+      <img src="../img/cards/00.webp?v=2" alt="0 愚者のカード" width="150" height="257" loading="lazy">
+      <img src="../img/cards/01.webp?v=2" alt="I 魔術師のカード" width="150" height="257" loading="lazy">
+      <img src="../img/cards/21.webp?v=2" alt="XXI 世界のカード" width="150" height="257" loading="lazy">
+      <figcaption>旅のはじまりの「愚者」、最初に出会う「魔術師」、旅の終わりの「世界」</figcaption>
+    </figure>
+    <p>タロットは未来を決めつけるものではありません。カードの絵は、自分では気づきにくい気持ちや、見落としていた選択肢に目を向けるきっかけです。「当たる・当たらない」より、「どんなヒントをもらえたか」を楽しんでみてください。</p>
+    <p class="g-more"><a href="../cats/">22匹の猫たちの紹介を見る →</a></p>
+
+    <h2 id="question">占う前に：質問を決める</h2>
+    <p>いちばん大切なのは、カードを引く前に「何を知りたいか」をはっきりさせることです。質問がぼんやりしていると、出てきたカードもぼんやりと読めてしまいます。</p>
+    <ul>
+      <li><b>ひとつに絞る。</b>恋も仕事も、と欲ばらず、今いちばん気になることをひとつだけ選びます。</li>
+      <li><b>自分が主語になる形にする。</b>「あの人は私をどう思っている？」よりも、「あの人との関係をよくするために、私にできることは？」のほうが、行動につながる答えが出ます。</li>
+      <li><b>期間を決める。</b>「今月」「この春」など、いつ頃のことかを決めておくと読みやすくなります。</li>
+      <li><b>はい・いいえで聞かない。</b>タロットは、理由や流れを教えてくれるのが得意です。「うまくいく？」より「うまくいくために何を大切にする？」がおすすめです。</li>
+    </ul>
+    <div class="g-box">
+      <p class="g-box-title">質問の言いかえの例</p>
+      <dl class="g-pairs">
+        <dt>転職したほうがいい？</dt><dd>転職を考えている今、私が大切にすべきことは？</dd>
+        <dt>テストに受かる？</dt><dd>来月のテストに向けて、どんな気持ちで準備するといい？</dd>
+        <dt>今日はいい日？</dt><dd>今日一日を気持ちよく過ごすためのヒントは？</dd>
+      </dl>
+    </div>
+
+    <h2 id="draw">カードの引き方</h2>
+    <p>このサイトでは、画面の上でカードを混ぜて、選んで、めくります。紙のカードでも、手順はほとんど同じです。</p>
+    <ol class="g-steps">
+      <li>
+        <div class="g-fig g-fig-shuffle" aria-hidden="true"><img src="../img/cards/back.webp?v=7" alt="" loading="lazy"><img src="../img/cards/back.webp?v=7" alt="" loading="lazy"><img src="../img/cards/back.webp?v=7" alt="" loading="lazy"></div>
+        <b>混ぜる</b>
+        <p>質問を心の中でくり返しながら、カードを混ぜます。気持ちが落ち着いたら、混ぜるのをやめましょう。</p>
+      </li>
+      <li>
+        <div class="g-fig g-fig-fan" aria-hidden="true"><img src="../img/cards/back.webp?v=7" alt="" loading="lazy"><img src="../img/cards/back.webp?v=7" alt="" loading="lazy"><img src="../img/cards/back.webp?v=7" alt="" loading="lazy"><img src="../img/cards/back.webp?v=7" alt="" loading="lazy"><img src="../img/cards/back.webp?v=7" alt="" loading="lazy"></div>
+        <b>選ぶ</b>
+        <p>扇のように広がったカードから、なんとなく気になる一枚を選びます。迷ったら、最初に目がとまったものを。</p>
+      </li>
+      <li>
+        <div class="g-fig g-fig-flip" aria-hidden="true"><img src="../img/cards/back.webp?v=7" alt="" loading="lazy"><img src="../img/cards/19.webp?v=2" alt="" loading="lazy"></div>
+        <b>めくる</b>
+        <p>カードをめくって、絵をじっくりながめます。意味を読む前に、まず「どんな印象か」を感じてみてください。</p>
+      </li>
+    </ol>
+    <p class="g-more"><a class="btn" href="../tarot/">さっそく1枚引いてみる</a></p>
+
+    <h2 id="reverse">正位置と逆位置</h2>
+    <p>めくったカードが、絵の上下そのままで出たら「正位置」、さかさまに出たら「逆位置」です。</p>
+    <figure class="g-row g-row-2">
+      <img src="../img/cards/17.webp?v=2" alt="星のカード（正位置）" width="150" height="257" loading="lazy">
+      <img class="g-rev" src="../img/cards/17.webp?v=2" alt="星のカード（逆位置）" width="150" height="257" loading="lazy">
+      <figcaption>左が正位置、右が逆位置の「星」</figcaption>
+    </figure>
+    <p>逆位置は「悪い意味」ではありません。そのカードの力が<b>うまく流れていない</b>、<b>出すぎている</b>、あるいは<b>まだ準備中</b>というサインです。たとえば「星」は、正位置なら希望がまっすぐ届いている状態、逆位置なら雲にかくれて希望が見えにくくなっている状態。星そのものが消えたわけではありません。</p>
+    <p>逆位置が出たときは、「どうすれば、このカードの力がまた素直に流れるだろう？」と考えてみると、具体的なヒントが見つかります。</p>
+
+    <h2 id="spreads">並べ方の選び方</h2>
+    <p>何枚のカードを、どこに置くかの決まりを「スプレッド（並べ方）」といいます。置く場所ごとに「過去」「現在」など役わりがあり、同じカードでも置かれた場所によって読み方が変わります。はじめは少ない枚数から始めましょう。</p>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>並べ方</th><th>枚数</th><th>向いていること</th></tr></thead>
+        <tbody>
+          <tr><th><a href="../tarot/">今日の1枚</a></th><td>1枚</td><td>毎日のひと言。はじめての練習にいちばんおすすめ。</td></tr>
+          <tr><th><a href="../tarot/">過去・現在・未来</a></th><td>3枚</td><td>ひとつの悩みの流れを見たいとき。</td></tr>
+          <tr><th><a href="../reading/">二択</a></th><td>5枚</td><td>AとB、どちらを選ぶか迷っているとき。</td></tr>
+          <tr><th><a href="../reading/">ヘキサグラム</a></th><td>7枚</td><td>恋や友だちなど、相手のいる悩み。</td></tr>
+          <tr><th><a href="../reading/">ケルト十字</a></th><td>10枚</td><td>ひとつのことを、気持ちの奥までじっくり見たいとき。</td></tr>
+          <tr><th><a href="../reading/">ホロスコープ</a></th><td>12枚</td><td>お金・家庭・仕事など、暮らし全体を見わたしたいとき。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>枚数が多いほどくわしくわかりますが、読むのもむずかしくなります。まずは1枚引きを何日か続けて、カードの絵に慣れてから、3枚引きへ進むのがおすすめです。</p>
+
+    <h2 id="reading">読み方のコツ</h2>
+    <ul>
+      <li><b>まず絵を見る。</b>猫の表情、しぐさ、色づかい。最初に目に入ったものや、ふと思い出したことが、そのまま答えのヒントになります。</li>
+      <li><b>キーワードは入り口。</b>カードの意味は、そのまま当てはめるより「自分の場合なら何にあたる？」と置きかえて考えます。</li>
+      <li><b>質問と結びつける。</b>同じ「運命の輪」でも、恋の質問なら出会いのきっかけ、仕事の質問なら異動や新しい役わり、と読めます。</li>
+      <li><b>複数のカードは、つなげて物語にする。</b>1枚ずつ別々に読むより、「この流れでこうなって、だからこうする」とつなげると、ぐっと読みやすくなります。</li>
+      <li><b>ピンとこないカードも、メモしておく。</b>あとから「あれはこういう意味だったのか」と気づくことがよくあります。</li>
+    </ul>
+
+    <h2 id="example">占いの例</h2>
+    <p>実際に、3枚引き（過去・現在・未来）で占ってみた例です。</p>
+    <div class="g-box">
+      <p class="g-box-title">質問：「職場を変えようか迷っている今、私が大切にすべきことは？」</p>
+      <div class="g-example">
+        <figure>
+          <img src="../img/cards/09.webp?v=2" alt="隠者のカード（正位置）" width="150" height="257" loading="lazy">
+          <figcaption><b>過去</b>隠者（正位置）</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/cards/10.webp?v=2" alt="運命の輪のカード（正位置）" width="150" height="257" loading="lazy">
+          <figcaption><b>現在</b>運命の輪（正位置）</figcaption>
+        </figure>
+        <figure>
+          <img class="g-rev" src="../img/cards/17.webp?v=2" alt="星のカード（逆位置）" width="150" height="257" loading="lazy">
+          <figcaption><b>未来</b>星（逆位置）</figcaption>
+        </figure>
+      </div>
+      <ul class="g-ex-read">
+        <li><b>過去・隠者：</b>これまで、ひとりでじっくり考える時間を持ってきた。迷いは思いつきではなく、ちゃんと考えた末のもの。</li>
+        <li><b>現在・運命の輪：</b>流れが変わる時期に来ている。声をかけられた話や、目にとまった求人など、めぐってきたきっかけに乗ってよいタイミング。</li>
+        <li><b>未来・星の逆位置：</b>動き出したあと、一時的に自信をなくす場面がありそう。でも星は消えていない。最初から完ぺきを求めず、休みながら進めばだいじょうぶ。</li>
+      </ul>
+      <p class="g-ex-sum"><b>まとめ：</b>よく考えてきた自分を信じて、今のきっかけには前向きに。ただし、変えたあとに落ちこむ日があっても「そういう時期」と受け止められるよう、休む時間も計画に入れておく。</p>
+    </div>
+    <p>このように、3枚をつなげて「これまで → 今 → これから」の物語にすると、何をすればいいかが見えてきます。</p>
+    <p class="g-more"><a class="btn" href="../tarot/">3枚引きで占ってみる</a></p>
+
+    <h2 id="faq">よくある質問</h2>
+    <details class="g-faq">
+      <summary>こわいカードや、悪いカードが出たら？</summary>
+      <p>「死神」や「塔」など、名前がこわいカードもありますが、どれも「終わりと始まり」「思いがけない変化」など、次に進むためのメッセージを持っています。悪いことが起きる予言ではなく、「ここに気をつけて」という注意として受け取ってください。</p>
+    </details>
+    <details class="g-faq">
+      <summary>同じ質問を何度も占ってもいい？</summary>
+      <p>気に入らない結果が出るたびに引き直すと、どれを信じればいいかわからなくなってしまいます。同じ質問は、状況が変わったときか、数日あけてからにするのがおすすめです。</p>
+    </details>
+    <details class="g-faq">
+      <summary>毎日占ってもいい？</summary>
+      <p>もちろんです。「今日の1枚」を毎朝引いて、夜にふり返ると、カードの意味が自然と身についていきます。</p>
+    </details>
+    <details class="g-faq">
+      <summary>ほかの人のことを占ってもいい？</summary>
+      <p>相手の気持ちを決めつけるために使うより、「その人とどう関わるといいか」を自分の側から占うのがおすすめです。相手のいる悩みには、ヘキサグラムが向いています。</p>
+    </details>
+    <details class="g-faq">
+      <summary>占いの結果どおりにしないといけない？</summary>
+      <p>いいえ。結果は、日々を楽しむためのヒントです。最後に決めるのは、いつでもあなた自身です。</p>
+    </details>
+
+    <div class="g-end">
+      <p>さあ、猫たちに会いにいきましょう。</p>
+      <p><a class="btn" href="../tarot/">タロット占いへ</a> <a class="btn btn-sub" href="../reading/">本格占いへ</a></p>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>またいつでも、猫たちに会いにきてね。</p>
+  <p class="note">占いの結果は、日々を楽しむためのヒントです。</p>
+  <p class="note"><a href="../guide/">はじめてのタロット</a> ・ <a href="../privacy/">プライバシーについて</a></p>
+</footer>
+
+<script src="../js/common.js?v=25"></script>
+</body>
+</html>
