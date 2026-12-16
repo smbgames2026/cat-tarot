@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Kaisei Decol";
-  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=25") format("woff");
+  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=26") format("woff");
   font-weight: 700;
   font-display: swap;
 }
@@ -790,3 +790,6 @@ html[lang="en"] { --body: Georgia, "Times New Roman", "Yu Mincho", serif; }   /*
 .g-example { display: grid; grid-template-columns: repeat(3, minmax(0, 140px)); justify-content: center; }
 .g-example img { width: 100%; max-width: 120px; }
 @media (max-width: 560px) { .g-example figcaption { font-size: 12px; } .g-box { padding: 14px 12px; } }
+/* 文章ページの中のボタン（.doc a の金色の文字に負けないように） */
+.doc a.btn { color: #1a2238; text-decoration: none; }
+.doc a.btn.btn-sub { color: var(--gold); }
