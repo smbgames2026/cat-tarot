@@ -186,8 +186,8 @@
     reduce: reduce,
     $: $,
     burst: burst,
-    cardImg: function (i) { return root + "img/cards/" + String(i).padStart(2, "0") + ".webp"; },
-    BACK: root + "img/cards/back.webp?v=6",
+    cardImg: function (i) { return root + "img/cards/" + String(i).padStart(2, "0") + ".webp?v=2"; },
+    BACK: root + "img/cards/back.webp?v=7",
     esc: function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); },
     wait: function (ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
   };

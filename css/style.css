@@ -12,6 +12,7 @@
 }
 
 :root {
+  --card-ar: 70 / 120;   /* カードの縦横比（印刷する 70×120mm と同じ。2026-12-16 3:5 から変更） */
   --navy: #141c32;
   --navy-2: #1b2542;
   --navy-3: #243055;
@@ -167,7 +168,7 @@ button { font: inherit; color: inherit; }
   font-size: 15px;
 }
 .slot-place {
-  aspect-ratio: 3 / 5;
+  aspect-ratio: var(--card-ar);
   border-radius: 12px;
   border: 1px dashed rgba(222, 184, 110, .35);
   background: radial-gradient(ellipse at center, rgba(222, 184, 110, .08), transparent 70%);
@@ -179,7 +180,7 @@ button { font: inherit; color: inherit; }
 .deck {
   position: relative;
   width: clamp(120px, 30vw, 180px);
-  aspect-ratio: 3 / 5;
+  aspect-ratio: var(--card-ar);
   margin: 10px auto 0;
   cursor: pointer;
 }
@@ -222,13 +223,13 @@ button { font: inherit; color: inherit; }
   max-width: 900px;
   overflow: visible;
 }
-.is-fanned .fan { height: calc(var(--w) * 5 / 3 * 1.85 + 24px); margin-top: 28px; }
+.is-fanned .fan { height: calc(var(--w) * 12 / 7 * 1.85 + 24px); margin-top: 28px; }
 .fan-card {
   position: absolute;
   left: calc(50% - var(--w) / 2);
   top: 18px;
   width: var(--w);
-  aspect-ratio: 3 / 5;
+  aspect-ratio: var(--card-ar);
   padding: 0;
   border: 0;
   background: none;
@@ -251,7 +252,7 @@ button { font: inherit; color: inherit; }
 .card {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 5;
+  aspect-ratio: var(--card-ar);
   padding: 0;
   border: 0;
   background: none;
@@ -374,7 +375,7 @@ button { font: inherit; color: inherit; }
 .cast:hover { transform: translateY(-3px); border-color: var(--gold); }
 .cast.is-hero { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(222, 184, 110, .5) inset; }
 .cast-art { width: 100%; border-radius: 10px; overflow: hidden; }
-.cast-art img { width: 100%; aspect-ratio: 3 / 5; object-fit: cover; }
+.cast-art img { width: 100%; aspect-ratio: var(--card-ar); object-fit: cover; }
 .cast-no { font-family: var(--latin); font-size: 12px; color: var(--gold); margin-top: 8px; line-height: 1.4; }
 .cast-name { font-family: var(--display); color: var(--gold-hi); font-size: 17px; line-height: 1.4; }
 .cast-cat { font-size: 13px; opacity: .85; line-height: 1.5; margin-top: 6px; }
@@ -575,7 +576,7 @@ button { font: inherit; color: inherit; }
 .board-celtic .pos[data-k="1"] { z-index: 2; }
 .pos-place {
   position: relative;
-  aspect-ratio: 3 / 5;
+  aspect-ratio: var(--card-ar);
   border-radius: 8px;
   border: 1px dashed rgba(222, 184, 110, .35);
   background: radial-gradient(ellipse at center, rgba(222, 184, 110, .08), transparent 70%);
