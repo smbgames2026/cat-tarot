@@ -84,4 +84,40 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/guide/"/>
   </url>
+  <url>
+    <loc>https://smbgames2026.github.io/cat-tarot/horoscope/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/"/>
+  </url>
+  <url>
+    <loc>https://smbgames2026.github.io/cat-tarot/en/horoscope/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/"/>
+  </url>
+  <url>
+    <loc>https://smbgames2026.github.io/cat-tarot/horoscope/natal/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/natal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/"/>
+  </url>
+  <url>
+    <loc>https://smbgames2026.github.io/cat-tarot/en/horoscope/natal/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/natal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/"/>
+  </url>
+  <url>
+    <loc>https://smbgames2026.github.io/cat-tarot/horoscope/natal/guide/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/natal/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/guide/"/>
+  </url>
+  <url>
+    <loc>https://smbgames2026.github.io/cat-tarot/en/horoscope/natal/guide/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/natal/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/guide/"/>
+  </url>
 </urlset>

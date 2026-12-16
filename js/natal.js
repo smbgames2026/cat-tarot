@@ -1,0 +1,143 @@
+// ネイタルチャートの画面（2026-12-17。日本語と英語）。計算は js/astro.js、文章と場所は window.NATAL（tools/web_natal.py が書く）
+(function () {
+  "use strict";
+  var S = window.Site, T = S.t, esc = S.esc, $ = S.$, A = window.Astro, D = window.NATAL;
+  var SIGNS = D.signs, BODY = {};
+  D.bodies.forEach(function (b) { BODY[b.id] = b; });
+  var GLYPH = { sun: "☉", moon: "☽", mercury: "☿", venus: "♀", mars: "♂" };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function clock(h, mi) { return (h % 12 || 12) + ":" + pad(mi) + (h < 12 ? " AM" : " PM"); }   // 英語の時刻
+  var EL = { fire: "#c0606f", earth: "#8f9a5a", air: "#5fa79b", water: "#5577b0" };
+
+  // 解説ページ（見方）でも同じ円を描けるようにする。入力欄のないページでは、ここで終わり
+  window.NatalWheel = function (c) {
+    return wheel(c, ["sun", "moon", "mercury", "venus", "mars"].map(function (id) { return { id: id, lon: c[id] }; }));
+  };
+  if (!$("nForm")) return;
+
+  // ---- 入力欄 ----------------------------------------------------------------------
+  function opts(sel, from, to, label, def) {
+    var h = "";
+    for (var i = from; i <= to; i++) h += '<option value="' + i + '"' + (i === def ? " selected" : "") + ">" + label(i) + "</option>";
+    sel.innerHTML = h;
+  }
+  var thisYear = new Date().getFullYear();
+  opts($("nYear"), 1930, thisYear, function (i) { return T(i + "年", String(i)); }, 1995);
+  opts($("nMonth"), 1, 12, function (i) { return T(i + "月", MONTHS[i - 1]); }, 1);
+  opts($("nHour"), 0, 23, function (i) { return T(i + "時", (i % 12 || 12) + (i < 12 ? " AM" : " PM")); }, 12);
+  opts($("nMin"), 0, 59, function (i) { return T(pad(i) + "分", ":" + pad(i)); }, 0);
+  function fillDays() {
+    var y = +$("nYear").value, m = +$("nMonth").value, n = new Date(y, m, 0).getDate(), keep = Math.min(+$("nDay").value || 1, n);
+    opts($("nDay"), 1, n, function (i) { return T(i + "日", String(i)); }, keep);
+  }
+  $("nYear").addEventListener("change", fillDays);
+  $("nMonth").addEventListener("change", fillDays);
+  fillDays();
+  $("nNoTime").addEventListener("change", function () {
+    $("nHour").disabled = $("nMin").disabled = this.checked;
+  });
+
+  // ---- 計算 --------------------------------------------------------------------------
+  function signOf(lon) { return SIGNS[Math.floor(A.norm(lon) / 30) % 12]; }
+  function deg(lon) { return Math.floor(A.norm(lon) % 30); }
+
+  $("nForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var y = +$("nYear").value, m = +$("nMonth").value, d = +$("nDay").value;
+    var noTime = $("nNoTime").checked, p = D.places[+$("nPlace").value], tz = p[2];
+    var h = noTime ? 12 : +$("nHour").value, mi = noTime ? 0 : +$("nMin").value;
+    var c = A.chart(A.toUTC(y, m, d, h, mi, tz), noTime ? undefined : p[0], p[1]);
+    var edge = noTime ? [A.chart(A.toUTC(y, m, d, 0, 0, tz)), A.chart(A.toUTC(y, m, d, 23, 59, tz))] : null;
+    var place = $("nPlace").selectedOptions[0].textContent;
+    var when = T(y + "年" + m + "月" + d + "日 " + (noTime ? "（時刻不明・正午で計算）" : h + "時" + pad(mi) + "分") + "　" + place,
+      MONTHS[m - 1] + " " + d + ", " + y + ", " + (noTime ? "time unknown (calculated for noon)" : clock(h, mi)) + " · " + place);
+    render(c, edge, when);
+  });
+
+  // ---- 結果 --------------------------------------------------------------------------
+  function render(c, edge, when) {
+    var ids = ["sun", "moon", "asc", "mercury", "venus", "mars"].filter(function (id) { return typeof c[id] === "number"; });
+    var rows = ids.map(function (id) {
+      var lon = c[id], s = signOf(lon), note = "";
+      if (edge && id !== "asc") {
+        var a = signOf(edge[0][id]), b = signOf(edge[1][id]);
+        if (a !== b) note = T("生まれた時刻によっては" + (a === s ? b : a).name + "のこともあります", "Depending on your birth time, this could be " + (a === s ? b : a).name);
+      }
+      var dg = A.norm(lon) % 30;
+      if (!note && (dg < 0.2 || dg > 29.8)) note = T("星座の境目です。" + signOf(lon + (dg < 0.2 ? -1 : 1)).name + "の性質もあわせ持ちます", "Right on the cusp, so it also carries some of " + signOf(lon + (dg < 0.2 ? -1 : 1)).name + "'s nature");
+      return { id: id, lon: lon, sign: s, deg: deg(lon), note: note };
+    });
+    var get = function (id) { return rows.filter(function (r) { return r.id === id; })[0]; };
+    var head = ["sun", "moon", "asc"].filter(get).map(function (id) { return BODY[id].name + T("：", ": ") + get(id).sign.name; });
+
+    var box = $("nResult");
+    box.innerHTML =
+      '<article class="n-card">' +
+      '<p class="h-date">' + esc(when) + "</p>" +
+      '<h2 class="n-head">' + head.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</h2>" +
+      '<div class="n-top">' + wheel(c, rows) +
+      '<table class="n-table"><tbody>' + rows.map(function (r) {
+        return "<tr><th><span class=\"n-gl\">" + (GLYPH[r.id] ? GLYPH[r.id] + "︎" : "AC") + "</span>" + esc(BODY[r.id].name) + "</th>" +
+          '<td><span class="h-sym" aria-hidden="true">' + r.sign.sym + "</span>" + esc(r.sign.name) + "</td><td>" + r.deg + "°</td></tr>";
+      }).join("") + "</tbody></table></div>" +
+      '<p class="n-howto"><a href="guide/">' + T("このチャートの見方は？", "How do I read this chart?") + '</a></p>' +
+      (edge ? '<p class="n-warn">' + T("時刻がわからないため、アセンダントは出していません。月は1日で約13度動くので、生まれた時刻によって星座が変わることがあります。",
+        "Without a birth time, the Ascendant can't be shown. The Moon moves about 13° a day, so its sign may depend on the time you were born.") + "</p>" : "") +
+      '<div class="n-reads">' + rows.map(function (r) {
+        var s = r.sign;
+        return '<section class="n-read n-' + s.el + '">' +
+          '<a class="n-cat" href="../#p-' + s.id + '"><img src="' + S.cardImg(s.card) + '" alt="' + esc(T(s.cat + "のカード", s.cat + " card")) + '" width="300" height="514" loading="lazy"></a>' +
+          "<div><h3><span class=\"n-gl\">" + (GLYPH[r.id] ? GLYPH[r.id] + "︎" : "AC") + "</span>" + esc(BODY[r.id].name) +
+          "<small>" + esc(BODY[r.id].mean) + "</small></h3>" +
+          '<p class="n-sign"><span class="h-sym" aria-hidden="true">' + s.sym + "</span>" + esc(s.name) + " " + r.deg + "°</p>" +
+          (r.note ? '<p class="n-note">' + esc(r.note) + "</p>" : "") +
+          "<p>" + esc(D.read[r.id][s.id]) + "</p>" +
+          '<p class="n-by">' + T("見守る猫：", "Guardian cat: ") + esc(s.cat) +
+          (r.id === "sun" ? '<br><a href="../#today-' + s.id + '">' + esc(T(s.name + "の今日の運勢を見る", "See today's fortune for " + s.name)) + "</a>" : "") + "</p></div></section>";
+      }).join("") + "</div>" +
+      S.shareBlock(T("わたしの星の配置は ", "My natal chart: ") + head.join(T("／", " / "))) +
+      "</article>";
+    box.scrollIntoView({ behavior: S.reduce ? "auto" : "smooth", block: "start" });
+    box.focus({ preventScroll: true });
+  }
+
+  // ---- 円のチャート（SVG）。アセンダントを左に置く（時刻不明なら牡羊座0度を左） ---------------------
+  function wheel(c, rows) {
+    var W = 420, cx = 210, cy = 210, R1 = 204, R2 = 170, R3 = 118, base = typeof c.asc === "number" ? c.asc : 0;
+    function pt(r, lon) {
+      var a = (180 + lon - base) * Math.PI / 180;
+      return [(cx + r * Math.cos(a)).toFixed(1), (cy - r * Math.sin(a)).toFixed(1)];
+    }
+    var o = ['<svg class="n-wheel" viewBox="0 0 ' + W + " " + W + '" role="img" aria-label="' + T("ネイタルチャートの円", "Natal chart wheel") + '">'];
+    SIGNS.forEach(function (s, k) {
+      var a = pt(R1, k * 30), b = pt(R1, k * 30 + 30), c2 = pt(R2, k * 30 + 30), d = pt(R2, k * 30), g = pt((R1 + R2) / 2, k * 30 + 15);
+      o.push('<path d="M' + a + "A" + R1 + " " + R1 + " 0 0 0 " + b + "L" + c2 + "A" + R2 + " " + R2 + " 0 0 1 " + d + 'Z" fill="' + EL[s.el] + '" fill-opacity=".28"/>');
+      o.push('<text x="' + g[0] + '" y="' + g[1] + '" class="nw-sign">' + s.sym + "</text>");
+      var l1 = pt(R3, k * 30), l2 = pt(R1, k * 30);
+      o.push('<line x1="' + l1[0] + '" y1="' + l1[1] + '" x2="' + l2[0] + '" y2="' + l2[1] + '" class="nw-div"/>');
+    });
+    [R1, R2, R3].forEach(function (r) { o.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="nw-ring"/>'); });
+    if (typeof c.asc === "number") {
+      var a1 = pt(R3, c.asc), a2 = pt(R3, c.asc + 180), m1 = pt(R3, c.mc), m2 = pt(R3, c.mc + 180);
+      o.push('<line x1="' + a1[0] + '" y1="' + a1[1] + '" x2="' + a2[0] + '" y2="' + a2[1] + '" class="nw-axis"/>');
+      o.push('<line x1="' + m1[0] + '" y1="' + m1[1] + '" x2="' + m2[0] + '" y2="' + m2[1] + '" class="nw-axis nw-mc"/>');
+      [["AC", c.asc], ["DC", c.asc + 180], ["MC", c.mc], ["IC", c.mc + 180]].forEach(function (x) {
+        var q = pt(R3 - 14, x[1]);
+        o.push('<text x="' + q[0] + '" y="' + q[1] + '" class="nw-ax">' + x[0] + "</text>");
+      });
+    }
+    // 天体。近いものは少しずらして重ならないようにする
+    var ps = rows.filter(function (r) { return GLYPH[r.id]; }).map(function (r) { return { id: r.id, lon: A.norm(r.lon), at: A.norm(r.lon) }; })
+      .sort(function (a, b) { return a.lon - b.lon; });
+    for (var i = 1; i < ps.length; i++) if (ps[i].at - ps[i - 1].at < 10) ps[i].at = ps[i - 1].at + 10;
+    ps.forEach(function (p) {
+      var t1 = pt(R2, p.lon), t2 = pt(R2 - 8, p.lon), g = pt(R2 - 24, p.at), n = pt(R2 - 44, p.at);
+      o.push('<line x1="' + t1[0] + '" y1="' + t1[1] + '" x2="' + t2[0] + '" y2="' + t2[1] + '" class="nw-tick"/>');
+      o.push('<text x="' + g[0] + '" y="' + g[1] + '" class="nw-pl">' + GLYPH[p.id] + "︎</text>");
+      o.push('<text x="' + n[0] + '" y="' + n[1] + '" class="nw-deg">' + Math.floor(p.lon % 30) + "°</text>");
+    });
+    o.push("</svg>");
+    return o.join("");
+  }
+})();

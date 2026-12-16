@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zodiac Horoscope: Your Guardian Cat &amp; Daily Fortune ― Cat Tarot</title>
+<meta name="description" content="Enter your birthday to find your zodiac sign and its guardian tarot cat. A free daily horoscope with a ranking of all 12 signs, plus personality and compatibility for every sign.">
+<!-- OGP -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cat Tarot">
+<meta property="og:title" content="Zodiac Horoscope: Your Guardian Cat &amp; Daily Fortune ― Cat Tarot">
+<meta property="og:description" content="Enter your birthday to find your zodiac sign and its guardian tarot cat. A free daily horoscope with a ranking of all 12 signs, plus personality and compatibility for every sign.">
+<meta property="og:url" content="https://smbgames2026.github.io/cat-tarot/en/horoscope/">
+<meta property="og:image" content="https://smbgames2026.github.io/cat-tarot/img/ogp_en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/">
+<link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/">
+<link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/">
+<link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/">
+<!-- /OGP -->
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#1b2542">
+<link rel="stylesheet" href="../../css/style.css?v=27">
+</head>
+<body data-root="../../" data-page="horoscope" data-natal="natal/">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+<canvas id="sparks" class="sparks" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../">Cat Tarot</a>
+  <nav class="site-nav" aria-label="Site menu">
+    <a href="../tarot/" data-page="tarot">Reading</a>
+    <a href="../reading/" data-page="reading">Grand</a>
+    <a href="../cats/" data-page="cats">Cats</a>
+    <a href="../stamps/" data-page="stamps">Stickers</a>
+    <a class="lang-switch" href="../../horoscope/" hreflang="ja" lang="ja"><span class="ls-long">日本語</span><span class="ls-short" aria-hidden="true">JA</span></a>
+  </nav>
+</header>
+
+<main>
+  <section class="section horo">
+    <h1 class="page-title"><span class="h-en" aria-hidden="true">Horoscope</span>Zodiac Horoscope</h1>
+    <p class="section-lead">Each of the 12 signs has its own guardian cat.<br>Choose your birthday to meet yours and see today's fortune.</p>
+
+    <form class="h-form" id="hForm">
+      <span class="h-born">Your birthday</span>
+      <label><select id="hMonth" aria-label="Month"></select></label>
+      <label><select id="hDay" aria-label="Day"></select></label>
+      <button class="btn" type="submit">Read my stars</button>
+    </form>
+    <p class="h-natal"><a href="natal/">Go deeper with your birth time and place (natal chart) →</a></p>
+
+    <div class="h-result" id="hResult" aria-live="polite" tabindex="-1"></div>
+
+    <h2 class="h-title" id="ranking">Today&#x27;s Zodiac Ranking</h2>
+    <p class="h-note" id="hDate">Changes every day at midnight</p>
+    <ol class="h-rank" id="hRank"></ol>
+
+    <h2 class="h-title" id="signs">The 12 Signs and Their Guardian Cats</h2>
+    <p class="h-note">Pick a sign to read about its personality and compatibility.</p>
+    <ul class="h-grid">
+      <li><a href="#p-aries"><img src="../../img/cards/en/04.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♈︎</span><b>Aries</b><small>Mar 21 – Apr 19</small></a></li>
+      <li><a href="#p-taurus"><img src="../../img/cards/en/05.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♉︎</span><b>Taurus</b><small>Apr 20 – May 20</small></a></li>
+      <li><a href="#p-gemini"><img src="../../img/cards/en/06.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♊︎</span><b>Gemini</b><small>May 21 – Jun 21</small></a></li>
+      <li><a href="#p-cancer"><img src="../../img/cards/en/07.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♋︎</span><b>Cancer</b><small>Jun 22 – Jul 22</small></a></li>
+      <li><a href="#p-leo"><img src="../../img/cards/en/08.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♌︎</span><b>Leo</b><small>Jul 23 – Aug 22</small></a></li>
+      <li><a href="#p-virgo"><img src="../../img/cards/en/09.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♍︎</span><b>Virgo</b><small>Aug 23 – Sep 22</small></a></li>
+      <li><a href="#p-libra"><img src="../../img/cards/en/11.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♎︎</span><b>Libra</b><small>Sep 23 – Oct 23</small></a></li>
+      <li><a href="#p-scorpio"><img src="../../img/cards/en/13.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♏︎</span><b>Scorpio</b><small>Oct 24 – Nov 22</small></a></li>
+      <li><a href="#p-sagittarius"><img src="../../img/cards/en/14.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♐︎</span><b>Sagittarius</b><small>Nov 23 – Dec 21</small></a></li>
+      <li><a href="#p-capricorn"><img src="../../img/cards/en/15.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♑︎</span><b>Capricorn</b><small>Dec 22 – Jan 19</small></a></li>
+      <li><a href="#p-aquarius"><img src="../../img/cards/en/17.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♒︎</span><b>Aquarius</b><small>Jan 20 – Feb 18</small></a></li>
+      <li><a href="#p-pisces"><img src="../../img/cards/en/18.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♓︎</span><b>Pisces</b><small>Feb 19 – Mar 20</small></a></li>
+    </ul>
+  </section>
+
+  <section class="section doc horo-doc">
+    <article class="h-sign" id="p-aries">
+      <h2><span class="h-sym" aria-hidden="true">♈︎</span>Aries<small>Mar 21 – Apr 19 · Fire sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/04.webp?v=2" alt="The Emperor card (guardian cat of Aries)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：The Emperor (Maine Coon)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>You move the moment an idea strikes. You love being first, and an untrodden path makes your heart race. You say what you mean, and your directness gives the people around you energy.</p>
+          <h3>Strengths</h3><ul><li>Quick decisions</li><li>The courage to start from zero</li><li>Bouncing back fast after a setback</li></ul>
+          <h3>Watch out for</h3><p>In your hurry, you may dash off before hearing someone out.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>I am the Emperor. Your drive is a force that can move the whole pride. Before you charge ahead, make just one plan. Add a foundation to that momentum, and no one can stop you.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Fire signs)</dt><dd>Leo, Sagittarius</dd>
+      <dt>Good partners (Air signs)</dt><dd>Gemini, Libra, Aquarius</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-aries" data-sign="aries">See today&#x27;s fortune</a></p>
+    </article>
+    <article class="h-sign" id="p-taurus">
+      <h2><span class="h-sym" aria-hidden="true">♉︎</span>Taurus<small>Apr 20 – May 20 · Earth sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/05.webp?v=2" alt="The Hierophant card (guardian cat of Taurus)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：The Hierophant (Scottish Fold)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>A calm soul who values your own pace. You&#x27;re good at enjoying life through the senses: good food, soft textures, lovely sounds. Once you decide on something, you keep at it steadily.</p>
+          <h3>Strengths</h3><ul><li>Perseverance</li><li>An eye for what&#x27;s truly good</li><li>A steadiness that puts others at ease</li></ul>
+          <h3>Watch out for</h3><p>Disliking change, you tend to put off trying new ways of doing things.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>I&#x27;m the Hierophant. Your &quot;slow and sure&quot; is a real gift. But now and then, lend an ear to a new lesson too. With roots as deep as yours, you won&#x27;t topple if you stretch a branch a little.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Earth signs)</dt><dd>Virgo, Capricorn</dd>
+      <dt>Good partners (Water signs)</dt><dd>Cancer, Scorpio, Pisces</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-taurus" data-sign="taurus">See today&#x27;s fortune</a></p>
+    </article>
+    <article class="h-sign" id="p-gemini">
+      <h2><span class="h-sym" aria-hidden="true">♊︎</span>Gemini<small>May 21 – Jun 21 · Air sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/06.webp?v=2" alt="The Lovers card (guardian cat of Gemini)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：The Lovers (two Ragdolls)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>Full of curiosity, with a topic for every occasion. You pick up new things quickly and can chat easily with anyone. Your mind is quick, and you can see one thing from many angles.</p>
+          <h3>Strengths</h3><ul><li>Gathering information and connecting the dots</li><li>A way with words</li><li>A lightness that brightens any room</li></ul>
+          <h3>Watch out for</h3><p>Your interest jumps around, so things you start may be left half done.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>We&#x27;re the Lovers. There are always two voices inside you, aren&#x27;t there? When you&#x27;re torn, listen to both. Then pick the one you truly love, and the road will be a happy one.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Air signs)</dt><dd>Libra, Aquarius</dd>
+      <dt>Good partners (Fire signs)</dt><dd>Aries, Leo, Sagittarius</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-gemini" data-sign="gemini">See today&#x27;s fortune</a></p>
+    </article>
+    <article class="h-sign" id="p-cancer">
+      <h2><span class="h-sym" aria-hidden="true">♋︎</span>Cancer<small>Jun 22 – Jul 22 · Water sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/07.webp?v=2" alt="The Chariot card (guardian cat of Cancer)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：The Chariot (Bengal)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>A warm person who treasures the people close to you. You&#x27;re sensitive to shifting moods and notice right away when someone is down. When you protect a place or people you love, you show surprising strength.</p>
+          <h3>Strengths</h3><ul><li>Deep kindness</li><li>A talent for making cozy places</li><li>Holding on to what you&#x27;ve vowed to protect</li></ul>
+          <h3>Watch out for</h3><p>Fear of getting hurt can make you retreat into your shell.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>I&#x27;m the Chariot. Anyone with something to protect is strong. When you want to hide in your shell, roll forward, shell and all! With your dear ones aboard, you can run faster than anyone.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Water signs)</dt><dd>Scorpio, Pisces</dd>
+      <dt>Good partners (Earth signs)</dt><dd>Taurus, Virgo, Capricorn</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-cancer" data-sign="cancer">See today&#x27;s fortune</a></p>
+    </article>
+    <article class="h-sign" id="p-leo">
+      <h2><span class="h-sym" aria-hidden="true">♌︎</span>Leo<small>Jul 23 – Aug 22 · Fire sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/08.webp?v=2" alt="Strength card (guardian cat of Leo)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：Strength (orange tabby)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>Bright and dignified; the room lights up when you walk in. You want to shine as yourself, and you love entertaining others. You look after people, and being relied on makes you rise to the occasion.</p>
+          <h3>Strengths</h3><ul><li>Self-expression</li><li>A warmth that draws people in</li><li>A big heart that protects friends</li></ul>
+          <h3>Watch out for</h3><p>When you aren&#x27;t recognized, you can get defensive or deflated.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>I&#x27;m Strength. Your mane is magnificent. But a truly strong lion doesn&#x27;t need to roar to be heard. Stand tall while staying gentle, and others will follow you naturally.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Fire signs)</dt><dd>Aries, Sagittarius</dd>
+      <dt>Good partners (Air signs)</dt><dd>Gemini, Libra, Aquarius</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-leo" data-sign="leo">See today&#x27;s fortune</a></p>
+    </article>
+    <article class="h-sign" id="p-virgo">
+      <h2><span class="h-sym" aria-hidden="true">♍︎</span>Virgo<small>Aug 23 – Sep 22 · Earth sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/09.webp?v=2" alt="The Hermit card (guardian cat of Virgo)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：The Hermit (Siamese)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>Attentive and quick to notice the details. You like to put things in order, and you find joy in being useful to others. You&#x27;re good at analysis and quietly find the root of a problem.</p>
+          <h3>Strengths</h3><ul><li>Care and thoroughness</li><li>An eye for accuracy</li><li>Sincere support from behind the scenes</li></ul>
+          <h3>Watch out for</h3><p>Being too strict with yourself and others, and letting fatigue pile up.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>I&#x27;m the Hermit. Your lamp lights up every little detail. But sometimes, turn its glow toward your own feet. Even if it isn&#x27;t perfect, you&#x27;re already helping more than enough.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Earth signs)</dt><dd>Taurus, Capricorn</dd>
+      <dt>Good partners (Water signs)</dt><dd>Cancer, Scorpio, Pisces</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-virgo" data-sign="virgo">See today&#x27;s fortune</a></p>
+    </article>
+    <article class="h-sign" id="p-libra">
+      <h2><span class="h-sym" aria-hidden="true">♎︎</span>Libra<small>Sep 23 – Oct 23 · Air sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/11.webp?v=2" alt="Justice card (guardian cat of Libra)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：Justice (golden-eyed white cat)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>Graceful, with a love of beauty and balance. You value your relationships and naturally see to it that everyone is comfortable. You have a fine eye for fairness.</p>
+          <h3>Strengths</h3><ul><li>Bringing people together</li><li>Good taste</li><li>The kindness to stand in another&#x27;s shoes</li></ul>
+          <h3>Watch out for</h3><p>Hesitating forever between choices, or going along with others too much.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>I am Justice. Your scales always work hard for others. But please put your own feelings on the scale as well. Only then will the answer be truly fair.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Air signs)</dt><dd>Gemini, Aquarius</dd>
+      <dt>Good partners (Fire signs)</dt><dd>Aries, Leo, Sagittarius</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-libra" data-sign="libra">See today&#x27;s fortune</a></p>
+    </article>
+    <article class="h-sign" id="p-scorpio">
+      <h2><span class="h-sym" aria-hidden="true">♏︎</span>Scorpio<small>Oct 24 – Nov 22 · Water sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/13.webp?v=2" alt="Death card (guardian cat of Scorpio)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：Death (Sphynx)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>A deep soul with a quiet fire inside. When something catches your interest, you pursue it all the way; the surface is never enough. Once you trust someone, you meet them with unwavering loyalty.</p>
+          <h3>Strengths</h3><ul><li>Focus</li><li>Seeing to the heart of things</li><li>The power to rise again after hardship</li></ul>
+          <h3>Watch out for</h3><p>Bottling up your feelings and carrying too much alone.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>I&#x27;m Death. You&#x27;re the sign that knows the secret of endings and beginnings. Letting go is lonely, but it isn&#x27;t scary. Each time you shed an old skin, you grow deeper and stronger.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Water signs)</dt><dd>Cancer, Pisces</dd>
+      <dt>Good partners (Earth signs)</dt><dd>Taurus, Virgo, Capricorn</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-scorpio" data-sign="scorpio">See today&#x27;s fortune</a></p>
+    </article>
+    <article class="h-sign" id="p-sagittarius">
+      <h2><span class="h-sym" aria-hidden="true">♐︎</span>Sagittarius<small>Nov 23 – Dec 21 · Fire sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/14.webp?v=2" alt="Temperance card (guardian cat of Sagittarius)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：Temperance (Somali)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>A free-spirited adventurer who longs for distant horizons. You love new places and new ideas, and your upbeat words make people smile. You&#x27;re honest and don&#x27;t sweat the small stuff.</p>
+          <h3>Strengths</h3><ul><li>Get-up-and-go</li><li>A big-picture view</li><li>Finding hope in any situation</li></ul>
+          <h3>Watch out for</h3><p>Quick to catch fire and quick to cool, you may let promises or tidying slide.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>I&#x27;m Temperance. An arrow shot far flies true when the pull is just right. Have a cup of tea between journeys. Pausing for breath is the secret to enjoying an adventure for a long time.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Fire signs)</dt><dd>Aries, Leo</dd>
+      <dt>Good partners (Air signs)</dt><dd>Gemini, Libra, Aquarius</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-sagittarius" data-sign="sagittarius">See today&#x27;s fortune</a></p>
+    </article>
+    <article class="h-sign" id="p-capricorn">
+      <h2><span class="h-sym" aria-hidden="true">♑︎</span>Capricorn<small>Dec 22 – Jan 19 · Earth sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/15.webp?v=2" alt="The Devil card (guardian cat of Capricorn)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：The Devil (Devon Rex)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>A hard worker who climbs toward your goal one step at a time. You have a strong sense of responsibility and earn people&#x27;s trust. Calm and practical, you show a surprising sense of humor to those close to you.</p>
+          <h3>Strengths</h3><ul><li>Making a plan and carrying it out</li><li>Endurance</li><li>Building trust patiently over time</li></ul>
+          <h3>Watch out for</h3><p>Working so hard that you keep putting fun off until later.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>I&#x27;m the Devil. Here&#x27;s my best temptation for a serious soul like you: have a treat now and then. Loosen your shoulders, and the mountain gets a lot easier to climb.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Earth signs)</dt><dd>Taurus, Virgo</dd>
+      <dt>Good partners (Water signs)</dt><dd>Cancer, Scorpio, Pisces</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-capricorn" data-sign="capricorn">See today&#x27;s fortune</a></p>
+    </article>
+    <article class="h-sign" id="p-aquarius">
+      <h2><span class="h-sym" aria-hidden="true">♒︎</span>Aquarius<small>Jan 20 – Feb 18 · Air sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/17.webp?v=2" alt="The Star card (guardian cat of Aquarius)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：The Star (blue-eyed white cat)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>An original who treasures being yourself. You think differently from the crowd and come up with new ideas. You treat everyone as an equal and hope for a world where everyone can be free.</p>
+          <h3>Strengths</h3><ul><li>Originality</li><li>An eye on the future</li><li>Fairness toward everyone</li></ul>
+          <h3>Watch out for</h3><p>Logic tends to come first, and sharing your feelings can be put off.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>I&#x27;m the Star. Like water poured from your jar, your ideas nourish everyone&#x27;s future. It&#x27;s fine to be different from others. Your light really does reach the sky.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Air signs)</dt><dd>Gemini, Libra</dd>
+      <dt>Good partners (Fire signs)</dt><dd>Aries, Leo, Sagittarius</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-aquarius" data-sign="aquarius">See today&#x27;s fortune</a></p>
+    </article>
+    <article class="h-sign" id="p-pisces">
+      <h2><span class="h-sym" aria-hidden="true">♓︎</span>Pisces<small>Feb 19 – Mar 20 · Water sign</small></h2>
+      <div class="h-body">
+        <figure><img src="../../img/cards/en/18.webp?v=2" alt="The Moon card (guardian cat of Pisces)" width="300" height="514" loading="lazy"><figcaption>Guardian cat：The Moon (tortoiseshell)</figcaption></figure>
+        <div>
+          <h3>Personality</h3><p>Sensitive and full of imagination. You&#x27;re good at being there for others, and people feel at ease near you. Music, stories, and dreams pull at your heart.</p>
+          <h3>Strengths</h3><ul><li>Empathy</li><li>A rich imagination</li><li>A kindness that welcomes anyone</li></ul>
+          <h3>Watch out for</h3><p>Getting swept up in other people&#x27;s moods until you lose track of your own feelings.</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">A word from your guardian cat</p><p>I&#x27;m the Moon. You swim so well between dreams and the waking world. If others&#x27; feelings start to carry you away, rest a while under the moonlight. Your heart&#x27;s own voice is easiest to hear on a quiet night.</p></blockquote>
+      <h3>Compatibility</h3>
+      <dl class="h-match"><dt>Kindred spirits (fellow Water signs)</dt><dd>Cancer, Scorpio</dd>
+      <dt>Good partners (Earth signs)</dt><dd>Taurus, Virgo, Capricorn</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-pisces" data-sign="pisces">See today&#x27;s fortune</a></p>
+    </article>
+    <h2 id="about">About the Signs and the Cards</h2>
+    <p>Linking the 12 zodiac signs to the Major Arcana is an old idea, best known from the system set out by the Hermetic Order of the Golden Dawn in late 19th-century England. Many tarot decks still use it today, and we chose each sign&#x27;s guardian cat to match.</p>
+    <p>The 10 cats who didn&#x27;t get a sign still visit every day as the &quot;cat who came to see you&quot; in the daily fortune.</p>
+    <p>The day a sign begins can shift by about a day from year to year. If you were born near the boundary, try reading the neighboring sign too.</p>
+    <p>Today&#x27;s fortune and ranking are based on the date and change every day at midnight. On the same day, everyone sees the same result. Your birthday is used only on this page and is never sent anywhere.</p>
+    <p>To see your other planets (the Moon, Mercury, Venus, and Mars) and the sign rising at the moment you were born (your Ascendant), try a full natal chart reading.</p>
+    <p class="g-end"><a class="btn" href="natal/">Read your full natal chart</a><a class="btn" href="../tarot/">Draw a tarot card</a><a class="btn" href="../cats/">Meet all 22 cats</a></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>Come back and visit the cats anytime.</p>
+  <p class="note">Tarot readings are hints for enjoying your days.</p>
+  <p class="note"><a href="../guide/">Beginner&#x27;s Guide</a> · <a href="../horoscope/">Zodiac Horoscope</a> · <a href="../privacy/">Privacy</a></p>
+</footer>
+
+<script>window.SIGNS = [{"id": "aries", "sym": "♈︎", "name": "Aries", "start": [3, 21], "card": 4, "voice": "I am the Emperor. Your drive is a force that can move the whole pride. Before you charge ahead, make just one plan. Add a foundation to that momentum, and no one can stop you."}, {"id": "taurus", "sym": "♉︎", "name": "Taurus", "start": [4, 20], "card": 5, "voice": "I'm the Hierophant. Your \"slow and sure\" is a real gift. But now and then, lend an ear to a new lesson too. With roots as deep as yours, you won't topple if you stretch a branch a little."}, {"id": "gemini", "sym": "♊︎", "name": "Gemini", "start": [5, 21], "card": 6, "voice": "We're the Lovers. There are always two voices inside you, aren't there? When you're torn, listen to both. Then pick the one you truly love, and the road will be a happy one."}, {"id": "cancer", "sym": "♋︎", "name": "Cancer", "start": [6, 22], "card": 7, "voice": "I'm the Chariot. Anyone with something to protect is strong. When you want to hide in your shell, roll forward, shell and all! With your dear ones aboard, you can run faster than anyone."}, {"id": "leo", "sym": "♌︎", "name": "Leo", "start": [7, 23], "card": 8, "voice": "I'm Strength. Your mane is magnificent. But a truly strong lion doesn't need to roar to be heard. Stand tall while staying gentle, and others will follow you naturally."}, {"id": "virgo", "sym": "♍︎", "name": "Virgo", "start": [8, 23], "card": 9, "voice": "I'm the Hermit. Your lamp lights up every little detail. But sometimes, turn its glow toward your own feet. Even if it isn't perfect, you're already helping more than enough."}, {"id": "libra", "sym": "♎︎", "name": "Libra", "start": [9, 23], "card": 11, "voice": "I am Justice. Your scales always work hard for others. But please put your own feelings on the scale as well. Only then will the answer be truly fair."}, {"id": "scorpio", "sym": "♏︎", "name": "Scorpio", "start": [10, 24], "card": 13, "voice": "I'm Death. You're the sign that knows the secret of endings and beginnings. Letting go is lonely, but it isn't scary. Each time you shed an old skin, you grow deeper and stronger."}, {"id": "sagittarius", "sym": "♐︎", "name": "Sagittarius", "start": [11, 23], "card": 14, "voice": "I'm Temperance. An arrow shot far flies true when the pull is just right. Have a cup of tea between journeys. Pausing for breath is the secret to enjoying an adventure for a long time."}, {"id": "capricorn", "sym": "♑︎", "name": "Capricorn", "start": [12, 22], "card": 15, "voice": "I'm the Devil. Here's my best temptation for a serious soul like you: have a treat now and then. Loosen your shoulders, and the mountain gets a lot easier to climb."}, {"id": "aquarius", "sym": "♒︎", "name": "Aquarius", "start": [1, 20], "card": 17, "voice": "I'm the Star. Like water poured from your jar, your ideas nourish everyone's future. It's fine to be different from others. Your light really does reach the sky."}, {"id": "pisces", "sym": "♓︎", "name": "Pisces", "start": [2, 19], "card": 18, "voice": "I'm the Moon. You swim so well between dreams and the waking world. If others' feelings start to carry you away, rest a while under the moonlight. Your heart's own voice is easiest to hear on a quiet night."}];</script>
+<script src="../../js/common.js?v=27"></script>
+<script src="../../js/en/cards.js?v=27"></script>
+<script src="../../js/horoscope.js?v=27"></script>
+</body>
+</html>

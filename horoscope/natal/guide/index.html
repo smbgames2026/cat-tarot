@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ネイタルチャートの見方 ― はじめての西洋占星術 ― 猫タロット</title>
+<meta name="description" content="ネイタルチャート（ホロスコープ）の円の読み方を、はじめての人向けにやさしく解説。天体の記号と意味、12星座と4つの元素、アセンダント、読み方のコツを、例のチャートで紹介します。">
+<link rel="canonical" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/guide/">
+<link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/guide/">
+<link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/natal/guide/">
+<link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/guide/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "猫タロット", "item": "https://smbgames2026.github.io/cat-tarot/"}, {"@type": "ListItem", "position": 2, "name": "12星座占い", "item": "https://smbgames2026.github.io/cat-tarot/horoscope/"}, {"@type": "ListItem", "position": 3, "name": "ネイタルチャート", "item": "https://smbgames2026.github.io/cat-tarot/horoscope/natal/"}, {"@type": "ListItem", "position": 4, "name": "見方", "item": "https://smbgames2026.github.io/cat-tarot/horoscope/natal/guide/"}]}</script>
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<meta name="theme-color" content="#1b2542">
+<link rel="stylesheet" href="../../../css/style.css?v=27">
+</head>
+<body data-root="../../../" data-page="horoscope">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../../../">猫タロット</a>
+  <nav class="site-nav" aria-label="サイトのメニュー">
+    <a href="../../../tarot/" data-page="tarot">占う</a>
+    <a href="../../../reading/" data-page="reading">本格占い</a>
+    <a href="../../../cats/" data-page="cats">猫たち</a>
+    <a href="../../../stamps/" data-page="stamps">スタンプ</a>
+    <a class="lang-switch" href="../../../en/horoscope/natal/guide/" hreflang="en" lang="en"><span class="ls-long">English</span><span class="ls-short" aria-hidden="true">EN</span></a>
+  </nav>
+</header>
+
+<main>
+  <nav class="crumbs" aria-label="現在地"><ol>
+    <li><a href="../../../">猫タロット</a></li><li><a href="../../">12星座占い</a></li><li><a href="../">ネイタルチャート</a></li><li aria-current="page">見方</li>
+  </ol></nav>
+  <article class="section doc guide">
+    <h1 class="page-title"><span class="h-en" aria-hidden="true">How to Read</span>ネイタルチャートの<wbr>見方</h1>
+    <p class="section-lead">記号がたくさん並んでいて、むずかしそうに見えるチャート。<br>でも、見る場所がわかれば、自分だけの「星の地図」として読めるようになります。</p>
+
+    <nav class="toc" aria-label="もくじ">
+      <ol>
+        <li><a href="#what">ネイタルチャートってなに？</a></li>
+        <li><a href="#wheel">円の見方</a></li>
+        <li><a href="#planets">天体の記号と意味</a></li>
+        <li><a href="#elements">12星座と4つの元素</a></li>
+        <li><a href="#asc">アセンダントとMC</a></li>
+        <li><a href="#tips">読み方のコツ</a></li>
+        <li><a href="#example">例のチャートを読んでみる</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="what">ネイタルチャートってなに？</h2>
+    <p>ネイタルチャートは、<b>生まれた瞬間の空を写した地図</b>です。地球から見た太陽・月・惑星が、そのとき12星座のどこにあったかを、ひとつの円にまとめています。ホロスコープとも呼ばれます。</p>
+    <p>12星座は、太陽が1年かけて空を通る道すじ（黄道）を、30度ずつ12に区切ったものです。ふだんの「星座占い」は、このうち<b>太陽が</b>どの星座にあったかだけを見ています。ネイタルチャートでは、月や惑星の星座もいっしょに見るので、同じ星座の人どうしでも、一人ひとりちがう結果になります。</p>
+
+    <h2 id="wheel">円の見方</h2>
+    <figure class="ng-example">
+      <div id="ngWheel" class="ng-wheel"></div>
+      <figcaption>例：2000年4月1日 9時00分 東京生まれのチャート</figcaption>
+    </figure>
+    <ol class="ng-points">
+      <li><b>いちばん外側の色つきの輪</b>が12星座です。色は、星座の元素（火・地・風・水）を表しています。</li>
+      <li>星座は<b>左から下を通って、反時計回り</b>に、牡羊座 → 牡牛座 → 双子座……と並びます。</li>
+      <li><b>内側の記号</b>が天体（太陽・月・水星・金星・火星）です。そばの数字は、その星座の中の何度目にあるか（0〜29度）を表します。</li>
+      <li><b>左の「AC」</b>がアセンダント、生まれた瞬間の東の地平線です。横の線が地平線で、<b>上半分はそのとき空にあった星、下半分は地平線の下にあった星</b>です。</li>
+      <li><b>上の「MC」</b>は、空のいちばん高いところ（南の空）の方向です。点線で示しています。</li>
+    </ol>
+    <p>例のチャートは朝9時生まれなので、太陽（☉&#xFE0E;）は東の空、つまり左上にあります。お昼に生まれた人なら太陽はMCの近くに、夜に生まれた人なら下半分に来ます。</p>
+
+    <h2 id="planets">天体の記号と意味</h2>
+    <p>天体は、心の中の「役割」のようなものです。どの天体がどの星座にあるかで、その役割がどんなふうに表れるかを読みます。</p>
+    <div class="g-table-wrap">
+      <table class="g-table ng-table">
+        <thead><tr><th>天体</th><th>表すこと</th><th>星座を移る速さ</th></tr></thead>
+        <tbody>
+          <tr><th><span class="ng-gl">☉&#xFE0E;</span>太陽</th><td>性格の中心、目標、生きる力。「こうありたい自分」</td><td>約1か月</td></tr>
+          <tr><th><span class="ng-gl">☽&#xFE0E;</span>月</th><td>心の素顔、気持ちのくせ、安心できること</td><td>約2日半</td></tr>
+          <tr><th><span class="ng-gl">☿&#xFE0E;</span>水星</th><td>考え方、話し方、学び方</td><td>太陽の近くを行き来する</td></tr>
+          <tr><th><span class="ng-gl">♀&#xFE0E;</span>金星</th><td>愛し方、好きなもの、楽しみ方</td><td>太陽の近くを行き来する</td></tr>
+          <tr><th><span class="ng-gl">♂&#xFE0E;</span>火星</th><td>行動力、情熱、がんばり方</td><td>約2か月（長くとどまることも）</td></tr>
+          <tr><th><span class="ng-gl">AC</span>アセンダント</th><td>第一印象、ふるまい、人生の入り口</td><td>約2時間</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>水星と金星は、地球から見るといつも太陽の近くにいます。そのため、太陽と同じ星座か、となりの星座になることが多いです。</p>
+
+    <h2 id="elements">12星座と4つの元素</h2>
+    <p>12星座は、火・地・風・水の4つのグループ（元素）に分かれます。星座の名前を覚えるより先に、まず元素の性格をつかむと、チャートがぐっと読みやすくなります。</p>
+    <div class="g-table-wrap">
+      <table class="g-table ng-table">
+        <thead><tr><th>元素</th><th>星座</th><th>キーワード</th></tr></thead>
+        <tbody>
+          <tr><th><span class="ng-el ng-fire">火</span></th><td>牡羊座・獅子座・射手座</td><td>情熱、行動、ひらめき</td></tr>
+          <tr><th><span class="ng-el ng-earth">地</span></th><td>牡牛座・乙女座・山羊座</td><td>現実、安定、ていねいさ</td></tr>
+          <tr><th><span class="ng-el ng-air">風</span></th><td>双子座・天秤座・水瓶座</td><td>知性、会話、人とのつながり</td></tr>
+          <tr><th><span class="ng-el ng-water">水</span></th><td>蟹座・蠍座・魚座</td><td>感情、共感、想像力</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>火と風、地と水は、たがいを助け合う組み合わせです。火は風で大きく燃え、地は水でうるおいます。どの元素に天体が多いか、少ないかで、その人の持ち味が見えてきます。</p>
+
+    <h2 id="asc">アセンダントとMC</h2>
+    <p><b>アセンダント</b>は、生まれた瞬間に東の地平線から昇ってきていた星座です。初めて会った人に見せる顔や、ものごとへの向かい方を表します。</p>
+    <p>地球が回っているので、アセンダントは<b>約4分で1度、約2時間で次の星座</b>へ移ります。そのため、生まれた時刻と場所がわからないと決められません。時刻が30分ずれただけで、星座が変わることもあります。日本では、母子健康手帳に生まれた時刻が書いてあることが多いので、確かめてみてください。</p>
+    <p><b>MC</b>は、生まれた瞬間に空のいちばん高いところにあった方向で、社会の中でめざす姿を表すといわれます。今のチャートでは位置だけを示しています。</p>
+
+    <h2 id="tips">読み方のコツ</h2>
+    <ol class="ng-tips">
+      <li><b>まず「3つの柱」から。</b>太陽（こうありたい自分）、月（素顔の自分）、アセンダント（人から見た自分）の3つを見るだけで、その人の輪郭がつかめます。</li>
+      <li><b>食いちがいこそ個性。</b>太陽は大胆な牡羊座なのに、月はやさしい蟹座。そんな組み合わせは「外では元気、家ではこまやか」のように、二つの面を持つ人として読みます。どちらかが正しいのではありません。</li>
+      <li><b>元素のバランスを見る。</b>天体が火に多ければ行動派、水に多ければ気持ちを大切にする人。ひとつもない元素は、苦手というより「意識して取り入れると世界が広がるところ」です。</li>
+      <li><b>度数は気にしすぎない。</b>はじめは星座だけで十分です。ただし0度や29度は星座の境目なので、となりの星座の性質も少し混ざっていると考えます。</li>
+      <li><b>決めつけない。</b>チャートは、生まれ持った「傾向」の地図です。どう生かすかは、あなたが選べます。</li>
+    </ol>
+
+    <h2 id="example">例のチャートを読んでみる</h2>
+    <p>上の例（2000年4月1日 9時 東京生まれ）を、コツの順に読んでみます。</p>
+    <div class="g-table-wrap">
+      <table class="g-table ng-table">
+        <thead><tr><th>天体</th><th>星座</th><th>元素</th></tr></thead>
+        <tbody>
+          <tr><th>太陽</th><td>牡羊座 11°</td><td><span class="ng-el ng-fire">火</span></td></tr>
+          <tr><th>月</th><td>水瓶座 25°</td><td><span class="ng-el ng-air">風</span></td></tr>
+          <tr><th>アセンダント</th><td>双子座 18°</td><td><span class="ng-el ng-air">風</span></td></tr>
+          <tr><th>水星</th><td>魚座 14°</td><td><span class="ng-el ng-water">水</span></td></tr>
+          <tr><th>金星</th><td>魚座 22°</td><td><span class="ng-el ng-water">水</span></td></tr>
+          <tr><th>火星</th><td>牡牛座 6°</td><td><span class="ng-el ng-earth">地</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g-box">
+      <p class="g-box-title">読み方の例</p>
+      <p><b>3つの柱：</b>太陽は牡羊座。やりたいことにまっすぐ向かう力が、この人の中心です。月は水瓶座なので、心の中では人とほどよい距離を保ち、自由でいたいと感じています。アセンダントは双子座で、初対面では話しやすく軽やかな人に見えるでしょう。</p>
+      <p><b>組み合わせ：</b>太陽（火）と、月・アセンダント（風）は、助け合える組み合わせです。思いついたこと（風）を、すぐ行動に移せる（火）タイプといえます。</p>
+      <p><b>食いちがい：</b>一方で、水星と金星はそろって魚座。考え方や愛し方には、直感とやさしさが強く出ます。外では行動派なのに、好きな人や作品の前ではとても繊細。そんな二つの面が見えてきます。</p>
+      <p><b>元素のバランス：</b>火星は地の牡牛座。勢いのある太陽とちがって、続けるときはマイペースに、ねばり強く進める人です。火・地・風・水がすべてそろっていて、かたよりの少ないチャートです。</p>
+    </div>
+    <p class="g-more"><a class="btn" href="../">自分のチャートを作ってみる</a></p>
+
+    <h2 id="faq">よくある質問</h2>
+    <details class="g-faq">
+      <summary>生まれた時刻がわからないときは？</summary>
+      <p>このサイトでは、正午に生まれたとして計算し、アセンダントは出しません。太陽・水星・金星・火星は、1日の中で星座が変わることがほとんどないので、そのまま読めます。月は1日で約13度動くため、星座が変わる日には注意書きを出しています。</p>
+    </details>
+    <details class="g-faq">
+      <summary>いつもの星座占いと、太陽の星座はちがうの？</summary>
+      <p>同じです。星座占いの「○○座」は、ネイタルチャートの太陽の星座のことです。ネイタルチャートでは、そこに月や惑星の星座が加わります。</p>
+    </details>
+    <details class="g-faq">
+      <summary>星座の変わり目の日に生まれました。何座になる？</summary>
+      <p>太陽が次の星座に入る日時は、年によって少しずつちがいます。ネイタルチャートでは、生まれた年と時刻から太陽の位置を計算するので、どちらの星座かがはっきりわかります。</p>
+    </details>
+    <details class="g-faq">
+      <summary>夜空に見える星座の位置とはずれていると聞きました。</summary>
+      <p>西洋占星術の12星座は、春分の日に太陽がある点を牡羊座の0度として、黄道を30度ずつ区切ったものです。実際の空の星座の形とは、長い年月のあいだに約1星座分ずれています。占いの12星座は、季節と結びついた「空の区切り」だと考えてください。</p>
+    </details>
+    <details class="g-faq">
+      <summary>木星や土星、ハウスやアスペクトは？</summary>
+      <p>今のチャートでは、一人ひとりの性格をよく表す太陽・月・水星・金星・火星とアセンダントを読んでいます。12の部屋（ハウス）や、星どうしの角度（アスペクト）の読み方も、これから加えていく予定です。</p>
+    </details>
+
+    <div class="g-end">
+      <p>さあ、あなたの星の地図をひらいてみましょう。</p>
+      <p><a class="btn" href="../">ネイタルチャートへ</a> <a class="btn btn-sub" href="../../">12星座占いへ</a></p>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>またいつでも、猫たちに会いにきてね。</p>
+  <p class="note">占いの結果は、日々を楽しむためのヒントです。</p>
+  <p class="note"><a href="../../../guide/">はじめてのタロット</a> ・ <a href="../../">12星座占い</a> ・ <a href="../../../privacy/">プライバシーについて</a></p>
+</footer>
+
+<script>window.NATAL = {"signs": [{"id": "aries", "sym": "♈︎", "name": "牡羊座", "el": "fire", "card": 4, "cat": "皇帝（メインクーン）"}, {"id": "taurus", "sym": "♉︎", "name": "牡牛座", "el": "earth", "card": 5, "cat": "教皇（スコティッシュフォールド）"}, {"id": "gemini", "sym": "♊︎", "name": "双子座", "el": "air", "card": 6, "cat": "恋人（ラグドール）"}, {"id": "cancer", "sym": "♋︎", "name": "蟹座", "el": "water", "card": 7, "cat": "戦車（ベンガル）"}, {"id": "leo", "sym": "♌︎", "name": "獅子座", "el": "fire", "card": 8, "cat": "力（茶トラ）"}, {"id": "virgo", "sym": "♍︎", "name": "乙女座", "el": "earth", "card": 9, "cat": "隠者（シャム）"}, {"id": "libra", "sym": "♎︎", "name": "天秤座", "el": "air", "card": 11, "cat": "正義（金の目の白猫）"}, {"id": "scorpio", "sym": "♏︎", "name": "蠍座", "el": "water", "card": 13, "cat": "死神（スフィンクス）"}, {"id": "sagittarius", "sym": "♐︎", "name": "射手座", "el": "fire", "card": 14, "cat": "節制（ソマリ）"}, {"id": "capricorn", "sym": "♑︎", "name": "山羊座", "el": "earth", "card": 15, "cat": "悪魔（デボンレックス）"}, {"id": "aquarius", "sym": "♒︎", "name": "水瓶座", "el": "air", "card": 17, "cat": "星（青い目の白猫）"}, {"id": "pisces", "sym": "♓︎", "name": "魚座", "el": "water", "card": 18, "cat": "月（サビ猫）"}], "bodies": [{"id": "sun", "sym": "☉", "name": "太陽", "mean": "性格の中心・生きる力"}, {"id": "moon", "sym": "☽", "name": "月", "mean": "心の素顔・安心できること"}, {"id": "asc", "sym": "AC", "name": "アセンダント", "mean": "第一印象・ふるまい"}, {"id": "mercury", "sym": "☿", "name": "水星", "mean": "考え方・話し方"}, {"id": "venus", "sym": "♀", "name": "金星", "mean": "愛し方・好きなもの"}, {"id": "mars", "sym": "♂", "name": "火星", "mean": "行動力・情熱"}]};</script>
+<script src="../../../js/common.js?v=27"></script>
+<script src="../../../js/astro.js?v=27"></script>
+<script src="../../../js/natal.js?v=27"></script>
+<script>document.getElementById("ngWheel").innerHTML = window.NatalWheel(Astro.chart(Astro.toUTC(2000, 4, 1, 9, 0, "Asia/Tokyo"), 35.69, 139.69));</script>
+</body>
+</html>

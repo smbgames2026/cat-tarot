@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12星座占い ― 守護猫と今日の運勢 ― 猫タロット</title>
+<meta name="description" content="誕生日を入れると、あなたの星座と守護猫がわかる無料の星座占い。毎日かわる12星座ランキングと、星座ごとの性格・相性を、タロットの猫たちが教えてくれます。">
+<!-- OGP -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="猫タロット">
+<meta property="og:title" content="12星座占い ― 守護猫と今日の運勢 ― 猫タロット">
+<meta property="og:description" content="誕生日を入れると、あなたの星座と守護猫がわかる無料の星座占い。毎日かわる12星座ランキングと、星座ごとの性格・相性を、タロットの猫たちが教えてくれます。">
+<meta property="og:url" content="https://smbgames2026.github.io/cat-tarot/horoscope/">
+<meta property="og:image" content="https://smbgames2026.github.io/cat-tarot/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://smbgames2026.github.io/cat-tarot/horoscope/">
+<link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/">
+<link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/">
+<link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/">
+<!-- /OGP -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#1b2542">
+<link rel="stylesheet" href="../css/style.css?v=27">
+</head>
+<body data-root="../" data-page="horoscope" data-natal="natal/">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+<canvas id="sparks" class="sparks" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../">猫タロット</a>
+  <nav class="site-nav" aria-label="サイトのメニュー">
+    <a href="../tarot/" data-page="tarot">占う</a>
+    <a href="../reading/" data-page="reading">本格占い</a>
+    <a href="../cats/" data-page="cats">猫たち</a>
+    <a href="../stamps/" data-page="stamps">スタンプ</a>
+    <a class="lang-switch" href="../en/horoscope/" hreflang="en" lang="en"><span class="ls-long">English</span><span class="ls-short" aria-hidden="true">EN</span></a>
+  </nav>
+</header>
+
+<main>
+  <section class="section horo">
+    <h1 class="page-title"><span class="h-en" aria-hidden="true">Horoscope</span>12星座占い</h1>
+    <p class="section-lead">12の星座には、それぞれ守護猫がいます。<br>誕生日を選ぶと、あなたの星座と、今日の運勢がわかります。</p>
+
+    <form class="h-form" id="hForm">
+      <span class="h-born">生まれた日</span>
+      <label><select id="hMonth" aria-label="月"></select></label>
+      <label><select id="hDay" aria-label="日"></select></label>
+      <button class="btn" type="submit">占う</button>
+    </form>
+    <p class="h-natal"><a href="natal/">生まれた時刻と場所から、くわしく占う（ネイタルチャート）→</a></p>
+
+    <div class="h-result" id="hResult" aria-live="polite" tabindex="-1"></div>
+
+    <h2 class="h-title" id="ranking">今日の星座ランキング</h2>
+    <p class="h-note" id="hDate">毎日0時に入れかわります</p>
+    <ol class="h-rank" id="hRank"></ol>
+
+    <h2 class="h-title" id="signs">12星座と守護猫</h2>
+    <p class="h-note">星座をえらぶと、性格と相性の紹介へ移ります。</p>
+    <ul class="h-grid">
+      <li><a href="#p-aries"><img src="../img/cards/04.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♈︎</span><b>牡羊座</b><small>3月21日〜4月19日</small></a></li>
+      <li><a href="#p-taurus"><img src="../img/cards/05.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♉︎</span><b>牡牛座</b><small>4月20日〜5月20日</small></a></li>
+      <li><a href="#p-gemini"><img src="../img/cards/06.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♊︎</span><b>双子座</b><small>5月21日〜6月21日</small></a></li>
+      <li><a href="#p-cancer"><img src="../img/cards/07.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♋︎</span><b>蟹座</b><small>6月22日〜7月22日</small></a></li>
+      <li><a href="#p-leo"><img src="../img/cards/08.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♌︎</span><b>獅子座</b><small>7月23日〜8月22日</small></a></li>
+      <li><a href="#p-virgo"><img src="../img/cards/09.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♍︎</span><b>乙女座</b><small>8月23日〜9月22日</small></a></li>
+      <li><a href="#p-libra"><img src="../img/cards/11.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♎︎</span><b>天秤座</b><small>9月23日〜10月23日</small></a></li>
+      <li><a href="#p-scorpio"><img src="../img/cards/13.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♏︎</span><b>蠍座</b><small>10月24日〜11月22日</small></a></li>
+      <li><a href="#p-sagittarius"><img src="../img/cards/14.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♐︎</span><b>射手座</b><small>11月23日〜12月21日</small></a></li>
+      <li><a href="#p-capricorn"><img src="../img/cards/15.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♑︎</span><b>山羊座</b><small>12月22日〜1月19日</small></a></li>
+      <li><a href="#p-aquarius"><img src="../img/cards/17.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♒︎</span><b>水瓶座</b><small>1月20日〜2月18日</small></a></li>
+      <li><a href="#p-pisces"><img src="../img/cards/18.webp?v=2" alt="" width="300" height="514" loading="lazy"><span class="h-sym" aria-hidden="true">♓︎</span><b>魚座</b><small>2月19日〜3月20日</small></a></li>
+    </ul>
+  </section>
+
+  <section class="section doc horo-doc">
+    <article class="h-sign" id="p-aries">
+      <h2><span class="h-sym" aria-hidden="true">♈︎</span>牡羊座<small>3月21日〜4月19日 ・ 火の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/04.webp?v=2" alt="皇帝のカード（牡羊座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：皇帝（メインクーン）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>思い立ったら、すぐ動ける人。一番乗りが好きで、まだだれも歩いていない道にわくわくします。裏表がなく、まっすぐな言葉でまわりを元気にします。</p>
+          <h3>強み</h3><ul><li>決断の速さ</li><li>ゼロから始める勇気</li><li>失敗してもすぐ立ち直る切りかえ</li></ul>
+          <h3>気をつけたいこと</h3><p>急ぐあまり、人の話を最後まで聞かずに走り出してしまうこと。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>われは皇帝。きみの勢いは、群れを動かす大きな力だ。走りだす前に、ひとつだけ計画を立ててみよ。勢いに土台が加われば、だれにも止められぬ。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ火の星座）</dt><dd>獅子座・射手座</dd>
+      <dt>助け合える（風の星座）</dt><dd>双子座・天秤座・水瓶座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-aries" data-sign="aries">今日の運勢を見る</a></p>
+    </article>
+    <article class="h-sign" id="p-taurus">
+      <h2><span class="h-sym" aria-hidden="true">♉︎</span>牡牛座<small>4月20日〜5月20日 ・ 地の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/05.webp?v=2" alt="教皇のカード（牡牛座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：教皇（スコティッシュフォールド）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>自分のペースを大切にする、おだやかな人。おいしいもの、心地よい手ざわり、きれいな音など、五感で楽しむのが上手です。一度決めたことは、こつこつ続けられます。</p>
+          <h3>強み</h3><ul><li>ねばり強さ</li><li>確かなものを見分ける目</li><li>いっしょにいる人を安心させる落ち着き</li></ul>
+          <h3>気をつけたいこと</h3><p>変化をきらって、新しいやり方を試すのを先のばしにしがちなこと。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>わたしは教皇。きみの「ゆっくり、確かに」は、立派な才能だよ。ただ、ときには新しい教えにも耳を貸してごらん。根っこが深いきみなら、少し枝をのばしても倒れないからね。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ地の星座）</dt><dd>乙女座・山羊座</dd>
+      <dt>助け合える（水の星座）</dt><dd>蟹座・蠍座・魚座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-taurus" data-sign="taurus">今日の運勢を見る</a></p>
+    </article>
+    <article class="h-sign" id="p-gemini">
+      <h2><span class="h-sym" aria-hidden="true">♊︎</span>双子座<small>5月21日〜6月21日 ・ 風の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/06.webp?v=2" alt="恋人のカード（双子座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：恋人（ラグドール）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>好奇心いっぱいで、話題が豊富な人。新しいことをすぐに覚え、だれとでも気軽に話せます。頭の回転が速く、ひとつのことを何通りにも考えられます。</p>
+          <h3>強み</h3><ul><li>情報を集めてつなげる力</li><li>ことばのセンス</li><li>場の空気を明るくする軽やかさ</li></ul>
+          <h3>気をつけたいこと</h3><p>興味があちこちに移って、始めたことが途中になりやすいこと。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>ぼくたちは恋人。きみの中には、いつもふたりの声があるよね。迷ったら、両方の話を聞いてあげて。最後は「好き」と思えるほうを選べば、きっと楽しい道になるよ。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ風の星座）</dt><dd>天秤座・水瓶座</dd>
+      <dt>助け合える（火の星座）</dt><dd>牡羊座・獅子座・射手座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-gemini" data-sign="gemini">今日の運勢を見る</a></p>
+    </article>
+    <article class="h-sign" id="p-cancer">
+      <h2><span class="h-sym" aria-hidden="true">♋︎</span>蟹座<small>6月22日〜7月22日 ・ 水の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/07.webp?v=2" alt="戦車のカード（蟹座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：戦車（ベンガル）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>身近な人を大切にする、あたたかい人。気持ちの変化に敏感で、だれかが落ちこんでいるとすぐに気づきます。大事な場所や仲間を守るときには、思いがけない強さを見せます。</p>
+          <h3>強み</h3><ul><li>思いやりの深さ</li><li>居心地のいい場所をつくる力</li><li>守ると決めたものへの粘り</li></ul>
+          <h3>気をつけたいこと</h3><p>傷つくのがこわくて、殻に閉じこもってしまうこと。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>おれは戦車。守りたいものがあるやつは、強い。殻にこもりたくなったら、その殻ごと前に進め！ 大事な仲間を乗せて走るとき、きみはだれより速くなれるぞ。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ水の星座）</dt><dd>蠍座・魚座</dd>
+      <dt>助け合える（地の星座）</dt><dd>牡牛座・乙女座・山羊座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-cancer" data-sign="cancer">今日の運勢を見る</a></p>
+    </article>
+    <article class="h-sign" id="p-leo">
+      <h2><span class="h-sym" aria-hidden="true">♌︎</span>獅子座<small>7月23日〜8月22日 ・ 火の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/08.webp?v=2" alt="力のカード（獅子座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：力（茶トラ）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>明るく堂々として、そこにいるだけで場が華やぐ人。自分らしく輝きたいという気持ちが強く、人を楽しませることも大好きです。面倒見がよく、頼られると張りきります。</p>
+          <h3>強み</h3><ul><li>表現する力</li><li>人を引きつける明るさ</li><li>仲間を守る大らかさ</li></ul>
+          <h3>気をつけたいこと</h3><p>認めてもらえないと、むきになったり落ちこんだりしやすいこと。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>ぼくは力。きみのたてがみは、とってもりっぱだよ。でも、ほんとうに強い獅子は、ほえなくても伝わるんだ。やさしい気持ちのままで胸をはれば、みんな自然についてくるよ。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ火の星座）</dt><dd>牡羊座・射手座</dd>
+      <dt>助け合える（風の星座）</dt><dd>双子座・天秤座・水瓶座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-leo" data-sign="leo">今日の運勢を見る</a></p>
+    </article>
+    <article class="h-sign" id="p-virgo">
+      <h2><span class="h-sym" aria-hidden="true">♍︎</span>乙女座<small>8月23日〜9月22日 ・ 地の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/09.webp?v=2" alt="隠者のカード（乙女座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：隠者（シャム）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>こまやかで、よく気がつく人。ものごとをきちんと整え、人の役に立つことに喜びを感じます。分析が得意で、問題の原因を静かに見つけ出します。</p>
+          <h3>強み</h3><ul><li>ていねいさ</li><li>正確に見る目</li><li>だれかを陰で支える誠実さ</li></ul>
+          <h3>気をつけたいこと</h3><p>自分にも人にも厳しくなりすぎて、疲れをためこむこと。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>わたしは隠者。きみのランプは、細かいところまでよく照らすね。ただ、ときには明かりを自分の足もとにも向けてごらん。完ぺきでなくても、きみはもう十分に役に立っているよ。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ地の星座）</dt><dd>牡牛座・山羊座</dd>
+      <dt>助け合える（水の星座）</dt><dd>蟹座・蠍座・魚座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-virgo" data-sign="virgo">今日の運勢を見る</a></p>
+    </article>
+    <article class="h-sign" id="p-libra">
+      <h2><span class="h-sym" aria-hidden="true">♎︎</span>天秤座<small>9月23日〜10月23日 ・ 風の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/11.webp?v=2" alt="正義のカード（天秤座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：正義（金の目の白猫）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>美しいものとバランスを愛する、品のある人。人との関係を大切にし、みんなが気持ちよく過ごせるように自然と気を配ります。ものごとを公平に見る目を持っています。</p>
+          <h3>強み</h3><ul><li>人と人をつなぐ調整力</li><li>センスのよさ</li><li>相手の立場で考えられるやさしさ</li></ul>
+          <h3>気をつけたいこと</h3><p>どちらも選べずに迷い続けたり、人に合わせすぎたりすること。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>わたしは正義。きみの天秤は、いつも人のためによく働いていますね。でも、お皿にはきみ自身の気持ちものせてください。それでこそ、ほんとうに公平な答えになります。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ風の星座）</dt><dd>双子座・水瓶座</dd>
+      <dt>助け合える（火の星座）</dt><dd>牡羊座・獅子座・射手座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-libra" data-sign="libra">今日の運勢を見る</a></p>
+    </article>
+    <article class="h-sign" id="p-scorpio">
+      <h2><span class="h-sym" aria-hidden="true">♏︎</span>蠍座<small>10月24日〜11月22日 ・ 水の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/13.webp?v=2" alt="死神のカード（蠍座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：死神（スフィンクス）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>静かな情熱を胸に秘めた、深い人。興味を持ったことはとことん追いかけ、表面だけでは満足しません。一度信じた相手には、まっすぐな誠実さで向き合います。</p>
+          <h3>強み</h3><ul><li>集中力</li><li>ものごとの本質を見ぬく力</li><li>困難から何度でもよみがえる強さ</li></ul>
+          <h3>気をつけたいこと</h3><p>気持ちをため込み、ひとりで抱えすぎてしまうこと。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>ぼくは死神。きみは、終わりと始まりのひみつを知っている星座だね。手放すのはさみしいけど、こわくないよ。古い皮をぬぐたびに、きみはもっと深く、強くなっていくんだ。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ水の星座）</dt><dd>蟹座・魚座</dd>
+      <dt>助け合える（地の星座）</dt><dd>牡牛座・乙女座・山羊座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-scorpio" data-sign="scorpio">今日の運勢を見る</a></p>
+    </article>
+    <article class="h-sign" id="p-sagittarius">
+      <h2><span class="h-sym" aria-hidden="true">♐︎</span>射手座<small>11月23日〜12月21日 ・ 火の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/14.webp?v=2" alt="節制のカード（射手座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：節制（ソマリ）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>遠くの景色にあこがれる、自由な冒険家。知らない土地や考え方にふれるのが大好きで、前向きな言葉で人を笑顔にします。正直で、細かいことにこだわりません。</p>
+          <h3>強み</h3><ul><li>行動力</li><li>大きな視野</li><li>どんな状況でも希望を見つける明るさ</li></ul>
+          <h3>気をつけたいこと</h3><p>熱しやすく冷めやすく、約束や片づけがおろそかになりやすいこと。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>わたしは節制。遠くへ放つ矢も、ちょうどいい力かげんがあると、まっすぐ届きます。旅の合間に、お茶を一杯どうぞ。ひと息つくことも、冒険を長く楽しむコツですよ。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ火の星座）</dt><dd>牡羊座・獅子座</dd>
+      <dt>助け合える（風の星座）</dt><dd>双子座・天秤座・水瓶座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-sagittarius" data-sign="sagittarius">今日の運勢を見る</a></p>
+    </article>
+    <article class="h-sign" id="p-capricorn">
+      <h2><span class="h-sym" aria-hidden="true">♑︎</span>山羊座<small>12月22日〜1月19日 ・ 地の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/15.webp?v=2" alt="悪魔のカード（山羊座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：悪魔（デボンレックス）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>目標に向かって一歩ずつ登っていく努力家。責任感が強く、まわりから信頼されます。冷静で現実的ですが、親しい人には意外なユーモアを見せます。</p>
+          <h3>強み</h3><ul><li>計画を立てて実行する力</li><li>がまん強さ</li><li>時間をかけて信頼を積み上げる誠実さ</li></ul>
+          <h3>気をつけたいこと</h3><p>がんばりすぎて、楽しむことを後回しにしてしまうこと。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>おいらは悪魔。まじめなきみに、とっておきの誘惑をひとつ。たまには、ごほうびのおやつを食べなよ。肩の力をぬいたほうが、山はずっと登りやすいんだよ。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ地の星座）</dt><dd>牡牛座・乙女座</dd>
+      <dt>助け合える（水の星座）</dt><dd>蟹座・蠍座・魚座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-capricorn" data-sign="capricorn">今日の運勢を見る</a></p>
+    </article>
+    <article class="h-sign" id="p-aquarius">
+      <h2><span class="h-sym" aria-hidden="true">♒︎</span>水瓶座<small>1月20日〜2月18日 ・ 風の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/17.webp?v=2" alt="星のカード（水瓶座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：星（青い目の白猫）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>自分らしさを大切にする、個性的な人。ふつうとはちがう発想で、新しいアイデアを生み出します。だれとでも分けへだてなく付き合い、みんなが自由でいられる場所を願っています。</p>
+          <h3>強み</h3><ul><li>独創性</li><li>未来を見通す目</li><li>だれにでも公平な心</li></ul>
+          <h3>気をつけたいこと</h3><p>理屈が先に立って、気持ちを伝えるのが後回しになりやすいこと。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>わたしは星。水がめから注ぐ水みたいに、きみのアイデアは、みんなの未来をうるおすよ。人とちがっていても大丈夫。その光は、ちゃんと空に届いているから。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ風の星座）</dt><dd>双子座・天秤座</dd>
+      <dt>助け合える（火の星座）</dt><dd>牡羊座・獅子座・射手座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-aquarius" data-sign="aquarius">今日の運勢を見る</a></p>
+    </article>
+    <article class="h-sign" id="p-pisces">
+      <h2><span class="h-sym" aria-hidden="true">♓︎</span>魚座<small>2月19日〜3月20日 ・ 水の星座</small></h2>
+      <div class="h-body">
+        <figure><img src="../img/cards/18.webp?v=2" alt="月のカード（魚座の守護猫）" width="300" height="514" loading="lazy"><figcaption>守護猫：月（サビ猫）</figcaption></figure>
+        <div>
+          <h3>性格</h3><p>感受性が豊かで、想像力にあふれた人。人の気持ちに寄りそうのが上手で、そばにいるとほっとさせます。音楽や物語、夢の世界に心をひかれます。</p>
+          <h3>強み</h3><ul><li>共感する力</li><li>豊かな想像力</li><li>だれでも受け入れるやさしさ</li></ul>
+          <h3>気をつけたいこと</h3><p>まわりの気分にのまれて、自分の気持ちがわからなくなること。</p>
+        </div>
+      </div>
+      <blockquote class="h-voice"><p class="h-voice-t">守護猫からのことば</p><p>わたしは月。夢と現実のあいだを泳ぐのが、きみは上手ね。ほかの人の気持ちに流されそうになったら、月明かりの下でひと休み。きみの心の声は、静かな夜によく聞こえるの。</p></blockquote>
+      <h3>相性</h3>
+      <dl class="h-match"><dt>気が合う（同じ水の星座）</dt><dd>蟹座・蠍座</dd>
+      <dt>助け合える（地の星座）</dt><dd>牡牛座・乙女座・山羊座</dd></dl>
+      <p class="h-today"><a class="btn btn-sub" href="#today-pisces" data-sign="pisces">今日の運勢を見る</a></p>
+    </article>
+    <h2 id="about">星座とカードの組み合わせについて</h2>
+    <p>12星座と大アルカナを結びつける考え方は、19世紀の終わりにイギリスの「黄金の夜明け団」という団体が整理したものとして知られ、今も多くのタロットで使われています。このページでは、その組み合わせに合わせて、星座ごとの守護猫を決めました。</p>
+    <p>星座に入らなかった10匹の猫たちも、今日の運勢の「会いにきた猫」として毎日だれかが登場します。</p>
+    <p>星座の境目の日は、年によって1日ほどずれることがあります。境目の近くに生まれた方は、となりの星座も読んでみてください。</p>
+    <p>今日の運勢とランキングは、日付をもとに毎日0時に入れかわります。同じ日なら、だれが見ても同じ結果です。誕生日はこのページの中だけで使い、どこにも送りません。</p>
+    <p>太陽以外の星（月・水星・金星・火星）や、生まれた瞬間に昇っていた星座（アセンダント）まで知りたいときは、ネイタルチャートでくわしく占えます。</p>
+    <p class="g-end"><a class="btn" href="natal/">ネイタルチャートでくわしく占う</a><a class="btn" href="../tarot/">タロットで占う</a><a class="btn" href="../cats/">22匹の猫たちを見る</a></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>またいつでも、猫たちに会いにきてね。</p>
+  <p class="note">占いの結果は、日々を楽しむためのヒントです。</p>
+  <p class="note"><a href="../guide/">はじめてのタロット</a> ・ <a href="../horoscope/">12星座占い</a> ・ <a href="../privacy/">プライバシーについて</a></p>
+</footer>
+
+<script>window.SIGNS = [{"id": "aries", "sym": "♈︎", "name": "牡羊座", "start": [3, 21], "card": 4, "voice": "われは皇帝。きみの勢いは、群れを動かす大きな力だ。走りだす前に、ひとつだけ計画を立ててみよ。勢いに土台が加われば、だれにも止められぬ。"}, {"id": "taurus", "sym": "♉︎", "name": "牡牛座", "start": [4, 20], "card": 5, "voice": "わたしは教皇。きみの「ゆっくり、確かに」は、立派な才能だよ。ただ、ときには新しい教えにも耳を貸してごらん。根っこが深いきみなら、少し枝をのばしても倒れないからね。"}, {"id": "gemini", "sym": "♊︎", "name": "双子座", "start": [5, 21], "card": 6, "voice": "ぼくたちは恋人。きみの中には、いつもふたりの声があるよね。迷ったら、両方の話を聞いてあげて。最後は「好き」と思えるほうを選べば、きっと楽しい道になるよ。"}, {"id": "cancer", "sym": "♋︎", "name": "蟹座", "start": [6, 22], "card": 7, "voice": "おれは戦車。守りたいものがあるやつは、強い。殻にこもりたくなったら、その殻ごと前に進め！ 大事な仲間を乗せて走るとき、きみはだれより速くなれるぞ。"}, {"id": "leo", "sym": "♌︎", "name": "獅子座", "start": [7, 23], "card": 8, "voice": "ぼくは力。きみのたてがみは、とってもりっぱだよ。でも、ほんとうに強い獅子は、ほえなくても伝わるんだ。やさしい気持ちのままで胸をはれば、みんな自然についてくるよ。"}, {"id": "virgo", "sym": "♍︎", "name": "乙女座", "start": [8, 23], "card": 9, "voice": "わたしは隠者。きみのランプは、細かいところまでよく照らすね。ただ、ときには明かりを自分の足もとにも向けてごらん。完ぺきでなくても、きみはもう十分に役に立っているよ。"}, {"id": "libra", "sym": "♎︎", "name": "天秤座", "start": [9, 23], "card": 11, "voice": "わたしは正義。きみの天秤は、いつも人のためによく働いていますね。でも、お皿にはきみ自身の気持ちものせてください。それでこそ、ほんとうに公平な答えになります。"}, {"id": "scorpio", "sym": "♏︎", "name": "蠍座", "start": [10, 24], "card": 13, "voice": "ぼくは死神。きみは、終わりと始まりのひみつを知っている星座だね。手放すのはさみしいけど、こわくないよ。古い皮をぬぐたびに、きみはもっと深く、強くなっていくんだ。"}, {"id": "sagittarius", "sym": "♐︎", "name": "射手座", "start": [11, 23], "card": 14, "voice": "わたしは節制。遠くへ放つ矢も、ちょうどいい力かげんがあると、まっすぐ届きます。旅の合間に、お茶を一杯どうぞ。ひと息つくことも、冒険を長く楽しむコツですよ。"}, {"id": "capricorn", "sym": "♑︎", "name": "山羊座", "start": [12, 22], "card": 15, "voice": "おいらは悪魔。まじめなきみに、とっておきの誘惑をひとつ。たまには、ごほうびのおやつを食べなよ。肩の力をぬいたほうが、山はずっと登りやすいんだよ。"}, {"id": "aquarius", "sym": "♒︎", "name": "水瓶座", "start": [1, 20], "card": 17, "voice": "わたしは星。水がめから注ぐ水みたいに、きみのアイデアは、みんなの未来をうるおすよ。人とちがっていても大丈夫。その光は、ちゃんと空に届いているから。"}, {"id": "pisces", "sym": "♓︎", "name": "魚座", "start": [2, 19], "card": 18, "voice": "わたしは月。夢と現実のあいだを泳ぐのが、きみは上手ね。ほかの人の気持ちに流されそうになったら、月明かりの下でひと休み。きみの心の声は、静かな夜によく聞こえるの。"}];</script>
+<script src="../js/common.js?v=27"></script>
+<script src="../js/cards.js?v=27"></script>
+<script src="../js/horoscope.js?v=27"></script>
+</body>
+</html>
