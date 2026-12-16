@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Kaisei Decol";
-  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=27") format("woff");
+  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=28") format("woff");
   font-weight: 700;
   font-display: swap;
 }
@@ -891,7 +891,7 @@ html[lang="en"] { --body: Georgia, "Times New Roman", "Yu Mincho", serif; }   /*
 .n-card { max-width: 860px; margin: 28px auto 10px; padding: 22px 22px 14px; border-radius: 18px; border: 1px solid rgba(222, 184, 110, .5);
   background: linear-gradient(180deg, rgba(36, 48, 85, .85), rgba(20, 28, 50, .85)); }
 .n-head { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 22px; margin: 4px 0 16px; }
-.n-top { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 260px); justify-content: center; align-items: center; gap: 26px; }
+.n-top { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 300px); justify-content: center; align-items: center; gap: 26px; }
 .n-wheel { width: 100%; height: auto; display: block; }
 .nw-ring { fill: none; stroke: rgba(222, 184, 110, .7); stroke-width: 1; }
 .nw-div { stroke: rgba(222, 184, 110, .35); stroke-width: 1; }
@@ -948,3 +948,24 @@ html[lang="en"] { --body: Georgia, "Times New Roman", "Yu Mincho", serif; }   /*
 .ng-fire { background: #a54f5d; } .ng-earth { background: #77804a; } .ng-air { background: #4b8a80; } .ng-water { background: #47649a; }
 .ng-table td:nth-child(2) { white-space: normal; text-align: left; }
 .n-hint { font-size: 13px; opacity: .7; margin: -4px 0 0; }
+/* ハウス（2026-12-17） */
+.nw-house { stroke: rgba(222, 184, 110, .4); stroke-width: 1; }
+.nw-inner { stroke: rgba(222, 184, 110, .45); }
+.nw-hno { fill: var(--cream); opacity: .55; font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+.n-house { color: var(--teal); font-size: 14px !important; margin-top: 10px !important; }
+.n-house b { color: var(--gold); font-family: var(--display); font-weight: normal; }
+.n-sub { font-family: var(--display); color: var(--gold); text-align: center; font-size: 20px; margin: 28px 0 4px; }
+.n-sub-lead { text-align: center; font-size: 14px; opacity: .8; margin: 0 auto 12px; max-width: 34em; }
+.n-houses { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 14px; }
+.n-houses li { display: grid; grid-template-columns: 2em 1fr auto; grid-template-areas: "no theme pl" "no sign pl"; align-items: center; column-gap: 8px;
+  padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(222, 184, 110, .18); background: rgba(20, 28, 50, .5); }
+.n-houses li.is-full { border-color: rgba(222, 184, 110, .5); }
+.nh-no { grid-area: no; font-family: var(--display); color: var(--gold); font-size: 18px; text-align: center; }
+.nh-theme { grid-area: theme; font-size: 14px; }
+.nh-sign { grid-area: sign; font-size: 12px; opacity: .75; }
+.nh-pl { grid-area: pl; color: var(--gold-hi); font-size: 18px; letter-spacing: .1em; font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", serif; }
+@media (max-width: 560px) { .n-houses { grid-template-columns: 1fr; } }
+.ng-houses th { text-align: center; width: 4em; }
+.n-table thead th { font-size: 12px; color: var(--cream); opacity: .6; font-family: var(--body); padding-bottom: 2px; }
+.n-table td { white-space: nowrap; }
+.n-table .n-hcol, .n-table thead th:last-child { text-align: center; }

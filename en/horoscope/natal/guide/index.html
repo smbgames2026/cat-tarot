@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../../site.webmanifest">
 <meta name="theme-color" content="#1b2542">
-<link rel="stylesheet" href="../../../../css/style.css?v=27">
+<link rel="stylesheet" href="../../../../css/style.css?v=28">
 </head>
 <body data-root="../../../../" data-page="horoscope">
 <canvas id="sky" class="sky" aria-hidden="true"></canvas>
@@ -46,6 +46,7 @@
         <li><a href="#planets">Planet symbols and meanings</a></li>
         <li><a href="#elements">The 12 signs and four elements</a></li>
         <li><a href="#asc">The Ascendant and MC</a></li>
+        <li><a href="#houses">The 12 houses</a></li>
         <li><a href="#tips">Tips for reading</a></li>
         <li><a href="#example">Reading an example chart</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -67,6 +68,7 @@
       <li><b>The symbols inside</b> are the planets (Sun, Moon, Mercury, Venus, Mars). The number beside each shows its degree within the sign (0–29).</li>
       <li><b>"AC" on the left</b> is the Ascendant: the eastern horizon at the moment of birth. The horizontal line is the horizon. <b>The top half shows what was above the horizon at that moment; the bottom half, what was below it.</b></li>
       <li><b>"MC" near the top</b> points to the highest part of the sky (toward the south, seen from the Northern Hemisphere), shown with a dotted line.</li>
+      <li><b>The small numbers inside (1–12)</b> are the house numbers. The thin lines mark where each house begins.</li>
     </ol>
     <p>The example person was born at 9 in the morning, so the Sun (☉&#xFE0E;) is in the eastern sky, at the upper left. Someone born around noon would have the Sun near the MC; someone born at night would have it in the bottom half.</p>
 
@@ -107,6 +109,31 @@
     <p>Because the Earth turns, the Ascendant moves <b>about one degree every four minutes, reaching the next sign in about two hours</b>. That's why it needs your birth time and place. Even a 30-minute difference can change it. Your birth certificate or hospital records often list the time, and family members may remember it too.</p>
     <p><b>The MC</b> (Midheaven) is the point that was highest in the sky at your birth. It's said to show the role you aim for in the world. For now, our charts show its position only.</p>
 
+    <h2 id="houses">The 12 houses</h2>
+    <p>Apart from the 12 signs, the wheel is also divided into <b>12 rooms called houses, each standing for an area of life</b>. They start at the Ascendant and are numbered 1, 2, 3, and so on counterclockwise; the 10th house sits around the MC.</p>
+    <p>Reading them is simple: <b>a planet's sign shows how its energy comes out, and its house shows where in life it shows up</b>. For example, Venus (how you love) in the 10th house (career and public life) suggests your charm and sense of beauty serve you well at work.</p>
+    <div class="g-table-wrap">
+      <table class="g-table ng-table ng-houses">
+        <thead><tr><th>House</th><th>Area of life</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td>Self, appearance & beginnings</td></tr>
+          <tr><th>2</th><td>Money, possessions & talents</td></tr>
+          <tr><th>3</th><td>Learning, communication & people nearby</td></tr>
+          <tr><th>4</th><td>Home, family & roots</td></tr>
+          <tr><th>5</th><td>Romance, play & creativity</td></tr>
+          <tr><th>6</th><td>Daily work, health & service</td></tr>
+          <tr><th>7</th><td>Partners & one-on-one relationships</td></tr>
+          <tr><th>8</th><td>Deep bonds, inheritance & rebirth</td></tr>
+          <tr><th>9</th><td>Travel, higher learning & ideals</td></tr>
+          <tr><th>10</th><td>Career, public role & ambitions</td></tr>
+          <tr><th>11</th><td>Friends, community & hopes</td></tr>
+          <tr><th>12</th><td>Solitude, the inner world & healing</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Some houses will be empty, and that doesn't mean you're weak in that area. Houses with several planets are the parts of life where you naturally put your energy. The <b>top half of the wheel (houses 7–12) relates to the outside world and society, and the bottom half (houses 1–6) to yourself and your everyday life</b>.</p>
+    <p>There are several ways to divide the houses. This site uses the Placidus system, the most widely used today. Because houses depend heavily on the time of birth, they aren't shown when the birth time is unknown.</p>
+
     <h2 id="tips">Tips for reading</h2>
     <ol class="ng-tips">
       <li><b>Start with the "big three."</b> The Sun (who you want to be), the Moon (who you are inside), and the Ascendant (how others see you) are enough to sketch a person's outline.</li>
@@ -120,14 +147,14 @@
     <p>Let's read the example above (born April 1, 2000, at 9:00 AM in Tokyo), following the tips in order.</p>
     <div class="g-table-wrap">
       <table class="g-table ng-table">
-        <thead><tr><th>Planet</th><th>Sign</th><th>Element</th></tr></thead>
+        <thead><tr><th>Planet</th><th>Sign</th><th>Element</th><th>House</th></tr></thead>
         <tbody>
-          <tr><th>Sun</th><td>Aries 11°</td><td><span class="ng-el ng-fire">Fire</span></td></tr>
-          <tr><th>Moon</th><td>Aquarius 25°</td><td><span class="ng-el ng-air">Air</span></td></tr>
-          <tr><th>Ascendant</th><td>Gemini 18°</td><td><span class="ng-el ng-air">Air</span></td></tr>
-          <tr><th>Mercury</th><td>Pisces 14°</td><td><span class="ng-el ng-water">Water</span></td></tr>
-          <tr><th>Venus</th><td>Pisces 22°</td><td><span class="ng-el ng-water">Water</span></td></tr>
-          <tr><th>Mars</th><td>Taurus 6°</td><td><span class="ng-el ng-earth">Earth</span></td></tr>
+          <tr><th>Sun</th><td>Aries 11°</td><td><span class="ng-el ng-fire">Fire</span></td><td>11</td></tr>
+          <tr><th>Moon</th><td>Aquarius 25°</td><td><span class="ng-el ng-air">Air</span></td><td>9</td></tr>
+          <tr><th>Ascendant</th><td>Gemini 18°</td><td><span class="ng-el ng-air">Air</span></td><td>Starts 1</td></tr>
+          <tr><th>Mercury</th><td>Pisces 14°</td><td><span class="ng-el ng-water">Water</span></td><td>10</td></tr>
+          <tr><th>Venus</th><td>Pisces 22°</td><td><span class="ng-el ng-water">Water</span></td><td>10</td></tr>
+          <tr><th>Mars</th><td>Taurus 6°</td><td><span class="ng-el ng-earth">Earth</span></td><td>11</td></tr>
         </tbody>
       </table>
     </div>
@@ -137,6 +164,7 @@
       <p><b>How they combine:</b> The Sun (Fire) and the Moon and Ascendant (Air) support each other. This is someone who can turn an idea (Air) into action (Fire) right away.</p>
       <p><b>The contrast:</b> Meanwhile, Mercury and Venus are both in Pisces, so intuition and tenderness color how they think and love. Bold out in the world, yet deeply sensitive in front of someone they love or a story that moves them: two sides come into view.</p>
       <p><b>The balance of elements:</b> Mars is in Taurus, an Earth sign. Unlike the quick-starting Sun, when it comes to keeping going, this person works at their own steady pace. Fire, Earth, Air, and Water are all present, making this a well-balanced chart.</p>
+      <p><b>The houses:</b> Every planet sits in the top half of the wheel, in houses 9 to 11, so this is someone who comes into their own out in the world. The Sun and Mars are in the 11th house (friends, community, hopes): they shine brightest working alongside people who share their dreams. Mercury and Venus in Pisces are in the 10th house (career), so their kindness and sensitivity will serve them well at work. The Moon is in the 9th house (travel and learning): when they're worn out, a trip or something new to study lifts their spirits.</p>
     </div>
     <p class="g-more"><a class="btn" href="../">Make your own chart</a></p>
 
@@ -158,8 +186,8 @@
       <p>In Western astrology, the 12 signs start from 0° Aries, the point where the Sun sits at the March equinox, and divide the ecliptic into 30-degree sections. Over the centuries, the actual constellations have drifted by about one sign from these sections. Think of the astrological signs as seasonal divisions of the sky rather than star patterns.</p>
     </details>
     <details class="g-faq">
-      <summary>What about Jupiter, Saturn, houses, and aspects?</summary>
-      <p>For now, our charts read the Sun, Moon, Mercury, Venus, Mars, and the Ascendant, which say the most about personal character. We plan to add guides to the 12 houses and to aspects (the angles between planets) later on.</p>
+      <summary>What about Jupiter, Saturn, and aspects?</summary>
+      <p>For now, our charts read the Sun, Moon, Mercury, Venus, Mars, and the Ascendant, which say the most about personal character, along with the 12 houses. We plan to add a guide to aspects (the angles between planets) later on.</p>
     </details>
 
     <div class="g-end">
@@ -177,9 +205,9 @@
 </footer>
 
 <script>window.NATAL = {"signs": [{"id": "aries", "sym": "♈︎", "name": "Aries", "el": "fire", "card": 4, "cat": "The Emperor (Maine Coon)"}, {"id": "taurus", "sym": "♉︎", "name": "Taurus", "el": "earth", "card": 5, "cat": "The Hierophant (Scottish Fold)"}, {"id": "gemini", "sym": "♊︎", "name": "Gemini", "el": "air", "card": 6, "cat": "The Lovers (two Ragdolls)"}, {"id": "cancer", "sym": "♋︎", "name": "Cancer", "el": "water", "card": 7, "cat": "The Chariot (Bengal)"}, {"id": "leo", "sym": "♌︎", "name": "Leo", "el": "fire", "card": 8, "cat": "Strength (orange tabby)"}, {"id": "virgo", "sym": "♍︎", "name": "Virgo", "el": "earth", "card": 9, "cat": "The Hermit (Siamese)"}, {"id": "libra", "sym": "♎︎", "name": "Libra", "el": "air", "card": 11, "cat": "Justice (golden-eyed white cat)"}, {"id": "scorpio", "sym": "♏︎", "name": "Scorpio", "el": "water", "card": 13, "cat": "Death (Sphynx)"}, {"id": "sagittarius", "sym": "♐︎", "name": "Sagittarius", "el": "fire", "card": 14, "cat": "Temperance (Somali)"}, {"id": "capricorn", "sym": "♑︎", "name": "Capricorn", "el": "earth", "card": 15, "cat": "The Devil (Devon Rex)"}, {"id": "aquarius", "sym": "♒︎", "name": "Aquarius", "el": "air", "card": 17, "cat": "The Star (blue-eyed white cat)"}, {"id": "pisces", "sym": "♓︎", "name": "Pisces", "el": "water", "card": 18, "cat": "The Moon (tortoiseshell)"}], "bodies": [{"id": "sun", "sym": "☉", "name": "Sun", "mean": "Core personality & life force"}, {"id": "moon", "sym": "☽", "name": "Moon", "mean": "Your inner self & what comforts you"}, {"id": "asc", "sym": "AC", "name": "Ascendant", "mean": "First impressions & manner"}, {"id": "mercury", "sym": "☿", "name": "Mercury", "mean": "How you think & speak"}, {"id": "venus", "sym": "♀", "name": "Venus", "mean": "How you love & what you enjoy"}, {"id": "mars", "sym": "♂", "name": "Mars", "mean": "Drive & passion"}]};</script>
-<script src="../../../../js/common.js?v=27"></script>
-<script src="../../../../js/astro.js?v=27"></script>
-<script src="../../../../js/natal.js?v=27"></script>
+<script src="../../../../js/common.js?v=28"></script>
+<script src="../../../../js/astro.js?v=28"></script>
+<script src="../../../../js/natal.js?v=28"></script>
 <script>document.getElementById("ngWheel").innerHTML = window.NatalWheel(Astro.chart(Astro.toUTC(2000, 4, 1, 9, 0, "Asia/Tokyo"), 35.69, 139.69));</script>
 </body>
 </html>

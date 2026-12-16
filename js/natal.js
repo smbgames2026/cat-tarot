@@ -66,7 +66,8 @@
       }
       var dg = A.norm(lon) % 30;
       if (!note && (dg < 0.2 || dg > 29.8)) note = T("星座の境目です。" + signOf(lon + (dg < 0.2 ? -1 : 1)).name + "の性質もあわせ持ちます", "Right on the cusp, so it also carries some of " + signOf(lon + (dg < 0.2 ? -1 : 1)).name + "'s nature");
-      return { id: id, lon: lon, sign: s, deg: deg(lon), note: note };
+      var house = c.houses && id !== "asc" ? A.houseOf(lon, c.houses) : 0;   // アセンダントは1ハウスの始まりそのもの
+      return { id: id, lon: lon, sign: s, deg: deg(lon), note: note, house: house };
     });
     var get = function (id) { return rows.filter(function (r) { return r.id === id; })[0]; };
     var head = ["sun", "moon", "asc"].filter(get).map(function (id) { return BODY[id].name + T("：", ": ") + get(id).sign.name; });
@@ -77,13 +78,15 @@
       '<p class="h-date">' + esc(when) + "</p>" +
       '<h2 class="n-head">' + head.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</h2>" +
       '<div class="n-top">' + wheel(c, rows) +
-      '<table class="n-table"><tbody>' + rows.map(function (r) {
+      '<table class="n-table">' + (c.houses ? "<thead><tr><th></th><th>" + T("星座", "Sign") + "</th><th></th><th>" + T("ハウス", "House") + "</th></tr></thead>" : "") +
+      "<tbody>" + rows.map(function (r) {
         return "<tr><th><span class=\"n-gl\">" + (GLYPH[r.id] ? GLYPH[r.id] + "︎" : "AC") + "</span>" + esc(BODY[r.id].name) + "</th>" +
-          '<td><span class="h-sym" aria-hidden="true">' + r.sign.sym + "</span>" + esc(r.sign.name) + "</td><td>" + r.deg + "°</td></tr>";
+          '<td><span class="h-sym" aria-hidden="true">' + r.sign.sym + "</span>" + esc(r.sign.name) + "</td><td>" + r.deg + "°</td>" +
+          (c.houses ? '<td class="n-hcol">' + (r.house || "") + "</td>" : "") + "</tr>";
       }).join("") + "</tbody></table></div>" +
       '<p class="n-howto"><a href="guide/">' + T("このチャートの見方は？", "How do I read this chart?") + '</a></p>' +
-      (edge ? '<p class="n-warn">' + T("時刻がわからないため、アセンダントは出していません。月は1日で約13度動くので、生まれた時刻によって星座が変わることがあります。",
-        "Without a birth time, the Ascendant can't be shown. The Moon moves about 13° a day, so its sign may depend on the time you were born.") + "</p>" : "") +
+      (edge ? '<p class="n-warn">' + T("時刻がわからないため、アセンダントとハウスは出していません。月は1日で約13度動くので、生まれた時刻によって星座が変わることがあります。",
+        "Without a birth time, the Ascendant and houses can't be shown. The Moon moves about 13° a day, so its sign may depend on the time you were born.") + "</p>" : "") +
       '<div class="n-reads">' + rows.map(function (r) {
         var s = r.sign;
         return '<section class="n-read n-' + s.el + '">' +
@@ -93,13 +96,31 @@
           '<p class="n-sign"><span class="h-sym" aria-hidden="true">' + s.sym + "</span>" + esc(s.name) + " " + r.deg + "°</p>" +
           (r.note ? '<p class="n-note">' + esc(r.note) + "</p>" : "") +
           "<p>" + esc(D.read[r.id][s.id]) + "</p>" +
+          (r.house ? '<p class="n-house"><b>' + houseName(r.house) + "</b>" + T("：", ": ") + esc(D.houses.theme[r.house - 1]) + "</p>" +
+            "<p>" + esc(D.houses.read[r.id][r.house - 1]) + "</p>" : "") +
           '<p class="n-by">' + T("見守る猫：", "Guardian cat: ") + esc(s.cat) +
           (r.id === "sun" ? '<br><a href="../#today-' + s.id + '">' + esc(T(s.name + "の今日の運勢を見る", "See today's fortune for " + s.name)) + "</a>" : "") + "</p></div></section>";
       }).join("") + "</div>" +
+      (c.houses ? houseList(c, rows) : "") +
       S.shareBlock(T("わたしの星の配置は ", "My natal chart: ") + head.join(T("／", " / "))) +
       "</article>";
     box.scrollIntoView({ behavior: S.reduce ? "auto" : "smooth", block: "start" });
     box.focus({ preventScroll: true });
+  }
+
+  // ---- ハウス ---------------------------------------------------------------------------
+  function houseName(n) { return T("第" + n + "ハウス", "House " + n); }
+  function houseList(c, rows) {
+    return '<h3 class="n-sub">' + T("12のハウス", "The 12 Houses") + "</h3>" +
+      '<p class="n-sub-lead">' + T("ハウスは、人生の場面を12に分けた部屋です。天体が入っている部屋は、あなたが力をそそぎやすい場面です。",
+        "The houses divide life into 12 rooms. A room with planets in it is an area of life where you tend to put your energy.") + "</p>" +
+      '<ol class="n-houses">' + c.houses.map(function (lon, i) {
+        var s = signOf(lon), inside = rows.filter(function (r) { return r.house === i + 1; });
+        return '<li class="' + (inside.length ? "is-full" : "") + '"><b class="nh-no">' + (i + 1) + "</b>" +
+          '<span class="nh-theme">' + esc(D.houses.theme[i]) + "</span>" +
+          '<span class="nh-sign"><span class="h-sym" aria-hidden="true">' + s.sym + "</span>" + esc(s.name) + " " + deg(lon) + "°</span>" +
+          '<span class="nh-pl">' + inside.map(function (r) { return '<span title="' + esc(BODY[r.id].name) + '">' + GLYPH[r.id] + "\ufe0e</span>"; }).join("") + "</span></li>";
+      }).join("") + "</ol>";
   }
 
   // ---- 円のチャート（SVG）。アセンダントを左に置く（時刻不明なら牡羊座0度を左） ---------------------
@@ -118,6 +139,18 @@
       o.push('<line x1="' + l1[0] + '" y1="' + l1[1] + '" x2="' + l2[0] + '" y2="' + l2[1] + '" class="nw-div"/>');
     });
     [R1, R2, R3].forEach(function (r) { o.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="nw-ring"/>'); });
+    if (c.houses) {
+      var R4 = 46;
+      o.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + R4 + '" class="nw-ring nw-inner"/>');
+      c.houses.forEach(function (h, i) {
+        if (i % 3) {   // 1・4・7・10 は軸の線と同じなので描かない
+          var p1 = pt(R3, h), p2 = pt(R4, h);
+          o.push('<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" class="nw-house"/>');
+        }
+        var mid = h + A.norm(c.houses[(i + 1) % 12] - h) / 2, q = pt(R4 + 14, mid);
+        o.push('<text x="' + q[0] + '" y="' + q[1] + '" class="nw-hno">' + (i + 1) + "</text>");
+      });
+    }
     if (typeof c.asc === "number") {
       var a1 = pt(R3, c.asc), a2 = pt(R3, c.asc + 180), m1 = pt(R3, c.mc), m2 = pt(R3, c.mc + 180);
       o.push('<line x1="' + a1[0] + '" y1="' + a1[1] + '" x2="' + a2[0] + '" y2="' + a2[1] + '" class="nw-axis"/>');

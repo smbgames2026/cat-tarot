@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <meta name="theme-color" content="#1b2542">
-<link rel="stylesheet" href="../../../css/style.css?v=27">
+<link rel="stylesheet" href="../../../css/style.css?v=28">
 </head>
 <body data-root="../../../" data-page="horoscope">
 <canvas id="sky" class="sky" aria-hidden="true"></canvas>
@@ -46,6 +46,7 @@
         <li><a href="#planets">天体の記号と意味</a></li>
         <li><a href="#elements">12星座と4つの元素</a></li>
         <li><a href="#asc">アセンダントとMC</a></li>
+        <li><a href="#houses">ハウス（12の部屋）</a></li>
         <li><a href="#tips">読み方のコツ</a></li>
         <li><a href="#example">例のチャートを読んでみる</a></li>
         <li><a href="#faq">よくある質問</a></li>
@@ -67,6 +68,7 @@
       <li><b>内側の記号</b>が天体（太陽・月・水星・金星・火星）です。そばの数字は、その星座の中の何度目にあるか（0〜29度）を表します。</li>
       <li><b>左の「AC」</b>がアセンダント、生まれた瞬間の東の地平線です。横の線が地平線で、<b>上半分はそのとき空にあった星、下半分は地平線の下にあった星</b>です。</li>
       <li><b>上の「MC」</b>は、空のいちばん高いところ（南の空）の方向です。点線で示しています。</li>
+      <li><b>内側の小さな数字（1〜12）</b>はハウスの番号です。細い線がハウスの区切りです。</li>
     </ol>
     <p>例のチャートは朝9時生まれなので、太陽（☉&#xFE0E;）は東の空、つまり左上にあります。お昼に生まれた人なら太陽はMCの近くに、夜に生まれた人なら下半分に来ます。</p>
 
@@ -107,6 +109,31 @@
     <p>地球が回っているので、アセンダントは<b>約4分で1度、約2時間で次の星座</b>へ移ります。そのため、生まれた時刻と場所がわからないと決められません。時刻が30分ずれただけで、星座が変わることもあります。日本では、母子健康手帳に生まれた時刻が書いてあることが多いので、確かめてみてください。</p>
     <p><b>MC</b>は、生まれた瞬間に空のいちばん高いところにあった方向で、社会の中でめざす姿を表すといわれます。今のチャートでは位置だけを示しています。</p>
 
+    <h2 id="houses">ハウス（12の部屋）</h2>
+    <p>12星座とは別に、チャートの円は<b>人生の場面ごとに12の部屋（ハウス）</b>にも分かれています。アセンダントから始まって反時計回りに1、2、3……と数え、MCのあたりが10ハウスになります。</p>
+    <p>読み方はシンプルです。<b>天体の星座は「どんなふうに」、ハウスは「人生のどの場面で」</b>その力が表れるかを表します。たとえば金星（愛し方）が10ハウス（仕事・社会）にあれば、人あたりのよさや美的センスが仕事の場で生きる、と読みます。</p>
+    <div class="g-table-wrap">
+      <table class="g-table ng-table ng-houses">
+        <thead><tr><th>ハウス</th><th>人生の場面</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td>自分自身・外見・始まり</td></tr>
+          <tr><th>2</th><td>お金・持ちもの・才能</td></tr>
+          <tr><th>3</th><td>学び・会話・身近な人</td></tr>
+          <tr><th>4</th><td>家庭・家族・心のよりどころ</td></tr>
+          <tr><th>5</th><td>恋愛・遊び・創作</td></tr>
+          <tr><th>6</th><td>日々の仕事・健康・役に立つこと</td></tr>
+          <tr><th>7</th><td>パートナー・一対一の関係</td></tr>
+          <tr><th>8</th><td>深い絆・受けつぐもの・生まれ変わり</td></tr>
+          <tr><th>9</th><td>旅・学問・理想</td></tr>
+          <tr><th>10</th><td>仕事・社会での立場・目標</td></tr>
+          <tr><th>11</th><td>友人・仲間・未来の夢</td></tr>
+          <tr><th>12</th><td>ひとりの時間・心の奥・いやし</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>天体が入っていない部屋もありますが、その場面が苦手という意味ではありません。天体が集まっている部屋は、あなたが自然と力をそそぎやすい場面です。また、円の<b>上半分（7〜12ハウス）は外の世界や社会、下半分（1〜6ハウス）は自分自身や身近な暮らし</b>に関わる部屋です。</p>
+    <p>ハウスの区切り方にはいくつかの方式があり、このサイトでは、いま最も広く使われている「プラシーダス方式」で計算しています。ハウスは時刻で大きく変わるので、生まれた時刻がわからないときは出しません。</p>
+
     <h2 id="tips">読み方のコツ</h2>
     <ol class="ng-tips">
       <li><b>まず「3つの柱」から。</b>太陽（こうありたい自分）、月（素顔の自分）、アセンダント（人から見た自分）の3つを見るだけで、その人の輪郭がつかめます。</li>
@@ -120,14 +147,14 @@
     <p>上の例（2000年4月1日 9時 東京生まれ）を、コツの順に読んでみます。</p>
     <div class="g-table-wrap">
       <table class="g-table ng-table">
-        <thead><tr><th>天体</th><th>星座</th><th>元素</th></tr></thead>
+        <thead><tr><th>天体</th><th>星座</th><th>元素</th><th>ハウス</th></tr></thead>
         <tbody>
-          <tr><th>太陽</th><td>牡羊座 11°</td><td><span class="ng-el ng-fire">火</span></td></tr>
-          <tr><th>月</th><td>水瓶座 25°</td><td><span class="ng-el ng-air">風</span></td></tr>
-          <tr><th>アセンダント</th><td>双子座 18°</td><td><span class="ng-el ng-air">風</span></td></tr>
-          <tr><th>水星</th><td>魚座 14°</td><td><span class="ng-el ng-water">水</span></td></tr>
-          <tr><th>金星</th><td>魚座 22°</td><td><span class="ng-el ng-water">水</span></td></tr>
-          <tr><th>火星</th><td>牡牛座 6°</td><td><span class="ng-el ng-earth">地</span></td></tr>
+          <tr><th>太陽</th><td>牡羊座 11°</td><td><span class="ng-el ng-fire">火</span></td><td>11</td></tr>
+          <tr><th>月</th><td>水瓶座 25°</td><td><span class="ng-el ng-air">風</span></td><td>9</td></tr>
+          <tr><th>アセンダント</th><td>双子座 18°</td><td><span class="ng-el ng-air">風</span></td><td>1の始まり</td></tr>
+          <tr><th>水星</th><td>魚座 14°</td><td><span class="ng-el ng-water">水</span></td><td>10</td></tr>
+          <tr><th>金星</th><td>魚座 22°</td><td><span class="ng-el ng-water">水</span></td><td>10</td></tr>
+          <tr><th>火星</th><td>牡牛座 6°</td><td><span class="ng-el ng-earth">地</span></td><td>11</td></tr>
         </tbody>
       </table>
     </div>
@@ -137,6 +164,7 @@
       <p><b>組み合わせ：</b>太陽（火）と、月・アセンダント（風）は、助け合える組み合わせです。思いついたこと（風）を、すぐ行動に移せる（火）タイプといえます。</p>
       <p><b>食いちがい：</b>一方で、水星と金星はそろって魚座。考え方や愛し方には、直感とやさしさが強く出ます。外では行動派なのに、好きな人や作品の前ではとても繊細。そんな二つの面が見えてきます。</p>
       <p><b>元素のバランス：</b>火星は地の牡牛座。勢いのある太陽とちがって、続けるときはマイペースに、ねばり強く進める人です。火・地・風・水がすべてそろっていて、かたよりの少ないチャートです。</p>
+      <p><b>ハウス：</b>天体はすべて円の上半分、9〜11ハウスに集まっています。外の世界や社会の中で力を発揮するタイプです。太陽と火星は11ハウス（友人・仲間・未来の夢）にあり、同じ夢を持つ仲間と動くときに、いちばん輝きます。魚座の水星と金星は10ハウス（仕事・社会）にあるので、やさしさや感性は仕事の場で生きるでしょう。月は9ハウス（旅・学問）。疲れたときは、旅や新しい学びが心を元気にしてくれます。</p>
     </div>
     <p class="g-more"><a class="btn" href="../">自分のチャートを作ってみる</a></p>
 
@@ -158,8 +186,8 @@
       <p>西洋占星術の12星座は、春分の日に太陽がある点を牡羊座の0度として、黄道を30度ずつ区切ったものです。実際の空の星座の形とは、長い年月のあいだに約1星座分ずれています。占いの12星座は、季節と結びついた「空の区切り」だと考えてください。</p>
     </details>
     <details class="g-faq">
-      <summary>木星や土星、ハウスやアスペクトは？</summary>
-      <p>今のチャートでは、一人ひとりの性格をよく表す太陽・月・水星・金星・火星とアセンダントを読んでいます。12の部屋（ハウス）や、星どうしの角度（アスペクト）の読み方も、これから加えていく予定です。</p>
+      <summary>木星や土星、アスペクトは？</summary>
+      <p>今のチャートでは、一人ひとりの性格をよく表す太陽・月・水星・金星・火星とアセンダント、そして12のハウスを読んでいます。星どうしの角度（アスペクト）の読み方も、これから加えていく予定です。</p>
     </details>
 
     <div class="g-end">
@@ -177,9 +205,9 @@
 </footer>
 
 <script>window.NATAL = {"signs": [{"id": "aries", "sym": "♈︎", "name": "牡羊座", "el": "fire", "card": 4, "cat": "皇帝（メインクーン）"}, {"id": "taurus", "sym": "♉︎", "name": "牡牛座", "el": "earth", "card": 5, "cat": "教皇（スコティッシュフォールド）"}, {"id": "gemini", "sym": "♊︎", "name": "双子座", "el": "air", "card": 6, "cat": "恋人（ラグドール）"}, {"id": "cancer", "sym": "♋︎", "name": "蟹座", "el": "water", "card": 7, "cat": "戦車（ベンガル）"}, {"id": "leo", "sym": "♌︎", "name": "獅子座", "el": "fire", "card": 8, "cat": "力（茶トラ）"}, {"id": "virgo", "sym": "♍︎", "name": "乙女座", "el": "earth", "card": 9, "cat": "隠者（シャム）"}, {"id": "libra", "sym": "♎︎", "name": "天秤座", "el": "air", "card": 11, "cat": "正義（金の目の白猫）"}, {"id": "scorpio", "sym": "♏︎", "name": "蠍座", "el": "water", "card": 13, "cat": "死神（スフィンクス）"}, {"id": "sagittarius", "sym": "♐︎", "name": "射手座", "el": "fire", "card": 14, "cat": "節制（ソマリ）"}, {"id": "capricorn", "sym": "♑︎", "name": "山羊座", "el": "earth", "card": 15, "cat": "悪魔（デボンレックス）"}, {"id": "aquarius", "sym": "♒︎", "name": "水瓶座", "el": "air", "card": 17, "cat": "星（青い目の白猫）"}, {"id": "pisces", "sym": "♓︎", "name": "魚座", "el": "water", "card": 18, "cat": "月（サビ猫）"}], "bodies": [{"id": "sun", "sym": "☉", "name": "太陽", "mean": "性格の中心・生きる力"}, {"id": "moon", "sym": "☽", "name": "月", "mean": "心の素顔・安心できること"}, {"id": "asc", "sym": "AC", "name": "アセンダント", "mean": "第一印象・ふるまい"}, {"id": "mercury", "sym": "☿", "name": "水星", "mean": "考え方・話し方"}, {"id": "venus", "sym": "♀", "name": "金星", "mean": "愛し方・好きなもの"}, {"id": "mars", "sym": "♂", "name": "火星", "mean": "行動力・情熱"}]};</script>
-<script src="../../../js/common.js?v=27"></script>
-<script src="../../../js/astro.js?v=27"></script>
-<script src="../../../js/natal.js?v=27"></script>
+<script src="../../../js/common.js?v=28"></script>
+<script src="../../../js/astro.js?v=28"></script>
+<script src="../../../js/natal.js?v=28"></script>
 <script>document.getElementById("ngWheel").innerHTML = window.NatalWheel(Astro.chart(Astro.toUTC(2000, 4, 1, 9, 0, "Asia/Tokyo"), 35.69, 139.69));</script>
 </body>
 </html>

@@ -59,8 +59,45 @@
       var lst = norm(280.46061837 + 360.98564736629 * (jd(ms) - 2451545) + lon);   // 地方恒星時（度）
       out.asc = norm(Math.atan2(cosd(lst), -(sind(lst) * cosd(eps) + Math.tan(lat * rad) * sind(eps))) / rad);
       out.mc = norm(Math.atan2(sind(lst), cosd(lst) * cosd(eps)) / rad);
+      out.houses = houses(lst, lat, eps, out.asc, out.mc);
     }
     return out;
+  }
+
+  // ハウスの境目（プラシーダス方式）。赤経 ra の点が黄道のどこにあたるか
+  function eclFromRA(ra, eps) { return norm(Math.atan2(sind(ra), cosd(ra) * cosd(eps)) / rad); }
+  // 天頂から地平線までの時間（半弧）を3等分する点を、くり返し計算で求める。
+  // f: 何分の何か、below: 地平線より下（2・3ハウス）。求まらないとき（極に近い土地）は null
+  function placidusCusp(ramc, lat, eps, f, below) {
+    var ra = below ? ramc + 180 - f * 90 : ramc + f * 90, lam = 0;
+    for (var k = 0; k < 50; k++) {
+      lam = eclFromRA(ra, eps);
+      var x = Math.tan(lat * rad) * Math.tan(Math.asin(sind(eps) * sind(lam)));
+      if (Math.abs(x) >= 1) return null;
+      var ad = Math.asin(x) / rad;
+      var next = below ? ramc + 180 - f * (90 - ad) : ramc + f * (90 + ad);
+      if (Math.abs(next - ra) < 1e-7) break;
+      ra = next;
+    }
+    return eclFromRA(ra, eps);
+  }
+  // 1〜12ハウスの始まり（黄経）を返す。0番目が1ハウス（＝アセンダント）、9番目が10ハウス（＝MC）
+  function houses(ramc, lat, eps, asc, mc) {
+    var c11 = placidusCusp(ramc, lat, eps, 1 / 3, false), c12 = placidusCusp(ramc, lat, eps, 2 / 3, false),
+        c2 = placidusCusp(ramc, lat, eps, 2 / 3, true), c3 = placidusCusp(ramc, lat, eps, 1 / 3, true);
+    if (c11 === null || c12 === null || c2 === null || c3 === null) {   // 求まらないときは、アセンダントから30度ずつ
+      var eq = [];
+      for (var i = 0; i < 12; i++) eq.push(norm(asc + 30 * i));
+      return eq;
+    }
+    return [asc, c2, c3, norm(mc + 180), norm(c11 + 180), norm(c12 + 180), norm(asc + 180), norm(c2 + 180), norm(c3 + 180), mc, c11, c12];
+  }
+  function houseOf(lon, cusps) {   // 1〜12
+    for (var i = 0; i < 12; i++) {
+      var a = cusps[i], b = cusps[(i + 1) % 12], span = norm(b - a);
+      if (norm(lon - a) < span) return i + 1;
+    }
+    return 1;
   }
 
   // その土地の時計の時刻 → UTC のミリ秒（夏時間や昔の時差は、ブラウザの時差データにまかせる）
@@ -76,7 +113,7 @@
     return g - tzOffset(u, tz);
   }
 
-  var api = { chart: chart, toUTC: toUTC, norm: norm };
+  var api = { chart: chart, toUTC: toUTC, norm: norm, houseOf: houseOf, _placidusCusp: placidusCusp };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Astro = api;
 })(this);
