@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LINE Stickers ― Cat Tarot</title>
+<meta name="description" content="The Cat Tarot cats are now LINE stickers for everyday messages. 24 stickers in gold and navy Art Nouveau style.">
+<!-- OGP -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cat Tarot">
+<meta property="og:title" content="LINE Stickers ― Cat Tarot">
+<meta property="og:description" content="The Cat Tarot cats are now LINE stickers for everyday messages. 24 stickers in gold and navy Art Nouveau style.">
+<meta property="og:url" content="https://smbgames2026.github.io/cat-tarot/en/stamps/">
+<meta property="og:image" content="https://smbgames2026.github.io/cat-tarot/img/ogp_en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://smbgames2026.github.io/cat-tarot/en/stamps/">
+<link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/stamps/">
+<link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/stamps/">
+<link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/stamps/">
+<!-- /OGP -->
+<link rel="stylesheet" href="../../css/style.css?v=24">
+</head>
+<body data-root="../../" data-page="stamps">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../">Cat Tarot</a>
+  <nav class="site-nav" aria-label="Site menu">
+    <a href="../tarot/" data-page="tarot">Reading</a>
+    <a href="../reading/" data-page="reading">Grand</a>
+    <a href="../cats/" data-page="cats">Cats</a>
+    <a href="../stamps/" data-page="stamps">Stickers</a>
+    <a class="lang-switch" href="../../stamps/" hreflang="ja" lang="ja"><span class="ls-long">日本語</span><span class="ls-short" aria-hidden="true">JA</span></a>
+  </nav>
+</header>
+
+<main>
+  <section class="section">
+    <h1 class="page-title"><span class="h-en" aria-hidden="true">LINE Stickers</span>LINE Stickers</h1>
+    <div class="stamp-hero">
+      <img src="../../img/stamps/main.webp" alt="Cat Tarot stickers (main image)" width="200" height="200">
+      <div>
+        <p class="stamp-title">猫タロット アールヌーヴォー<small>Cat Tarot Art Nouveau</small></p>
+        <p>The silver traveling cat and friends play the Major Arcana in gold and navy stickers.<br>
+          24 everyday phrases such as "Good morning," "Thank you" and "Understood." The words on the stickers are in Japanese.</p>
+        <div data-stamp-buy></div>
+      </div>
+    </div>
+    <div class="stamp-grid" id="stampGrid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>Come back and visit the cats anytime.</p>
+  <p class="note">Tarot readings are hints for enjoying your days.</p>
+  <p class="note"><a href="../privacy/">Privacy</a></p>
+</footer>
+
+<script src="../../js/common.js?v=24"></script>
+<script src="../../js/en/cards.js?v=24"></script>
+<script>
+  // Sticker list (1–22 are cards 0–XXI, 23 is the card back, 24 is "reversed")
+  (function () {
+    var S = window.Site, C = window.CARDS;
+    var extra = [{ name: "Card back", say: "Nice to meet you!" }, { name: "Reversed", say: "Sorry!" }];
+    var html = "";
+    for (var n = 1; n <= 24; n++) {
+      var c = n <= 22 ? C[n - 1] : extra[n - 23];
+      html += '<figure class="stamp"><img src="' + S.stampImg(n) + '" alt="' + S.esc(c.say) + ' (' + S.esc(c.name) + ')" loading="lazy">' +
+        "<figcaption>" + c.name + "</figcaption></figure>";
+    }
+    document.getElementById("stampGrid").innerHTML = html;
+  })();
+</script>
+</body>
+</html>

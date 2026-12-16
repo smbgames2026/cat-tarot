@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Tarot Reading (Celtic Cross · Horoscope · Two Choices) ― Cat Tarot</title>
+<meta name="description" content="Celtic Cross, Hexagram, Horoscope and Two Choices. Choose a theme and take your time with a free tarot reading by the cats.">
+<!-- OGP -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cat Tarot">
+<meta property="og:title" content="Grand Tarot Reading (Celtic Cross · Horoscope · Two Choices) ― Cat Tarot">
+<meta property="og:description" content="Celtic Cross, Hexagram, Horoscope and Two Choices. Choose a theme and take your time with a free tarot reading by the cats.">
+<meta property="og:url" content="https://smbgames2026.github.io/cat-tarot/en/reading/">
+<meta property="og:image" content="https://smbgames2026.github.io/cat-tarot/img/ogp_en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://smbgames2026.github.io/cat-tarot/en/reading/">
+<link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/reading/">
+<link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/reading/">
+<link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/reading/">
+<!-- /OGP -->
+<link rel="stylesheet" href="../../css/style.css?v=24">
+</head>
+<body data-root="../../" data-page="reading">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+<canvas id="sparks" class="sparks" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../">Cat Tarot</a>
+  <nav class="site-nav" aria-label="Site menu">
+    <a href="../tarot/" data-page="tarot">Reading</a>
+    <a href="../reading/" data-page="reading">Grand</a>
+    <a href="../cats/" data-page="cats">Cats</a>
+    <a href="../stamps/" data-page="stamps">Stickers</a>
+    <a class="lang-switch" href="../../reading/" hreflang="ja" lang="ja"><span class="ls-long">日本語</span><span class="ls-short" aria-hidden="true">JA</span></a>
+  </nav>
+</header>
+
+<main>
+  <section class="section">
+    <h1 class="page-title"><span class="h-en" aria-hidden="true">Grand Reading</span>Grand Reading</h1>
+    <p class="section-lead">Choose what you'd like to ask about and how to lay out the cards.<br>We'll take our time reading many cards together.</p>
+
+    <div class="setup" id="setup">
+      <h2 class="step"><span>1</span>Theme</h2>
+      <div class="chips" id="themes" role="group" aria-label="Theme"></div>
+      <p class="step-lead" id="themeLead">The overall flow of your life right now</p>
+
+      <h2 class="step"><span>2</span>Spread</h2>
+      <div class="modes modes-4" id="spreads" role="group" aria-label="Spread"></div>
+
+      <div class="choice-names" id="choiceNames" hidden>
+        <label>A <input id="nameA" maxlength="20" placeholder="e.g. Move house"></label>
+        <label>B <input id="nameB" maxlength="20" placeholder="e.g. Stay where I am"></label>
+        <p class="step-lead">Give names to the two options you're torn between (optional)</p>
+      </div>
+    </div>
+
+    <p class="chosen" id="chosen"></p>
+    <div class="stage" id="stage">
+      <div class="deck" id="deck" aria-hidden="true"></div>
+      <div class="board-wrap">
+        <div class="board" id="board" aria-live="polite"></div>
+        <ol class="legend" id="legend"></ol>
+      </div>
+      <div class="fan" id="fan" role="group" aria-label="Face-down cards"></div>
+    </div>
+    <p class="hint" id="hint"></p>
+
+    <div class="actions">
+      <button class="btn" id="drawBtn">Shuffle the cards</button>
+      <button class="btn btn-sub" id="autoBtn" hidden>Draw for me</button>
+      <button class="btn" id="openAllBtn" hidden>Turn over all</button>
+    </div>
+
+    <div class="readings" id="readings"></div>
+    <div class="summary" id="summary" hidden></div>
+    <div class="actions">
+      <button class="btn" id="againBtn" hidden>Read again</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>Come back and visit the cats anytime.</p>
+  <p class="note">Tarot readings are hints for enjoying your days.</p>
+  <p class="note"><a href="../privacy/">Privacy</a></p>
+</footer>
+
+<script src="../../js/common.js?v=24"></script>
+<script src="../../js/en/cards.js?v=24"></script>
+<script src="../../js/en/details.js?v=24"></script>
+<script src="../../js/en/spreads.js?v=24"></script>
+<script src="../../js/reading.js?v=24"></script>
+</body>
+</html>

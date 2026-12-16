@@ -492,6 +492,9 @@ button { font: inherit; color: inherit; }
 }
 .site-nav a:hover { background: rgba(222, 184, 110, .1); }
 .site-nav a[aria-current="page"] { color: var(--gold); border-color: rgba(222, 184, 110, .5); }
+.site-nav a.lang-switch { margin-left: 6px; border-color: rgba(222, 184, 110, .3); opacity: .85; }   /* 日本語 ⇄ English */
+.lang-switch .ls-short { display: none; }
+html[lang="en"] { --body: Georgia, "Times New Roman", "Yu Mincho", serif; }   /* 英語版の本文（端末にある字体を使う） */
 
 /* ---- トップのメニュー ---- */
 .menu-grid {
@@ -669,6 +672,9 @@ button { font: inherit; color: inherit; }
   .site-logo { font-size: 16px; letter-spacing: .04em; white-space: nowrap; }
   .site-nav { gap: 2px; }
   .site-nav a { font-size: 12.5px; padding: 3px 7px; white-space: nowrap; }
+  .site-nav a.lang-switch { margin-left: 0; padding: 3px 5px; }
+  .lang-switch .ls-long { display: none; }    /* 狭い画面では EN / JA と短く */
+  .lang-switch .ls-short { display: inline; }
 }
 
 /* ---- 文章のページ（プライバシーなど） ---- */

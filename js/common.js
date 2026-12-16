@@ -3,7 +3,11 @@
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
-  var root = document.body.dataset.root || "";
+  var root = document.body.dataset.root || "";   // 画像・CSS・JS のある、サイトの根元への相対パス
+  // 言語（2026-12-16 英語版を追加）。英語のページは /en/ の下にあり、<html lang="en">。T(日本語, 英語) で文を選ぶ
+  var lang = document.documentElement.lang === "en" ? "en" : "ja";
+  var T = function (ja, en) { return lang === "en" ? en : ja; };
+  var home = root + (lang === "en" ? "en/" : "");   // その言語のトップ（ページへのリンクはこちらから）
 
   // ---- 星空の背景 -----------------------------------------------------------
   (function sky() {
@@ -124,12 +128,12 @@
   // ---- LINE スタンプの宣伝 ---------------------------------------------------------
   // 販売ページの URL はここ1か所だけ。空のあいだは、リンクの代わりに「LINE STORE で検索してね」と出す
   var STAMP_URL = "https://store.line.me/stickershop/product/38717497/ja";
-  var STAMP_TITLE = "猫タロット アールヌーヴォー";
+  var STAMP_TITLE = "猫タロット アールヌーヴォー";   // ストアでの名前（日本語のまま）
   function stampImg(n) { return root + "img/stamps/" + String(n).padStart(2, "0") + ".webp"; }  // n: スタンプ番号 1〜24（カード i は i+1）
   function stampButton() {
     return STAMP_URL ?
-      '<a class="btn stamp-buy" href="' + STAMP_URL + '" target="_blank" rel="noopener">LINE STORE で見る</a>' :
-      '<p class="stamp-search">LINE STORE で「' + STAMP_TITLE + "」を検索してね</p>";
+      '<a class="btn stamp-buy" href="' + STAMP_URL + '" target="_blank" rel="noopener">' + T("LINE STORE で見る", "See on LINE STORE") + "</a>" :
+      '<p class="stamp-search">' + T("LINE STORE で「" + STAMP_TITLE + "」を検索してね", "Search “" + STAMP_TITLE + "” on LINE STORE") + "</p>";
   }
   document.querySelectorAll("[data-stamp-buy]").forEach(function (el) { el.innerHTML = stampButton(); });
   // 占いのあとに出す宣伝。cards: 引いたカードの番号（重複なし、先頭から最大4枚を見せる）
@@ -138,16 +142,17 @@
     cards.forEach(function (i) { if (seen.indexOf(i) < 0) { seen.push(i); list.push(i); } });
     list = list.slice(0, 4);
     return '<aside class="stamp-promo"><p class="sp-lead">' +
-      (list.length === 1 ? "この猫は" : "この猫たちは") + "、LINEスタンプにもなっているよ</p>" +
+      T((list.length === 1 ? "この猫は" : "この猫たちは") + "、LINEスタンプにもなっているよ",
+        (list.length === 1 ? "This cat is also a LINE sticker!" : "These cats are also LINE stickers!")) + "</p>" +
       '<div class="sp-imgs">' + list.map(function (i) {
-        return '<img src="' + stampImg(i + 1) + '" alt="' + (window.CARDS ? window.CARDS[i].name + "のスタンプ" : "") + '" loading="lazy">';
+        return '<img src="' + stampImg(i + 1) + '" alt="' + (window.CARDS ? T(window.CARDS[i].name + "のスタンプ", window.CARDS[i].name + " sticker") : "") + '" loading="lazy">';
       }).join("") + "</div>" +
-      '<p class="sp-links"><a href="' + root + 'stamps/">スタンプを全部見る</a></p>' + stampButton() + "</aside>";
+      '<p class="sp-links"><a href="' + home + 'stamps/">' + T("スタンプを全部見る", "See all the stickers") + "</a></p>" + stampButton() + "</aside>";
   }
 
   // ---- 結果のシェア ---------------------------------------------------------------
   // X・LINE へは、押したときだけ移動する（ページから自動で送るものはない）。送る文に、二択で入力した名前などは入れない
-  var HASHTAG = "猫タロット";
+  var HASHTAG = T("猫タロット", "CatTarot");
   function pageUrl() {
     var c = document.querySelector('link[rel="canonical"]');
     return c ? c.href : location.href.split("#")[0];
@@ -156,23 +161,23 @@
     var url = pageUrl(), enc = encodeURIComponent;
     var x = "https://twitter.com/intent/tweet?text=" + enc(text) + "&url=" + enc(url) + "&hashtags=" + enc(HASHTAG);
     var line = "https://line.me/R/share?text=" + enc(text + "\n" + url);
-    return '<div class="share" data-text="' + esc(text) + '"><p class="share-lead">結果をシェアする</p><div class="share-btns">' +
-      '<a class="share-btn share-x" href="' + x + '" target="_blank" rel="noopener">X でポスト</a>' +
-      '<a class="share-btn share-line" href="' + line + '" target="_blank" rel="noopener">LINE で送る</a>' +
-      (navigator.share ? '<button class="share-btn share-more" type="button">ほかのアプリ</button>' : "") +
-      '<button class="share-btn share-copy" type="button">文をコピー</button></div></div>';
+    return '<div class="share" data-text="' + esc(text) + '"><p class="share-lead">' + T("結果をシェアする", "Share your reading") + '</p><div class="share-btns">' +
+      '<a class="share-btn share-x" href="' + x + '" target="_blank" rel="noopener">' + T("X でポスト", "Post on X") + "</a>" +
+      '<a class="share-btn share-line" href="' + line + '" target="_blank" rel="noopener">' + T("LINE で送る", "Send on LINE") + "</a>" +
+      (navigator.share ? '<button class="share-btn share-more" type="button">' + T("ほかのアプリ", "Other apps") + "</button>" : "") +
+      '<button class="share-btn share-copy" type="button">' + T("文をコピー", "Copy text") + "</button></div></div>";
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".share-more, .share-copy");
     if (!b) return;
     var box = b.closest(".share"), text = box.dataset.text, url = pageUrl();
     if (b.classList.contains("share-more")) {
-      navigator.share({ title: "猫タロット", text: text + " #" + HASHTAG, url: url }).catch(function () {});
+      navigator.share({ title: T("猫タロット", "Cat Tarot"), text: text + " #" + HASHTAG, url: url }).catch(function () {});
     } else {
       (navigator.clipboard ? navigator.clipboard.writeText(text + " #" + HASHTAG + "\n" + url) : Promise.reject())
-        .then(function () { b.textContent = "コピーしました"; })
-        .catch(function () { b.textContent = "コピーできませんでした"; });
-      setTimeout(function () { b.textContent = "文をコピー"; }, 2500);
+        .then(function () { b.textContent = T("コピーしました", "Copied"); })
+        .catch(function () { b.textContent = T("コピーできませんでした", "Couldn't copy"); });
+      setTimeout(function () { b.textContent = T("文をコピー", "Copy text"); }, 2500);
     }
   });
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -183,10 +188,14 @@
     stampPromo: stampPromo,
     stampTitle: STAMP_TITLE,
     root: root,
+    home: home,
+    lang: lang,
+    t: T,
     reduce: reduce,
     $: $,
     burst: burst,
-    cardImg: function (i) { return root + "img/cards/" + String(i).padStart(2, "0") + ".webp?v=2"; },
+    // 英語版のカードは名前の札が英語（img/cards/en/）
+    cardImg: function (i) { return root + "img/cards/" + (lang === "en" ? "en/" : "") + String(i).padStart(2, "0") + ".webp?v=2"; },
     BACK: root + "img/cards/back.webp?v=7",
     esc: function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); },
     wait: function (ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
