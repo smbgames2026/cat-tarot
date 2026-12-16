@@ -102,10 +102,33 @@
           (r.id === "sun" ? '<br><a href="../#today-' + s.id + '">' + esc(T(s.name + "の今日の運勢を見る", "See today's fortune for " + s.name)) + "</a>" : "") + "</p></div></section>";
       }).join("") + "</div>" +
       (c.houses ? houseList(c, rows) : "") +
+      aspectList(c, !!edge) +
       S.shareBlock(T("わたしの星の配置は ", "My natal chart: ") + head.join(T("／", " / "))) +
       "</article>";
     box.scrollIntoView({ behavior: S.reduce ? "auto" : "smooth", block: "start" });
     box.focus({ preventScroll: true });
+  }
+
+  // ---- アスペクト -----------------------------------------------------------------------
+
+  function aspectsOf(c) { return A.aspects(c, ["sun", "moon", "mercury", "venus", "mars"]); }   // 解説ページでも使うので、関数の中に書く
+  function grp(type) { return type === "conj" ? "c" : (type === "square" || type === "opp") ? "h" : "s"; }
+  function aspectList(c, noTime) {
+    var list = aspectsOf(c), AT = D.aspects.type;
+    var h = '<h3 class="n-sub">' + T("星どうしの角度（アスペクト）", "Aspects: Angles Between Planets") + "</h3>" +
+      '<p class="n-sub-lead">' + T("星どうしが特別な角度にあると、おたがいの力が結びつきます。青い線は調和、赤い線は緊張の角度です。",
+        "When two planets form a special angle, their energies link up. Blue lines are harmonious angles; red lines are tense ones.") + "</p>";
+    if (!list.length) return h + '<p class="n-none">' + T("主なアスペクトはありません。それぞれの星が、自分のペースで自由に力を出すタイプです。",
+      "There are no major aspects. Each planet works freely, at its own pace.") + "</p>";
+    return h + (noTime ? '<p class="n-warn">' + T("月は1日で約13度動くので、月のアスペクトは生まれた時刻によって変わることがあります。",
+      "The Moon moves about 13° a day, so its aspects may change with your birth time.") + "</p>" : "") +
+      '<ul class="n-asps">' + list.map(function (x) {
+        var t = AT[x.type], text = D.aspects.pair[x.a + "-" + x.b][grp(x.type)];
+        return '<li class="n-asp n-asp-' + grp(x.type) + '"><p class="na-head"><span class="n-gl">' + GLYPH[x.a] + "\ufe0e</span>" + esc(BODY[x.a].name) +
+          ' <span class="na-sym" aria-hidden="true">' + t[1] + "\ufe0e</span> " + '<span class="n-gl">' + GLYPH[x.b] + "\ufe0e</span>" + esc(BODY[x.b].name) + "</p>" +
+          '<p class="na-type">' + esc(t[0]) + '<span class="na-orb">' + T("誤差 ", "orb ") + x.orb.toFixed(1) + "°</span><br><small>" + esc(t[2]) + "</small></p>" +
+          "<p>" + esc(text) + "</p></li>";
+      }).join("") + "</ul>";
   }
 
   // ---- ハウス ---------------------------------------------------------------------------
@@ -139,24 +162,25 @@
       o.push('<line x1="' + l1[0] + '" y1="' + l1[1] + '" x2="' + l2[0] + '" y2="' + l2[1] + '" class="nw-div"/>');
     });
     [R1, R2, R3].forEach(function (r) { o.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="nw-ring"/>'); });
+    // 内側の円（R5）にアスペクトの線を引く。R3〜R5 の帯にハウスの区切りと番号
+    var R5 = 94;
+    o.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + R5 + '" class="nw-ring nw-inner"/>');
     if (c.houses) {
-      var R4 = 46;
-      o.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + R4 + '" class="nw-ring nw-inner"/>');
       c.houses.forEach(function (h, i) {
-        if (i % 3) {   // 1・4・7・10 は軸の線と同じなので描かない
-          var p1 = pt(R3, h), p2 = pt(R4, h);
-          o.push('<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" class="nw-house"/>');
-        }
-        var mid = h + A.norm(c.houses[(i + 1) % 12] - h) / 2, q = pt(R4 + 14, mid);
+        var p1 = pt(R3, h), p2 = pt(R5, h);
+        o.push('<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" class="' + (i % 3 ? "nw-house" : "nw-axis") + '"/>');
+        var mid = h + A.norm(c.houses[(i + 1) % 12] - h) / 2, q = pt((R3 + R5) / 2, mid);
         o.push('<text x="' + q[0] + '" y="' + q[1] + '" class="nw-hno">' + (i + 1) + "</text>");
       });
     }
+    aspectsOf(c).forEach(function (x) {
+      if (x.type === "conj") return;   // 重なっている星は線にしない
+      var p1 = pt(R5, c[x.a]), p2 = pt(R5, c[x.b]);
+      o.push('<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" class="nw-asp nw-' + (x.type === "square" || x.type === "opp" ? "hard" : "soft") + '"/>');
+    });
     if (typeof c.asc === "number") {
-      var a1 = pt(R3, c.asc), a2 = pt(R3, c.asc + 180), m1 = pt(R3, c.mc), m2 = pt(R3, c.mc + 180);
-      o.push('<line x1="' + a1[0] + '" y1="' + a1[1] + '" x2="' + a2[0] + '" y2="' + a2[1] + '" class="nw-axis"/>');
-      o.push('<line x1="' + m1[0] + '" y1="' + m1[1] + '" x2="' + m2[0] + '" y2="' + m2[1] + '" class="nw-axis nw-mc"/>');
       [["AC", c.asc], ["DC", c.asc + 180], ["MC", c.mc], ["IC", c.mc + 180]].forEach(function (x) {
-        var q = pt(R3 - 14, x[1]);
+        var q = pt(R5 - 11, x[1]);
         o.push('<text x="' + q[0] + '" y="' + q[1] + '" class="nw-ax">' + x[0] + "</text>");
       });
     }

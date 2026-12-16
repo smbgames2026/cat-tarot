@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <meta name="theme-color" content="#1b2542">
-<link rel="stylesheet" href="../../../css/style.css?v=28">
+<link rel="stylesheet" href="../../../css/style.css?v=29">
 </head>
 <body data-root="../../../" data-page="horoscope">
 <canvas id="sky" class="sky" aria-hidden="true"></canvas>
@@ -47,6 +47,7 @@
         <li><a href="#elements">12星座と4つの元素</a></li>
         <li><a href="#asc">アセンダントとMC</a></li>
         <li><a href="#houses">ハウス（12の部屋）</a></li>
+        <li><a href="#aspects">アスペクト（星どうしの角度）</a></li>
         <li><a href="#tips">読み方のコツ</a></li>
         <li><a href="#example">例のチャートを読んでみる</a></li>
         <li><a href="#faq">よくある質問</a></li>
@@ -69,6 +70,7 @@
       <li><b>左の「AC」</b>がアセンダント、生まれた瞬間の東の地平線です。横の線が地平線で、<b>上半分はそのとき空にあった星、下半分は地平線の下にあった星</b>です。</li>
       <li><b>上の「MC」</b>は、空のいちばん高いところ（南の空）の方向です。点線で示しています。</li>
       <li><b>内側の小さな数字（1〜12）</b>はハウスの番号です。細い線がハウスの区切りです。</li>
+      <li><b>中央の円</b>には、星どうしが特別な角度にあるとき、アスペクトの線（青＝調和、赤＝緊張）が引かれます。この例にはありませんが、<a href="#aspects">アスペクトの章</a>で別の例を紹介します。</li>
     </ol>
     <p>例のチャートは朝9時生まれなので、太陽（☉&#xFE0E;）は東の空、つまり左上にあります。お昼に生まれた人なら太陽はMCの近くに、夜に生まれた人なら下半分に来ます。</p>
 
@@ -134,6 +136,39 @@
     <p>天体が入っていない部屋もありますが、その場面が苦手という意味ではありません。天体が集まっている部屋は、あなたが自然と力をそそぎやすい場面です。また、円の<b>上半分（7〜12ハウス）は外の世界や社会、下半分（1〜6ハウス）は自分自身や身近な暮らし</b>に関わる部屋です。</p>
     <p>ハウスの区切り方にはいくつかの方式があり、このサイトでは、いま最も広く使われている「プラシーダス方式」で計算しています。ハウスは時刻で大きく変わるので、生まれた時刻がわからないときは出しません。</p>
 
+    <h2 id="aspects">アスペクト（星どうしの角度）</h2>
+    <p>チャートの中央の円に引かれた線は、<b>アスペクト</b>と呼ばれる星どうしの角度を表しています。2つの星が特別な角度にあると、おたがいの力が結びついて、性格にくっきりとした特徴が出ます。</p>
+    <div class="g-table-wrap">
+      <table class="g-table ng-table">
+        <thead><tr><th>角度</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><th><span class="ng-gl">☌&#xFE0E;</span>コンジャンクション（0°）<br><small>線：なし（星が重なる）</small></th><td>2つの星が重なり、力がひとつに合わさる</td></tr>
+          <tr><th><span class="ng-gl">⚹&#xFE0E;</span>セクスタイル（60°）<br><small>線：青</small></th><td>ほどよく助け合う、チャンスの角度</td></tr>
+          <tr><th><span class="ng-gl">□&#xFE0E;</span>スクエア（90°）<br><small>線：赤</small></th><td>ぶつかり合って、成長をうながす角度</td></tr>
+          <tr><th><span class="ng-gl">△&#xFE0E;</span>トライン（120°）<br><small>線：青</small></th><td>自然に調和する、才能の角度</td></tr>
+          <tr><th><span class="ng-gl">☍&#xFE0E;</span>オポジション（180°）<br><small>線：赤</small></th><td>向かい合い、バランスをとることを学ぶ角度</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>ちょうどの角度でなくても、数度のずれ（オーブ）までは同じアスペクトとみなします。このサイトでは、0°と180°は8度、90°と120°は7度、60°は5度まで認めています。ずれが小さいほど、結びつきは強くなります。</p>
+    <p><b>赤い線（緊張）は、悪い意味ではありません。</b>ぶつかり合う力は、努力や成長のエンジンになります。青い線（調和）は生まれ持った才能ですが、楽にできるぶん、意識しないと眠ったままになることもあります。</p>
+    <figure class="ng-example">
+      <div id="ngWheel2" class="ng-wheel"></div>
+      <figcaption>アスペクトの例：1995年5月13日 12時00分 東京生まれのチャート</figcaption>
+    </figure>
+    <div class="g-table-wrap">
+      <table class="g-table ng-table">
+        <thead><tr><th>組み合わせ</th><th>読み方</th></tr></thead>
+        <tbody>
+          <tr><th>金星 △ 火星<br><small>トライン・誤差0.7°</small></th><td>愛し方と行動力のバランスがよく、恋もものづくりも楽しめる人。</td></tr>
+          <tr><th>月 ☍ 金星<br><small>オポジション・誤差2.3°</small></th><td>甘えたい気持ちと理想のあいだで揺れながら、人との心地よい距離のとり方を学んでいきます。</td></tr>
+          <tr><th>太陽 □ 火星<br><small>スクエア・誤差2.7°</small></th><td>情熱が強く、空回りすることも。その熱さを目標に向けると、大きな力になります。</td></tr>
+          <tr><th>月 ⚹ 火星<br><small>セクスタイル・誤差3.0°</small></th><td>気持ちに素直に、元気よく動ける人。大切な人のためなら、すぐに力を貸します。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>はじめの例のチャート（2000年4月1日）には、主なアスペクトがありません。これはめずらしいことではなく、それぞれの星が結びつきにしばられず、自分のペースで力を出すタイプと読みます。</p>
+
     <h2 id="tips">読み方のコツ</h2>
     <ol class="ng-tips">
       <li><b>まず「3つの柱」から。</b>太陽（こうありたい自分）、月（素顔の自分）、アセンダント（人から見た自分）の3つを見るだけで、その人の輪郭がつかめます。</li>
@@ -186,8 +221,8 @@
       <p>西洋占星術の12星座は、春分の日に太陽がある点を牡羊座の0度として、黄道を30度ずつ区切ったものです。実際の空の星座の形とは、長い年月のあいだに約1星座分ずれています。占いの12星座は、季節と結びついた「空の区切り」だと考えてください。</p>
     </details>
     <details class="g-faq">
-      <summary>木星や土星、アスペクトは？</summary>
-      <p>今のチャートでは、一人ひとりの性格をよく表す太陽・月・水星・金星・火星とアセンダント、そして12のハウスを読んでいます。星どうしの角度（アスペクト）の読み方も、これから加えていく予定です。</p>
+      <summary>木星や土星は？</summary>
+      <p>今のチャートでは、一人ひとりの性格をよく表す太陽・月・水星・金星・火星とアセンダント、12のハウス、そしてそれらの星どうしの角度（アスペクト）を読んでいます。木星より遠い星はゆっくり動くので、同じころに生まれた人どうしで共通することが多く、今は入れていません。</p>
     </details>
 
     <div class="g-end">
@@ -205,9 +240,10 @@
 </footer>
 
 <script>window.NATAL = {"signs": [{"id": "aries", "sym": "♈︎", "name": "牡羊座", "el": "fire", "card": 4, "cat": "皇帝（メインクーン）"}, {"id": "taurus", "sym": "♉︎", "name": "牡牛座", "el": "earth", "card": 5, "cat": "教皇（スコティッシュフォールド）"}, {"id": "gemini", "sym": "♊︎", "name": "双子座", "el": "air", "card": 6, "cat": "恋人（ラグドール）"}, {"id": "cancer", "sym": "♋︎", "name": "蟹座", "el": "water", "card": 7, "cat": "戦車（ベンガル）"}, {"id": "leo", "sym": "♌︎", "name": "獅子座", "el": "fire", "card": 8, "cat": "力（茶トラ）"}, {"id": "virgo", "sym": "♍︎", "name": "乙女座", "el": "earth", "card": 9, "cat": "隠者（シャム）"}, {"id": "libra", "sym": "♎︎", "name": "天秤座", "el": "air", "card": 11, "cat": "正義（金の目の白猫）"}, {"id": "scorpio", "sym": "♏︎", "name": "蠍座", "el": "water", "card": 13, "cat": "死神（スフィンクス）"}, {"id": "sagittarius", "sym": "♐︎", "name": "射手座", "el": "fire", "card": 14, "cat": "節制（ソマリ）"}, {"id": "capricorn", "sym": "♑︎", "name": "山羊座", "el": "earth", "card": 15, "cat": "悪魔（デボンレックス）"}, {"id": "aquarius", "sym": "♒︎", "name": "水瓶座", "el": "air", "card": 17, "cat": "星（青い目の白猫）"}, {"id": "pisces", "sym": "♓︎", "name": "魚座", "el": "water", "card": 18, "cat": "月（サビ猫）"}], "bodies": [{"id": "sun", "sym": "☉", "name": "太陽", "mean": "性格の中心・生きる力"}, {"id": "moon", "sym": "☽", "name": "月", "mean": "心の素顔・安心できること"}, {"id": "asc", "sym": "AC", "name": "アセンダント", "mean": "第一印象・ふるまい"}, {"id": "mercury", "sym": "☿", "name": "水星", "mean": "考え方・話し方"}, {"id": "venus", "sym": "♀", "name": "金星", "mean": "愛し方・好きなもの"}, {"id": "mars", "sym": "♂", "name": "火星", "mean": "行動力・情熱"}]};</script>
-<script src="../../../js/common.js?v=28"></script>
-<script src="../../../js/astro.js?v=28"></script>
-<script src="../../../js/natal.js?v=28"></script>
+<script src="../../../js/common.js?v=29"></script>
+<script src="../../../js/astro.js?v=29"></script>
+<script src="../../../js/natal.js?v=29"></script>
 <script>document.getElementById("ngWheel").innerHTML = window.NatalWheel(Astro.chart(Astro.toUTC(2000, 4, 1, 9, 0, "Asia/Tokyo"), 35.69, 139.69));</script>
+<script>document.getElementById("ngWheel2").innerHTML = window.NatalWheel(Astro.chart(Astro.toUTC(1995, 5, 13, 12, 0, "Asia/Tokyo"), 35.69, 139.69));</script>
 </body>
 </html>

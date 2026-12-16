@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Kaisei Decol";
-  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=28") format("woff");
+  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=29") format("woff");
   font-weight: 700;
   font-display: swap;
 }
@@ -969,3 +969,20 @@ html[lang="en"] { --body: Georgia, "Times New Roman", "Yu Mincho", serif; }   /*
 .n-table thead th { font-size: 12px; color: var(--cream); opacity: .6; font-family: var(--body); padding-bottom: 2px; }
 .n-table td { white-space: nowrap; }
 .n-table .n-hcol, .n-table thead th:last-child { text-align: center; }
+/* アスペクト（2026-12-17） */
+.nw-asp { stroke-width: 1.4; opacity: .85; }
+.nw-soft { stroke: #6fc3b6; }
+.nw-hard { stroke: #e0707f; }
+.n-asps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.n-asp { padding: 12px 14px; border-radius: 12px; background: rgba(20, 28, 50, .6); border: 1px solid rgba(222, 184, 110, .25); border-left: 3px solid var(--gold); }
+.n-asp-s { border-left-color: #6fc3b6; } .n-asp-h { border-left-color: #e0707f; }
+.n-asp p { margin: 4px 0 0; line-height: 1.8; font-size: 15px; }
+.na-head { font-family: var(--display); color: var(--gold); font-size: 16px !important; margin-top: 0 !important; }
+.na-sym { display: inline-block; min-width: 1.4em; text-align: center; color: var(--gold-hi); font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", serif; }
+.n-asp-s .na-sym { color: #6fc3b6; } .n-asp-h .na-sym { color: #e0707f; }
+.na-type { font-size: 14px !important; color: var(--cream); }
+.na-type small { opacity: .7; }
+.na-orb { margin-left: 8px; opacity: .6; font-size: 12px; }
+.n-none { text-align: center; opacity: .85; }
+@media (max-width: 760px) { .n-asps { grid-template-columns: 1fr; } }
+.ng-table tbody th { white-space: normal; }

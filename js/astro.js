@@ -100,6 +100,24 @@
     return 1;
   }
 
+  // アスペクト（天体どうしの角度）。主な5種類と、許す誤差（オーブ）
+  var ASPECTS = [["conj", 0, 8], ["sext", 60, 5], ["square", 90, 7], ["trine", 120, 7], ["opp", 180, 8]];
+  // ids の天体の組ごとに、いちばん近いアスペクトを探す。返す: [{ a, b, type, angle, orb }]（オーブの小さい順）
+  function aspects(c, ids) {
+    var out = [];
+    for (var i = 0; i < ids.length; i++) for (var j = i + 1; j < ids.length; j++) {
+      var d = norm(c[ids[i]] - c[ids[j]]);
+      if (d > 180) d = 360 - d;
+      var best = null;
+      ASPECTS.forEach(function (x) {
+        var orb = Math.abs(d - x[1]);
+        if (orb <= x[2] && (!best || orb < best.orb)) best = { a: ids[i], b: ids[j], type: x[0], angle: x[1], orb: orb };
+      });
+      if (best) out.push(best);
+    }
+    return out.sort(function (x, y) { return x.orb - y.orb; });
+  }
+
   // その土地の時計の時刻 → UTC のミリ秒（夏時間や昔の時差は、ブラウザの時差データにまかせる）
   function tzOffset(ms, tz) {
     var p = {};
@@ -113,7 +131,7 @@
     return g - tzOffset(u, tz);
   }
 
-  var api = { chart: chart, toUTC: toUTC, norm: norm, houseOf: houseOf, _placidusCusp: placidusCusp };
+  var api = { chart: chart, toUTC: toUTC, norm: norm, houseOf: houseOf, aspects: aspects, _placidusCusp: placidusCusp };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Astro = api;
 })(this);

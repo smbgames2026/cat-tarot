@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../../site.webmanifest">
 <meta name="theme-color" content="#1b2542">
-<link rel="stylesheet" href="../../../../css/style.css?v=28">
+<link rel="stylesheet" href="../../../../css/style.css?v=29">
 </head>
 <body data-root="../../../../" data-page="horoscope">
 <canvas id="sky" class="sky" aria-hidden="true"></canvas>
@@ -47,6 +47,7 @@
         <li><a href="#elements">The 12 signs and four elements</a></li>
         <li><a href="#asc">The Ascendant and MC</a></li>
         <li><a href="#houses">The 12 houses</a></li>
+        <li><a href="#aspects">Aspects</a></li>
         <li><a href="#tips">Tips for reading</a></li>
         <li><a href="#example">Reading an example chart</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -69,6 +70,7 @@
       <li><b>"AC" on the left</b> is the Ascendant: the eastern horizon at the moment of birth. The horizontal line is the horizon. <b>The top half shows what was above the horizon at that moment; the bottom half, what was below it.</b></li>
       <li><b>"MC" near the top</b> points to the highest part of the sky (toward the south, seen from the Northern Hemisphere), shown with a dotted line.</li>
       <li><b>The small numbers inside (1–12)</b> are the house numbers. The thin lines mark where each house begins.</li>
+      <li><b>The central circle</b> holds aspect lines when planets form special angles (blue for harmonious, red for tense). This example has none, but <a href="#aspects">the aspects section</a> shows another chart.</li>
     </ol>
     <p>The example person was born at 9 in the morning, so the Sun (☉&#xFE0E;) is in the eastern sky, at the upper left. Someone born around noon would have the Sun near the MC; someone born at night would have it in the bottom half.</p>
 
@@ -134,6 +136,39 @@
     <p>Some houses will be empty, and that doesn't mean you're weak in that area. Houses with several planets are the parts of life where you naturally put your energy. The <b>top half of the wheel (houses 7–12) relates to the outside world and society, and the bottom half (houses 1–6) to yourself and your everyday life</b>.</p>
     <p>There are several ways to divide the houses. This site uses the Placidus system, the most widely used today. Because houses depend heavily on the time of birth, they aren't shown when the birth time is unknown.</p>
 
+    <h2 id="aspects">Aspects: angles between planets</h2>
+    <p>The lines drawn inside the central circle show <b>aspects</b>, the angles between planets. When two planets form a special angle, their energies link up and give your character a distinct flavor.</p>
+    <div class="g-table-wrap">
+      <table class="g-table ng-table">
+        <thead><tr><th>Aspect</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th><span class="ng-gl">☌&#xFE0E;</span>Conjunction (0°)<br><small>Line: None (planets overlap)</small></th><td>The two planets merge, combining their strength</td></tr>
+          <tr><th><span class="ng-gl">⚹&#xFE0E;</span>Sextile (60°)<br><small>Line: Blue</small></th><td>A friendly angle of opportunity where they help each other</td></tr>
+          <tr><th><span class="ng-gl">□&#xFE0E;</span>Square (90°)<br><small>Line: Red</small></th><td>A tense angle where they clash and push you to grow</td></tr>
+          <tr><th><span class="ng-gl">△&#xFE0E;</span>Trine (120°)<br><small>Line: Blue</small></th><td>A smooth, harmonious angle that shows natural talent</td></tr>
+          <tr><th><span class="ng-gl">☍&#xFE0E;</span>Opposition (180°)<br><small>Line: Red</small></th><td>The planets face each other, and you learn to balance them</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The angle doesn't have to be exact: a few degrees of leeway, called the orb, still counts. On this site we allow 8° for 0° and 180°, 7° for 90° and 120°, and 5° for 60°. The smaller the orb, the stronger the link.</p>
+    <p><b>Red (tense) lines aren't bad news.</b> Forces that clash become an engine for effort and growth. Blue (harmonious) lines are natural gifts, but because they come easily, they can stay asleep unless you use them on purpose.</p>
+    <figure class="ng-example">
+      <div id="ngWheel2" class="ng-wheel"></div>
+      <figcaption>Aspect example: a chart for someone born May 13, 1995, at 12:00 PM in Tokyo</figcaption>
+    </figure>
+    <div class="g-table-wrap">
+      <table class="g-table ng-table">
+        <thead><tr><th>Pair</th><th>How to read it</th></tr></thead>
+        <tbody>
+          <tr><th>Venus △ Mars<br><small>Trine, orb 0.7°</small></th><td>Love and drive are well balanced; this person enjoys both romance and making things.</td></tr>
+          <tr><th>Moon ☍ Venus<br><small>Opposition, orb 2.3°</small></th><td>Wavering between wanting comfort and holding to an ideal, they learn how to find a comfortable distance with people.</td></tr>
+          <tr><th>Sun □ Mars<br><small>Square, orb 2.7°</small></th><td>Strong passion that can spin its wheels. Aimed at a goal, that heat becomes real power.</td></tr>
+          <tr><th>Moon ⚹ Mars<br><small>Sextile, orb 3.0°</small></th><td>They act on their feelings honestly and energetically, and lend a hand right away for someone they care about.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The first example chart (April 1, 2000) has no major aspects. That isn't unusual: it simply reads as someone whose planets each work freely, at their own pace.</p>
+
     <h2 id="tips">Tips for reading</h2>
     <ol class="ng-tips">
       <li><b>Start with the "big three."</b> The Sun (who you want to be), the Moon (who you are inside), and the Ascendant (how others see you) are enough to sketch a person's outline.</li>
@@ -186,8 +221,8 @@
       <p>In Western astrology, the 12 signs start from 0° Aries, the point where the Sun sits at the March equinox, and divide the ecliptic into 30-degree sections. Over the centuries, the actual constellations have drifted by about one sign from these sections. Think of the astrological signs as seasonal divisions of the sky rather than star patterns.</p>
     </details>
     <details class="g-faq">
-      <summary>What about Jupiter, Saturn, and aspects?</summary>
-      <p>For now, our charts read the Sun, Moon, Mercury, Venus, Mars, and the Ascendant, which say the most about personal character, along with the 12 houses. We plan to add a guide to aspects (the angles between planets) later on.</p>
+      <summary>What about Jupiter and Saturn?</summary>
+      <p>For now, our charts read the Sun, Moon, Mercury, Venus, Mars, and the Ascendant, which say the most about personal character, along with the 12 houses and the aspects between these planets. The planets beyond Jupiter move slowly, so they tend to be shared by everyone born around the same time, and we leave them out for now.</p>
     </details>
 
     <div class="g-end">
@@ -205,9 +240,10 @@
 </footer>
 
 <script>window.NATAL = {"signs": [{"id": "aries", "sym": "♈︎", "name": "Aries", "el": "fire", "card": 4, "cat": "The Emperor (Maine Coon)"}, {"id": "taurus", "sym": "♉︎", "name": "Taurus", "el": "earth", "card": 5, "cat": "The Hierophant (Scottish Fold)"}, {"id": "gemini", "sym": "♊︎", "name": "Gemini", "el": "air", "card": 6, "cat": "The Lovers (two Ragdolls)"}, {"id": "cancer", "sym": "♋︎", "name": "Cancer", "el": "water", "card": 7, "cat": "The Chariot (Bengal)"}, {"id": "leo", "sym": "♌︎", "name": "Leo", "el": "fire", "card": 8, "cat": "Strength (orange tabby)"}, {"id": "virgo", "sym": "♍︎", "name": "Virgo", "el": "earth", "card": 9, "cat": "The Hermit (Siamese)"}, {"id": "libra", "sym": "♎︎", "name": "Libra", "el": "air", "card": 11, "cat": "Justice (golden-eyed white cat)"}, {"id": "scorpio", "sym": "♏︎", "name": "Scorpio", "el": "water", "card": 13, "cat": "Death (Sphynx)"}, {"id": "sagittarius", "sym": "♐︎", "name": "Sagittarius", "el": "fire", "card": 14, "cat": "Temperance (Somali)"}, {"id": "capricorn", "sym": "♑︎", "name": "Capricorn", "el": "earth", "card": 15, "cat": "The Devil (Devon Rex)"}, {"id": "aquarius", "sym": "♒︎", "name": "Aquarius", "el": "air", "card": 17, "cat": "The Star (blue-eyed white cat)"}, {"id": "pisces", "sym": "♓︎", "name": "Pisces", "el": "water", "card": 18, "cat": "The Moon (tortoiseshell)"}], "bodies": [{"id": "sun", "sym": "☉", "name": "Sun", "mean": "Core personality & life force"}, {"id": "moon", "sym": "☽", "name": "Moon", "mean": "Your inner self & what comforts you"}, {"id": "asc", "sym": "AC", "name": "Ascendant", "mean": "First impressions & manner"}, {"id": "mercury", "sym": "☿", "name": "Mercury", "mean": "How you think & speak"}, {"id": "venus", "sym": "♀", "name": "Venus", "mean": "How you love & what you enjoy"}, {"id": "mars", "sym": "♂", "name": "Mars", "mean": "Drive & passion"}]};</script>
-<script src="../../../../js/common.js?v=28"></script>
-<script src="../../../../js/astro.js?v=28"></script>
-<script src="../../../../js/natal.js?v=28"></script>
+<script src="../../../../js/common.js?v=29"></script>
+<script src="../../../../js/astro.js?v=29"></script>
+<script src="../../../../js/natal.js?v=29"></script>
 <script>document.getElementById("ngWheel").innerHTML = window.NatalWheel(Astro.chart(Astro.toUTC(2000, 4, 1, 9, 0, "Asia/Tokyo"), 35.69, 139.69));</script>
+<script>document.getElementById("ngWheel2").innerHTML = window.NatalWheel(Astro.chart(Astro.toUTC(1995, 5, 13, 12, 0, "Asia/Tokyo"), 35.69, 139.69));</script>
 </body>
 </html>
