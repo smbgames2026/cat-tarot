@@ -182,6 +182,7 @@
   });
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  var CARD_SLUG = ["fool", "magician", "high-priestess", "empress", "emperor", "hierophant", "lovers", "chariot", "strength", "hermit", "wheel-of-fortune", "justice", "hanged-man", "death", "temperance", "devil", "tower", "star", "moon", "sun", "judgement", "world"];
   window.Site = {
     shareBlock: shareBlock,
     stampImg: stampImg,
@@ -197,6 +198,9 @@
     // 英語版のカードは名前の札が英語（img/cards/en/）
     cardImg: function (i) { return root + "img/cards/" + (lang === "en" ? "en/" : "") + String(i).padStart(2, "0") + ".webp?v=2"; },
     BACK: root + "img/cards/back.webp?v=7",
+    // カードの意味のページ（cards/<slug>/。tools/web_card_pages.py の SLUG と同じ並び）
+    cardUrl: function (i) { return home + "cards/" + CARD_SLUG[i] + "/"; },
+    cardLink: function (i) { return '<p class="r-more"><a href="' + home + "cards/" + CARD_SLUG[i] + '/">' + T("このカードの意味をくわしく →", "More about this card →") + "</a></p>"; },
     esc: function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); },
     wait: function (ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
   };

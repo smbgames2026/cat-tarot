@@ -209,7 +209,8 @@
       '<p class="r-text">' + m.text + "</p>" +
       '<p class="r-cat">— ' + T(c.cat + "より", "from " + c.cat) + "</p>" +
       R.detailHTML(d.i, d.rev, false) +
-      '<p class="r-astro">' + T("対応する星：" + ASTRO[d.i] + "（" + R.element(d.i) + "）", "Astrology: " + ASTRO[d.i] + " (" + R.element(d.i) + ")") + "</p>";
+      '<p class="r-astro">' + T("対応する星：" + ASTRO[d.i] + "（" + R.element(d.i) + "）", "Astrology: " + ASTRO[d.i] + " (" + R.element(d.i) + ")") + "</p>" +
+      S.cardLink(d.i);
     readings.appendChild(el);
   }
 

@@ -160,7 +160,8 @@
       (mode === 3 ? R.posLine(SPREAD[p].type, c, d.rev) : "") +
       '<p class="r-text">' + m.text + "</p>" +
       '<p class="r-cat">— ' + T(c.cat + "より", "from " + c.cat) + "</p>" +
-      R.detailHTML(d.i, d.rev, mode === 1);
+      R.detailHTML(d.i, d.rev, mode === 1) +
+      S.cardLink(d.i);
     readings.appendChild(el);
     if (mode === 1 || picks.every(function (x) { return x.open; })) {
       setTimeout(function () { el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }); }, 60);

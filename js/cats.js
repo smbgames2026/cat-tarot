@@ -25,7 +25,7 @@
       "<dt>" + T("性格", "Personality") + "</dt><dd>" + c.nature + "</dd>" +
       "<dt>" + T("好きなもの", "Favorite things") + "</dt><dd>" + c.likes + "</dd>" +
       "<dt>" + T("正位置", "Upright") + "</dt><dd>" + c.up.key + "</dd>" +
-      "<dt>" + T("逆位置", "Reversed") + "</dt><dd>" + c.rev.key + "</dd></dl></div>";
+      "<dt>" + T("逆位置", "Reversed") + "</dt><dd>" + c.rev.key + "</dd></dl>" + S.cardLink(i) + "</div>";
     dlg.showModal();
   });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
