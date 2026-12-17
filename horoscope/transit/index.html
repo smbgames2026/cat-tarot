@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今の運勢（トランジット）― 今の星と生まれた星 ― 猫タロット</title>
+<meta name="description" content="今、空を動いている星が、あなたの生まれたときの星にどう関わっているかを読む無料の西洋占星術。今月のテーマ、今日の気分、逆行中の星、今届いている影響と期間がわかります。">
+<link rel="canonical" href="https://smbgames2026.github.io/cat-tarot/horoscope/transit/">
+<link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/transit/">
+<link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/transit/">
+<link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/transit/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "猫タロット", "item": "https://smbgames2026.github.io/cat-tarot/"}, {"@type": "ListItem", "position": 2, "name": "12星座占い", "item": "https://smbgames2026.github.io/cat-tarot/horoscope/"}, {"@type": "ListItem", "position": 3, "name": "今の運勢", "item": "https://smbgames2026.github.io/cat-tarot/horoscope/transit/"}]}</script>
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#1b2542">
+<link rel="stylesheet" href="../../css/style.css?v=30">
+</head>
+<body data-root="../../" data-page="horoscope">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+<canvas id="sparks" class="sparks" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../../">猫タロット</a>
+  <nav class="site-nav" aria-label="サイトのメニュー">
+    <a href="../../tarot/" data-page="tarot">占う</a>
+    <a href="../../reading/" data-page="reading">本格占い</a>
+    <a href="../../cats/" data-page="cats">猫たち</a>
+    <a href="../../stamps/" data-page="stamps">スタンプ</a>
+    <a class="lang-switch" href="../../en/horoscope/transit/" hreflang="en" lang="en"><span class="ls-long">English</span><span class="ls-short" aria-hidden="true">EN</span></a>
+  </nav>
+</header>
+
+<main>
+  <nav class="crumbs" aria-label="現在地"><ol>
+    <li><a href="../../">猫タロット</a></li><li><a href="../">12星座占い</a></li><li aria-current="page">今の運勢</li>
+  </ol></nav>
+  <section class="section natal">
+    <h1 class="page-title"><span class="h-en" aria-hidden="true">Transits</span>今の運勢</h1>
+    <p class="section-lead">今、空を動いている星は、あなたの生まれたときの星にどう関わっているのか。<br>生まれた日と、占いたい日を選んでください。<br><a class="lead-link" href="../natal/">生まれたときの星の配置は、ネイタルチャートへ</a></p>
+
+    <form class="n-form" id="nForm" data-mode="transit">
+      <div class="n-row"><span class="n-label">生年月日</span>
+        <select id="nYear" aria-label="年"></select><select id="nMonth" aria-label="月"></select><select id="nDay" aria-label="日"></select></div>
+      <div class="n-row"><span class="n-label">生まれた時刻</span>
+        <select id="nHour" aria-label="時"></select><select id="nMin" aria-label="分"></select>
+        <label class="n-check"><input type="checkbox" id="nNoTime"> わからない</label></div>
+      <div class="n-row"><span class="n-label">生まれた場所</span>
+        <select id="nPlace" aria-label="生まれた場所"><optgroup label="日本"><option value="0">北海道（札幌）</option><option value="1">青森</option><option value="2">岩手（盛岡）</option><option value="3">宮城（仙台）</option><option value="4">秋田</option><option value="5">山形</option><option value="6">福島</option><option value="7">茨城（水戸）</option><option value="8">栃木（宇都宮）</option><option value="9">群馬（前橋）</option><option value="10">埼玉（さいたま）</option><option value="11">千葉</option><option value="12" selected>東京</option><option value="13">神奈川（横浜）</option><option value="14">新潟</option><option value="15">富山</option><option value="16">石川（金沢）</option><option value="17">福井</option><option value="18">山梨（甲府）</option><option value="19">長野</option><option value="20">岐阜</option><option value="21">静岡</option><option value="22">愛知（名古屋）</option><option value="23">三重（津）</option><option value="24">滋賀（大津）</option><option value="25">京都</option><option value="26">大阪</option><option value="27">兵庫（神戸）</option><option value="28">奈良</option><option value="29">和歌山</option><option value="30">鳥取</option><option value="31">島根（松江）</option><option value="32">岡山</option><option value="33">広島</option><option value="34">山口</option><option value="35">徳島</option><option value="36">香川（高松）</option><option value="37">愛媛（松山）</option><option value="38">高知</option><option value="39">福岡</option><option value="40">佐賀</option><option value="41">長崎</option><option value="42">熊本</option><option value="43">大分</option><option value="44">宮崎</option><option value="45">鹿児島</option><option value="46">沖縄（那覇）</option></optgroup><optgroup label="海外"><option value="47">ソウル</option><option value="48">台北</option><option value="49">北京</option><option value="50">上海</option><option value="51">香港</option><option value="52">バンコク</option><option value="53">シンガポール</option><option value="54">シドニー</option><option value="55">ホノルル</option><option value="56">ロサンゼルス</option><option value="57">ニューヨーク</option><option value="58">サンパウロ</option><option value="59">ロンドン</option><option value="60">パリ</option><option value="61">ベルリン</option></optgroup></select></div>
+      <div class="n-row t-target"><span class="n-label">占う日</span>
+        <input type="date" id="tDate" aria-label="占う日" min="1930-01-01" max="2100-12-31"></div>
+      <p class="n-submit"><button class="btn" type="submit">今の運勢を見る</button></p>
+      <p class="n-privacy">入力した内容は、このページの中で計算に使うだけで、どこにも送りません。</p>
+    </form>
+
+    <div class="n-result" id="nResult" aria-live="polite" tabindex="-1"></div>
+  </section>
+
+  <section class="section doc horo-doc n-about">
+    <h2>今の運勢（トランジット）について</h2>
+    <p>トランジットは、今の空を動いている星（トランジットの星）と、あなたの生まれたときの星（ネイタルチャート）を重ねて読む方法です。円の内側が生まれたときの星、外側が占う日の星です。</p>
+    <p>太陽はおよそ1か月で、ひとつのハウスを通っていきます。太陽が通っているハウスが、この1か月のテーマです。月は2日半ほどで次のハウスへ移るので、その日の気分を表します。</p>
+    <p>今の星が、生まれた星と2度以内のアスペクトを作っているあいだ、そのテーマが動き出すと考えます。期間は、その角度が2度以内にある日を計算した目安です。</p>
+    <p>地球から見ると、水星・金星・火星はときどき空を逆向きに進むように見えます（逆行）。逆行中は、そのテーマを見直すときといわれます。</p>
+    <p>木星より遠い星は動きがゆっくりで、何年もかけて影響が続くため、ここでは入れていません。</p>
+    <p class="g-end"><a class="btn" href="../natal/">ネイタルチャート</a><a class="btn" href="../natal/guide/">チャートの見方</a><a class="btn" href="../">12星座占いへ</a></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>またいつでも、猫たちに会いにきてね。</p>
+  <p class="note">占いの結果は、日々を楽しむためのヒントです。</p>
+  <p class="note"><a href="../../guide/">はじめてのタロット</a> ・ <a href="../">12星座占い</a> ・ <a href="../../privacy/">プライバシーについて</a></p>
+</footer>
+
+<script>window.NATAL = {"signs": [{"id": "aries", "sym": "♈︎", "name": "牡羊座", "el": "fire", "card": 4, "cat": "皇帝（メインクーン）"}, {"id": "taurus", "sym": "♉︎", "name": "牡牛座", "el": "earth", "card": 5, "cat": "教皇（スコティッシュフォールド）"}, {"id": "gemini", "sym": "♊︎", "name": "双子座", "el": "air", "card": 6, "cat": "恋人（ラグドール）"}, {"id": "cancer", "sym": "♋︎", "name": "蟹座", "el": "water", "card": 7, "cat": "戦車（ベンガル）"}, {"id": "leo", "sym": "♌︎", "name": "獅子座", "el": "fire", "card": 8, "cat": "力（茶トラ）"}, {"id": "virgo", "sym": "♍︎", "name": "乙女座", "el": "earth", "card": 9, "cat": "隠者（シャム）"}, {"id": "libra", "sym": "♎︎", "name": "天秤座", "el": "air", "card": 11, "cat": "正義（金の目の白猫）"}, {"id": "scorpio", "sym": "♏︎", "name": "蠍座", "el": "water", "card": 13, "cat": "死神（スフィンクス）"}, {"id": "sagittarius", "sym": "♐︎", "name": "射手座", "el": "fire", "card": 14, "cat": "節制（ソマリ）"}, {"id": "capricorn", "sym": "♑︎", "name": "山羊座", "el": "earth", "card": 15, "cat": "悪魔（デボンレックス）"}, {"id": "aquarius", "sym": "♒︎", "name": "水瓶座", "el": "air", "card": 17, "cat": "星（青い目の白猫）"}, {"id": "pisces", "sym": "♓︎", "name": "魚座", "el": "water", "card": 18, "cat": "月（サビ猫）"}], "bodies": [{"id": "sun", "sym": "☉", "name": "太陽", "mean": "性格の中心・生きる力"}, {"id": "moon", "sym": "☽", "name": "月", "mean": "心の素顔・安心できること"}, {"id": "asc", "sym": "AC", "name": "アセンダント", "mean": "第一印象・ふるまい"}, {"id": "mercury", "sym": "☿", "name": "水星", "mean": "考え方・話し方"}, {"id": "venus", "sym": "♀", "name": "金星", "mean": "愛し方・好きなもの"}, {"id": "mars", "sym": "♂", "name": "火星", "mean": "行動力・情熱"}], "places": [[43.06, 141.35, "Asia/Tokyo"], [40.82, 140.74, "Asia/Tokyo"], [39.7, 141.15, "Asia/Tokyo"], [38.27, 140.87, "Asia/Tokyo"], [39.72, 140.1, "Asia/Tokyo"], [38.24, 140.36, "Asia/Tokyo"], [37.75, 140.47, "Asia/Tokyo"], [36.34, 140.45, "Asia/Tokyo"], [36.57, 139.88, "Asia/Tokyo"], [36.39, 139.06, "Asia/Tokyo"], [35.86, 139.65, "Asia/Tokyo"], [35.61, 140.12, "Asia/Tokyo"], [35.69, 139.69, "Asia/Tokyo"], [35.45, 139.64, "Asia/Tokyo"], [37.9, 139.02, "Asia/Tokyo"], [36.7, 137.21, "Asia/Tokyo"], [36.59, 136.63, "Asia/Tokyo"], [36.07, 136.22, "Asia/Tokyo"], [35.66, 138.57, "Asia/Tokyo"], [36.65, 138.18, "Asia/Tokyo"], [35.39, 136.72, "Asia/Tokyo"], [34.98, 138.38, "Asia/Tokyo"], [35.18, 136.91, "Asia/Tokyo"], [34.73, 136.51, "Asia/Tokyo"], [35.0, 135.87, "Asia/Tokyo"], [35.02, 135.76, "Asia/Tokyo"], [34.69, 135.52, "Asia/Tokyo"], [34.69, 135.18, "Asia/Tokyo"], [34.69, 135.83, "Asia/Tokyo"], [34.23, 135.17, "Asia/Tokyo"], [35.5, 134.24, "Asia/Tokyo"], [35.47, 133.05, "Asia/Tokyo"], [34.66, 133.93, "Asia/Tokyo"], [34.4, 132.46, "Asia/Tokyo"], [34.19, 131.47, "Asia/Tokyo"], [34.07, 134.56, "Asia/Tokyo"], [34.34, 134.04, "Asia/Tokyo"], [33.84, 132.77, "Asia/Tokyo"], [33.56, 133.53, "Asia/Tokyo"], [33.61, 130.42, "Asia/Tokyo"], [33.25, 130.3, "Asia/Tokyo"], [32.74, 129.87, "Asia/Tokyo"], [32.79, 130.74, "Asia/Tokyo"], [33.24, 131.61, "Asia/Tokyo"], [31.91, 131.42, "Asia/Tokyo"], [31.56, 130.56, "Asia/Tokyo"], [26.21, 127.68, "Asia/Tokyo"], [37.57, 126.98, "Asia/Seoul"], [25.03, 121.57, "Asia/Taipei"], [39.9, 116.41, "Asia/Shanghai"], [31.23, 121.47, "Asia/Shanghai"], [22.32, 114.17, "Asia/Hong_Kong"], [13.76, 100.5, "Asia/Bangkok"], [1.35, 103.82, "Asia/Singapore"], [-33.87, 151.21, "Australia/Sydney"], [21.31, -157.86, "Pacific/Honolulu"], [34.05, -118.24, "America/Los_Angeles"], [40.71, -74.01, "America/New_York"], [-23.55, -46.63, "America/Sao_Paulo"], [51.51, -0.13, "Europe/London"], [48.86, 2.35, "Europe/Paris"], [52.52, 13.4, "Europe/Berlin"]], "houses": {"theme": ["自分自身・外見・始まり", "お金・持ちもの・才能", "学び・会話・身近な人", "家庭・家族・心のよりどころ", "恋愛・遊び・創作", "日々の仕事・健康・役に立つこと", "パートナー・一対一の関係", "深い絆・受けつぐもの・生まれ変わり", "旅・学問・理想", "仕事・社会での立場・目標", "友人・仲間・未来の夢", "ひとりの時間・心の奥・いやし"]}, "aspects": {"type": {"conj": ["コンジャンクション（0°）", "☌", "2つの星が重なり、力がひとつに合わさる"], "sext": ["セクスタイル（60°）", "⚹", "ほどよく助け合う、チャンスの角度"], "square": ["スクエア（90°）", "□", "ぶつかり合って、成長をうながす角度"], "trine": ["トライン（120°）", "△", "自然に調和する、才能の角度"], "opp": ["オポジション（180°）", "☍", "向かい合い、バランスをとることを学ぶ角度"]}}};
+window.TRANSIT = {"n": {"sun": "あなた自身の目標", "moon": "気持ちや暮らし", "mercury": "勉強や仕事の段取り", "venus": "恋や楽しみ", "mars": "やる気や行動", "asc": "人からの見え方"}, "tpl": {"sun": {"c": "{N}に、スポットライトが当たる時期。自分から動くと、まわりもついてきます。", "s": "{N}に、明るい追い風が吹く時期。素直に表に出すと、うまくいきます。", "h": "{N}について、まわりとの調整が必要になる時期。意地を張らずに、進む方向を確かめて。"}, "mercury": {"c": "{N}にまつわる知らせや、考えごとが増える時期。メモを取ると整理できます。", "s": "{N}について、話し合いや情報集めがスムーズに進む時期。連絡は早めに。", "h": "{N}をめぐって、行きちがいや考えすぎが起きやすい時期。確認をていねいに。"}, "venus": {"c": "{N}に、うれしいことや楽しみが重なる時期。好きなものに素直になって。", "s": "{N}が、なごやかに満たされる時期。人との交流やおしゃれが、運を呼びます。", "h": "{N}について、楽をしたい気持ちが強まる時期。使いすぎ・食べすぎにご用心。"}, "mars": {"c": "{N}に、強いやる気が流れこむ時期。始めるなら今。ただし勢い任せには注意。", "s": "{N}に、行動力が加わる時期。思いきって動くと、手ごたえがあります。", "h": "{N}をめぐって、いらいらや衝突が起きやすい時期。その熱は、運動や作業に向けて。"}}, "month": "太陽が{house}を通っています。この1か月のテーマは「{theme}」。ここに力をそそぐと、物事が動きやすくなります。", "today": "月が{house}にあります。今日は「{theme}」のことに、心が向きやすい日です。", "retro": {"mercury": "水星が逆行中。連絡や約束、機械や交通の行きちがいが起きやすいといわれるとき。見直しや、やり直しには向いています。", "venus": "金星が逆行中。恋やお金、好きなものについて、昔の気持ちを見つめ直すとき。大きな買い物は、ゆっくり考えて。", "mars": "火星が逆行中。やる気が空回りしやすいとき。新しく始めるより、途中のことを仕上げるのに向いています。"}, "lead": "今、空を動いている星が、生まれたときの星と特別な角度（2度以内）を作っていると、その星のテーマが動き出します。", "none": "今日は、生まれた星に強く届いている影響はありません。自分のペースで、おだやかに過ごせる時期です。", "solar": "生まれた時刻がわからないので、太陽の星座を1ハウスとして数えています。"};</script>
+<script src="../../js/common.js?v=30"></script>
+<script src="../../js/astro.js?v=30"></script>
+<script src="../../js/natal.js?v=30"></script>
+<script src="../../js/transit.js?v=30"></script>
+</body>
+</html>

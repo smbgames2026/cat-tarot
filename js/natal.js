@@ -11,10 +11,12 @@
   var EL = { fire: "#c0606f", earth: "#8f9a5a", air: "#5fa79b", water: "#5577b0" };
 
   // 解説ページ（見方）でも同じ円を描けるようにする。入力欄のないページでは、ここで終わり
-  window.NatalWheel = function (c) {
-    return wheel(c, ["sun", "moon", "mercury", "venus", "mars"].map(function (id) { return { id: id, lon: c[id] }; }));
+  // tr: 今の星（今の運勢のページ）。あれば外側の輪に描く
+  window.NatalWheel = function (c, tr) {
+    return wheel(c, ["sun", "moon", "mercury", "venus", "mars"].map(function (id) { return { id: id, lon: c[id] }; }), tr);
   };
-  if (!$("nForm")) return;
+  var form = $("nForm");
+  if (!form) return;
 
   // ---- 入力欄 ----------------------------------------------------------------------
   function opts(sel, from, to, label, def) {
@@ -38,21 +40,45 @@
     $("nHour").disabled = $("nMin").disabled = this.checked;
   });
 
+  // 入力した生まれの情報は、ネイタルチャートと今の運勢のページで使い回せるよう、このタブを閉じるまでブラウザの中に残す
+  // （sessionStorage。どこにも送らない。プライバシーのページに書いてある）。場所の番号は言語ごとにちがうので、キーを分ける
+  var KEY = "catTarotBirth-" + S.lang;
+  (function prefill() {
+    try {
+      var v = JSON.parse(sessionStorage.getItem(KEY));
+      if (!v) return;
+      $("nYear").value = v.y; $("nMonth").value = v.m; fillDays(); $("nDay").value = v.d;
+      $("nHour").value = v.h; $("nMin").value = v.mi; $("nNoTime").checked = !!v.noTime;
+      $("nHour").disabled = $("nMin").disabled = !!v.noTime;
+      if (D.places[v.place]) $("nPlace").value = v.place;
+    } catch (e) { /* 使えないブラウザでは何もしない */ }
+  })();
+  function readForm() {
+    var y = +$("nYear").value, m = +$("nMonth").value, d = +$("nDay").value;
+    var noTime = $("nNoTime").checked, pi = +$("nPlace").value, p = D.places[pi], tz = p[2];
+    var h = noTime ? 12 : +$("nHour").value, mi = noTime ? 0 : +$("nMin").value;
+    try { sessionStorage.setItem(KEY, JSON.stringify({ y: y, m: m, d: d, h: +$("nHour").value, mi: +$("nMin").value, noTime: noTime, place: pi })); } catch (e) { /* 残せなくても占いは続ける */ }
+    var place = $("nPlace").selectedOptions[0].textContent;
+    return {
+      noTime: noTime,
+      c: A.chart(A.toUTC(y, m, d, h, mi, tz), noTime ? undefined : p[0], p[1]),
+      edge: noTime ? [A.chart(A.toUTC(y, m, d, 0, 0, tz)), A.chart(A.toUTC(y, m, d, 23, 59, tz))] : null,
+      when: T(y + "年" + m + "月" + d + "日 " + (noTime ? "（時刻不明・正午で計算）" : h + "時" + pad(mi) + "分") + "　" + place,
+        MONTHS[m - 1] + " " + d + ", " + y + ", " + (noTime ? "time unknown (calculated for noon)" : clock(h, mi)) + " · " + place)
+    };
+  }
+  // 今の運勢のページ（form の data-mode="transit"）は、ここまでの部品を使って自分で結果を出す
+  window.Natal = { readForm: readForm, signOf: signOf, deg: deg, BODY: BODY, GLYPH: GLYPH, houseName: houseName, MONTHS: MONTHS, pad: pad, wheel: wheel };
+  if (form.dataset.mode === "transit") return;
+
   // ---- 計算 --------------------------------------------------------------------------
   function signOf(lon) { return SIGNS[Math.floor(A.norm(lon) / 30) % 12]; }
   function deg(lon) { return Math.floor(A.norm(lon) % 30); }
 
   $("nForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var y = +$("nYear").value, m = +$("nMonth").value, d = +$("nDay").value;
-    var noTime = $("nNoTime").checked, p = D.places[+$("nPlace").value], tz = p[2];
-    var h = noTime ? 12 : +$("nHour").value, mi = noTime ? 0 : +$("nMin").value;
-    var c = A.chart(A.toUTC(y, m, d, h, mi, tz), noTime ? undefined : p[0], p[1]);
-    var edge = noTime ? [A.chart(A.toUTC(y, m, d, 0, 0, tz)), A.chart(A.toUTC(y, m, d, 23, 59, tz))] : null;
-    var place = $("nPlace").selectedOptions[0].textContent;
-    var when = T(y + "年" + m + "月" + d + "日 " + (noTime ? "（時刻不明・正午で計算）" : h + "時" + pad(mi) + "分") + "　" + place,
-      MONTHS[m - 1] + " " + d + ", " + y + ", " + (noTime ? "time unknown (calculated for noon)" : clock(h, mi)) + " · " + place);
-    render(c, edge, when);
+    var f = readForm();
+    render(f.c, f.edge, f.when);
   });
 
   // ---- 結果 --------------------------------------------------------------------------
@@ -84,7 +110,8 @@
           '<td><span class="h-sym" aria-hidden="true">' + r.sign.sym + "</span>" + esc(r.sign.name) + "</td><td>" + r.deg + "°</td>" +
           (c.houses ? '<td class="n-hcol">' + (r.house || "") + "</td>" : "") + "</tr>";
       }).join("") + "</tbody></table></div>" +
-      '<p class="n-howto"><a href="guide/">' + T("このチャートの見方は？", "How do I read this chart?") + '</a></p>' +
+      '<p class="n-howto"><a href="guide/">' + T("このチャートの見方は？", "How do I read this chart?") + '</a>' +
+      ' ・ <a href="../transit/">' + T("今の星との関係（今の運勢）を見る →", "See today's transits for this chart →") + "</a></p>" +
       (edge ? '<p class="n-warn">' + T("時刻がわからないため、アセンダントとハウスは出していません。月は1日で約13度動くので、生まれた時刻によって星座が変わることがあります。",
         "Without a birth time, the Ascendant and houses can't be shown. The Moon moves about 13° a day, so its sign may depend on the time you were born.") + "</p>" : "") +
       '<div class="n-reads">' + rows.map(function (r) {
@@ -147,13 +174,14 @@
   }
 
   // ---- 円のチャート（SVG）。アセンダントを左に置く（時刻不明なら牡羊座0度を左） ---------------------
-  function wheel(c, rows) {
+  function wheel(c, rows, tr) {
     var W = 420, cx = 210, cy = 210, R1 = 204, R2 = 170, R3 = 118, base = typeof c.asc === "number" ? c.asc : 0;
     function pt(r, lon) {
       var a = (180 + lon - base) * Math.PI / 180;
       return [(cx + r * Math.cos(a)).toFixed(1), (cy - r * Math.sin(a)).toFixed(1)];
     }
-    var o = ['<svg class="n-wheel" viewBox="0 0 ' + W + " " + W + '" role="img" aria-label="' + T("ネイタルチャートの円", "Natal chart wheel") + '">'];
+    var M = tr ? 34 : 0;   // 今の星を描く余白
+    var o = ['<svg class="n-wheel' + (tr ? " n-wheel-tr" : "") + '" viewBox="' + (-M) + " " + (-M) + " " + (W + 2 * M) + " " + (W + 2 * M) + '" role="img" aria-label="' + T("ネイタルチャートの円", "Natal chart wheel") + '">'];
     SIGNS.forEach(function (s, k) {
       var a = pt(R1, k * 30), b = pt(R1, k * 30 + 30), c2 = pt(R2, k * 30 + 30), d = pt(R2, k * 30), g = pt((R1 + R2) / 2, k * 30 + 15);
       o.push('<path d="M' + a + "A" + R1 + " " + R1 + " 0 0 0 " + b + "L" + c2 + "A" + R2 + " " + R2 + " 0 0 1 " + d + 'Z" fill="' + EL[s.el] + '" fill-opacity=".28"/>');
@@ -173,9 +201,10 @@
         o.push('<text x="' + q[0] + '" y="' + q[1] + '" class="nw-hno">' + (i + 1) + "</text>");
       });
     }
-    aspectsOf(c).forEach(function (x) {
+    // 線: 今の運勢では「今の星 → 生まれた星」のアスペクト、ふだんは生まれた星どうし
+    (tr ? tr.asps : aspectsOf(c)).forEach(function (x) {
       if (x.type === "conj") return;   // 重なっている星は線にしない
-      var p1 = pt(R5, c[x.a]), p2 = pt(R5, c[x.b]);
+      var p1 = pt(R5, tr ? tr.c[x.a] : c[x.a]), p2 = pt(R5, c[x.b]);
       o.push('<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" class="nw-asp nw-' + (x.type === "square" || x.type === "opp" ? "hard" : "soft") + '"/>');
     });
     if (typeof c.asc === "number") {
@@ -194,6 +223,17 @@
       o.push('<text x="' + g[0] + '" y="' + g[1] + '" class="nw-pl">' + GLYPH[p.id] + "︎</text>");
       o.push('<text x="' + n[0] + '" y="' + n[1] + '" class="nw-deg">' + Math.floor(p.lon % 30) + "°</text>");
     });
+    if (tr) {   // 今の星。外側の輪のさらに外に、青緑で
+      o.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (R1 + 34) + '" class="nw-ring nw-tr-ring"/>');
+      var ts = ["sun", "moon", "mercury", "venus", "mars"].map(function (id) { return { id: id, lon: A.norm(tr.c[id]), at: A.norm(tr.c[id]) }; })
+        .sort(function (a, b) { return a.lon - b.lon; });
+      for (var j = 1; j < ts.length; j++) if (ts[j].at - ts[j - 1].at < 9) ts[j].at = ts[j - 1].at + 9;
+      ts.forEach(function (p) {
+        var t1 = pt(R1, p.lon), t2 = pt(R1 + 7, p.lon), g = pt(R1 + 20, p.at);
+        o.push('<line x1="' + t1[0] + '" y1="' + t1[1] + '" x2="' + t2[0] + '" y2="' + t2[1] + '" class="nw-tick nw-tr"/>');
+        o.push('<text x="' + g[0] + '" y="' + g[1] + '" class="nw-pl nw-tr">' + GLYPH[p.id] + "\ufe0e</text>");
+      });
+    }
     o.push("</svg>");
     return o.join("");
   }

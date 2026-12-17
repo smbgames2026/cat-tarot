@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Kaisei Decol";
-  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=29") format("woff");
+  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=30") format("woff");
   font-weight: 700;
   font-display: swap;
 }
@@ -986,3 +986,22 @@ html[lang="en"] { --body: Georgia, "Times New Roman", "Yu Mincho", serif; }   /*
 .n-none { text-align: center; opacity: .85; }
 @media (max-width: 760px) { .n-asps { grid-template-columns: 1fr; } }
 .ng-table tbody th { white-space: normal; }
+/* 今の運勢（トランジット、2026-12-17） */
+.nw-tr { fill: #6fc3b6; stroke: #6fc3b6; }
+text.nw-tr { stroke: none; }
+.nw-tr-ring { stroke: rgba(111, 195, 182, .35); stroke-dasharray: 3 4; }
+.t-gl { color: #6fc3b6; }
+.t-retro { color: #e0707f; font-family: var(--body); font-weight: normal; }
+.t-legend { text-align: center; font-size: 13px; opacity: .8; margin: 8px 0 0; }
+.t-target input { font: inherit; font-size: 16px; color: var(--cream); background: var(--navy-2); border: 1px solid rgba(222, 184, 110, .6); border-radius: 10px; padding: 6px 8px; color-scheme: dark; }
+.t-themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+.t-theme { padding: 14px 16px; border-radius: 14px; background: rgba(20, 28, 50, .6); border: 1px solid rgba(111, 195, 182, .45); }
+.t-theme h3 { margin: 0 0 6px; font-family: var(--display); color: var(--gold); font-size: 18px; }
+.t-theme p { margin: 0; line-height: 1.85; font-size: 15px; }
+.t-theme small { opacity: .7; }
+.t-retros { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.t-retros li { padding: 12px 14px; border-radius: 12px; background: rgba(20, 28, 50, .6); border: 1px solid rgba(224, 112, 127, .4); }
+.t-retros b { font-family: var(--display); color: var(--gold); font-weight: normal; font-size: 16px; }
+.t-retros small { margin-left: 10px; opacity: .7; }
+.t-retros p { margin: 4px 0 0; line-height: 1.8; font-size: 15px; }
+@media (max-width: 760px) { .t-themes { grid-template-columns: 1fr; } }

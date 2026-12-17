@@ -31,7 +31,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/stamps/"/>
   </url>
   <url>
-    <loc>https://smbgames2026.github.io/cat-tarot/privacy/</loc><lastmod>2026-12-16</lastmod>
+    <loc>https://smbgames2026.github.io/cat-tarot/privacy/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/privacy/"/>
@@ -67,7 +67,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/stamps/"/>
   </url>
   <url>
-    <loc>https://smbgames2026.github.io/cat-tarot/en/privacy/</loc><lastmod>2026-12-16</lastmod>
+    <loc>https://smbgames2026.github.io/cat-tarot/en/privacy/</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/privacy/"/>
@@ -119,5 +119,17 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/natal/guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/natal/guide/"/>
+  </url>
+  <url>
+    <loc>https://smbgames2026.github.io/cat-tarot/horoscope/transit/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/transit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/transit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/transit/"/>
+  </url>
+  <url>
+    <loc>https://smbgames2026.github.io/cat-tarot/en/horoscope/transit/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames2026.github.io/cat-tarot/horoscope/transit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smbgames2026.github.io/cat-tarot/en/horoscope/transit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames2026.github.io/cat-tarot/horoscope/transit/"/>
   </url>
 </urlset>
