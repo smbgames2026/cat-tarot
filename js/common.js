@@ -116,7 +116,7 @@
   // ---- アクセス数の計測（Cloudflare Web Analytics） ------------------------------------
   // Cloudflare でサイトを登録したときにもらえる token をここ1か所に入れる。空のあいだは何も送らない。
   // 手もとの確認（localhost・127.0.0.1）では数えない
-  var CF_TOKEN = "7cf8c5d9873d4a769600afb925dea358";  // smbgames2026.github.io（2026-12-15 登録）
+  var CF_TOKEN = "c56fb2d764ad4a008e352bc10e51dcc6";  // smbgames.net（2026-12-19 SMB Games 用アカウントで登録）
   if (CF_TOKEN && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
     var cf = document.createElement("script");
     cf.type = "module";  // Cloudflare が出したコードと同じ読み込み方（module は自動で後回しに実行される）
