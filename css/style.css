@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Kaisei Decol";
-  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=32") format("woff");
+  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=33") format("woff");
   font-weight: 700;
   font-display: swap;
 }
@@ -627,6 +627,8 @@ html[lang="en"] { --body: Georgia, "Times New Roman", "Yu Mincho", serif; }   /*
 
 @media (max-width: 640px) {
   .board-wrap { flex-direction: column; align-items: center; }
+  /* 縦並びのとき flex-basis 680px が「高さ」に効いて盤が縦に伸び、カードの間が空きすぎていた（2026-12-19） */
+  .board { flex: none; }
   .legend { columns: 2; column-gap: 18px; font-size: 12px; }
   .modes-4 { grid-template-columns: 1fr 1fr; }
 }
