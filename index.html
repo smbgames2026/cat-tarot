@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>猫タロット ― 22匹の猫が占う無料タロット占い</title>
-<meta name="description" content="アールヌーヴォー調の22匹の猫たちが、きみの今日を占う無料のタロット占い。今日の1枚、過去・現在・未来の3枚引きから、ケルト十字・ホロスコープなどの本格占いまで。">
+<meta name="description" content="アールヌーヴォー調の22匹の猫たちが、きみの今日を占う無料のタロット占い。今日の1枚、イエス・ノー占いから、ケルト十字などの本格占い、12星座・ネイタルチャートの星占いまで。">
 <!-- OGP -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="猫タロット">
 <meta property="og:title" content="猫タロット ― 22匹の猫が占う無料タロット占い">
-<meta property="og:description" content="アールヌーヴォー調の22匹の猫たちが、きみの今日を占う無料のタロット占い。今日の1枚、過去・現在・未来の3枚引きから、ケルト十字・ホロスコープなどの本格占いまで。">
+<meta property="og:description" content="アールヌーヴォー調の22匹の猫たちが、きみの今日を占う無料のタロット占い。今日の1枚、イエス・ノー占いから、ケルト十字などの本格占い、12星座・ネイタルチャートの星占いまで。">
 <meta property="og:url" content="https://smbgames.net/cat-tarot/">
 <meta property="og:image" content="https://smbgames.net/cat-tarot/img/ogp.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1b2542">
-<link rel="stylesheet" href="css/style.css?v=34">
+<link rel="stylesheet" href="css/style.css?v=35">
 </head>
 <body data-root="" data-page="top">
 <canvas id="sky" class="sky" aria-hidden="true"></canvas>
@@ -35,10 +35,10 @@
 <header class="site-head">
   <a class="site-logo" href="./">猫タロット</a>
   <nav class="site-nav" aria-label="サイトのメニュー">
-    <a href="tarot/" data-page="tarot">占う</a>
-    <a href="reading/" data-page="reading">本格占い</a>
-    <a href="cats/" data-page="cats">猫たち</a>
-    <a href="stamps/" data-page="stamps">スタンプ</a>
+    <a href="tarot/">タロット</a>
+    <a href="horoscope/">星占い</a>
+    <a href="cards/">カード<span class="ls-long">の意味</span></a>
+    <a href="cats/">猫たち</a>
     <a class="lang-switch" href="en/" hreflang="en" lang="en"><span class="ls-long">English</span><span class="ls-short" aria-hidden="true">EN</span></a>
   </nav>
 </header>
@@ -51,28 +51,43 @@
   <img class="hero-img" src="img/cards/00.webp?v=2" alt="愚者のカード（主役の猫）" width="300" height="514">
 </header>
 
-<main class="section">
-  <a class="year-banner" href="2027/"><b>2027年の運勢</b><small>今年の1枚を引いて、結果を画像で保存できるよ</small></a>
-  <div class="menu-grid">
-    <a class="menu-card" href="tarot/">
-      <img src="img/cards/back.webp?v=7" alt="" width="300" height="514" loading="lazy">
-      <span class="menu-text"><b>タロット占い</b><small>今日の1枚／過去・現在・未来</small></span>
-    </a>
-    <a class="menu-card" href="reading/">
-      <img src="img/cards/10.webp?v=2" alt="" width="300" height="514" loading="lazy">
-      <span class="menu-text"><b>本格占い</b><small>ケルト十字・ホロスコープなど</small></span>
-    </a>
-    <a class="menu-card" href="cats/">
-      <img src="img/cards/17.webp?v=2" alt="" width="300" height="514" loading="lazy">
-      <span class="menu-text"><b>猫たちの紹介</b><small>22匹のプロフィール</small></span>
-    </a>
-    <a class="menu-card" href="horoscope/">
-      <img src="img/cards/18.webp?v=2" alt="" width="300" height="514" loading="lazy">
-      <span class="menu-text"><b>12星座占い</b><small>今日のランキング・ネイタルチャート</small></span>
-    </a>
-  </div>
-  <a class="guide-link" href="guide/">はじめての方へ ― タロット占いのやり方 →</a>
-  <a class="guide-link" href="cards/">タロットカード22枚の意味 →</a>
+<main class="section" id="menu">
+  <!-- menu -->
+  <section class="m-group" aria-labelledby="g-quick">
+    <h2 id="g-quick">すぐ引く</h2>
+    <div class="m-big">
+      <a class="m-card" href="tarot/"><img src="img/cards/00.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>今日の1枚</b><small>いまのきみへ、猫からひと言</small></span></a>
+      <a class="m-card" href="yes-no/"><img src="img/cards/01.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>イエス・ノー</b><small>黒猫が、はいかいいえかで答える</small></span></a>
+      <a class="m-card" href="2027/"><img src="img/cards/11.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>2027年の運勢</b><small>今年の1枚を引いて、画像で保存</small></span></a>
+    </div>
+  </section>
+  <section class="m-group" aria-labelledby="g-deep">
+    <h2 id="g-deep">じっくり占う</h2>
+    <div class="m-rows">
+      <a class="m-row" href="tarot/#three"><img src="img/cards/10.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>過去・現在・未来</b><small>3枚で、流れを読む</small></span></a>
+      <a class="m-row" href="reading/#choice"><img src="img/cards/06.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>二択</b><small>どちらにするか迷ったとき（5枚）</small></span></a>
+      <a class="m-row" href="reading/#hexagram"><img src="img/cards/14.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>ヘキサグラム</b><small>相手との関係や、気持ちのゆくえ（7枚）</small></span></a>
+      <a class="m-row" href="reading/#celtic"><img src="img/cards/02.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>ケルト十字</b><small>悩みの根っこから行く先まで（10枚）</small></span></a>
+      <a class="m-row" href="reading/#horoscope"><img src="img/cards/21.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>12ハウス</b><small>お金・家庭・仕事など、暮らし全体（12枚）</small></span></a>
+    </div>
+  </section>
+  <section class="m-group" aria-labelledby="g-stars">
+    <h2 id="g-stars">星で占う</h2>
+    <div class="m-rows">
+      <a class="m-row" href="horoscope/"><img src="img/cards/18.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>12星座占い</b><small>今日のランキングと、性格・相性</small></span></a>
+      <a class="m-row" href="horoscope/natal/"><img src="img/cards/17.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>ネイタルチャート</b><small>生まれた日時と場所から、くわしく</small></span></a>
+      <a class="m-row" href="horoscope/transit/"><img src="img/cards/19.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>今の運勢</b><small>いま空にある星が、届けていること</small></span></a>
+    </div>
+  </section>
+  <section class="m-group" aria-labelledby="g-learn">
+    <h2 id="g-learn">カードと猫を知る</h2>
+    <div class="m-rows">
+      <a class="m-row" href="cards/"><img src="img/cards/05.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>カードの意味</b><small>22枚の正位置・逆位置</small></span></a>
+      <a class="m-row" href="guide/"><img src="img/cards/09.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>はじめてのタロット</b><small>やり方と、並べ方の選び方</small></span></a>
+      <a class="m-row" href="cats/"><img src="img/cards/03.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>猫たちの紹介</b><small>22匹のプロフィール</small></span></a>
+    </div>
+  </section>
+  <!-- /menu -->
   <a class="stamp-banner" href="stamps/">
     <img src="img/stamps/main.webp" alt="" width="200" height="200">
     <span><b>LINEスタンプ 発売中</b><small>猫たちが毎日のひと言を届けるよ（24個）</small></span>
@@ -83,9 +98,10 @@
   <div class="ornament small" aria-hidden="true"></div>
   <p>またいつでも、猫たちに会いにきてね。</p>
   <p class="note">占いの結果は、日々を楽しむためのヒントです。</p>
-  <p class="note"><a href="guide/">はじめてのタロット</a> ・ <a href="horoscope/">12星座占い</a> ・ <a href="cards/">カードの意味</a> ・ <a href="privacy/">プライバシーについて</a></p>
+  <p class="note foot-links"><a href="tarot/">今日の1枚</a> ・ <a href="yes-no/">イエス・ノー</a> ・ <a href="reading/">本格占い</a> ・ <a href="2027/">2027年の運勢</a> ・ <a href="horoscope/">12星座占い</a> ・ <a href="horoscope/natal/">ネイタルチャート</a> ・ <a href="horoscope/transit/">今の運勢</a></p>
+  <p class="note foot-links"><a href="cards/">カードの意味</a> ・ <a href="guide/">はじめてのタロット</a> ・ <a href="cats/">猫たちの紹介</a> ・ <a href="stamps/">LINEスタンプ</a> ・ <a href="privacy/">プライバシー</a></p>
 </footer>
 
-<script src="js/common.js?v=34"></script>
+<script src="js/common.js?v=35"></script>
 </body>
 </html>

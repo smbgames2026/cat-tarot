@@ -40,7 +40,7 @@ window.SPREADS = [
     ]
   },
   {
-    id: "horoscope", name: "Horoscope", count: 12, ar: "1 / 1", cw: 10.5,
+    id: "horoscope", name: "Twelve Houses", count: 12, ar: "1 / 1", cw: 10.5,
     lead: "Twelve astrological houses, for reading each area of your life",
     pos: [
       { label: "1st House · Self", area: "Self", note: "Personality · first impressions · body" },

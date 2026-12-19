@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <meta name="theme-color" content="#1b2542">
-<link rel="stylesheet" href="../../css/style.css?v=34">
+<link rel="stylesheet" href="../../css/style.css?v=35">
 </head>
 <body data-root="../../" data-page="cats">
 <canvas id="sky" class="sky" aria-hidden="true"></canvas>
@@ -30,13 +30,14 @@
 <header class="site-head">
   <a class="site-logo" href="../">Cat Tarot</a>
   <nav class="site-nav" aria-label="Site menu">
-    <a href="../tarot/" data-page="tarot">Reading</a>
-    <a href="../reading/" data-page="reading">Grand</a>
-    <a href="../cats/" data-page="cats">Cats</a>
-    <a href="../stamps/" data-page="stamps">Stickers</a>
+    <a href="../tarot/">Tarot</a>
+    <a href="../horoscope/">Astrology</a>
+    <a href="../cards/" aria-current="true">Cards</a>
+    <a href="../cats/">Cats</a>
     <a class="lang-switch" href="../../cards/" hreflang="ja" lang="ja"><span class="ls-long">日本語</span><span class="ls-short" aria-hidden="true">JA</span></a>
   </nav>
 </header>
+<nav class="sub-nav" aria-label="Related pages"><a href="../cards/" aria-current="page">All 22 Cards</a><a href="../guide/">Beginner&#x27;s Guide</a></nav>
 
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><ol>
@@ -116,14 +117,24 @@
     <p class="g-end"><a class="btn" href="../guide/">Beginner&#x27;s Guide</a><a class="btn" href="../cats/">Meet the cats</a><a class="btn" href="../tarot/">Tarot reading</a></p>
   </section>
 </main>
+<aside class="more-f" aria-labelledby="moreF">
+  <h2 id="moreF">More Readings</h2>
+    <div class="m-rows">
+      <a class="m-row" href="../tarot/"><img src="../../img/cards/en/00.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>Card of the Day</b><small>A word from the cats for you now</small></span></a>
+      <a class="m-row" href="../yes-no/"><img src="../../img/cards/en/01.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>Yes or No</b><small>The black cat answers your question</small></span></a>
+      <a class="m-row" href="../reading/#celtic"><img src="../../img/cards/en/02.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>Celtic Cross</b><small>From the root of a worry to its outcome (10 cards)</small></span></a>
+    </div>
+  <p><a href="../#menu">See every reading →</a></p>
+</aside>
 
 <footer class="footer">
   <div class="ornament small" aria-hidden="true"></div>
   <p>Come back and visit the cats anytime.</p>
   <p class="note">Tarot readings are hints for enjoying your days.</p>
-  <p class="note"><a href="../guide/">Beginner&#x27;s Guide</a> · <a href="../horoscope/">Zodiac Horoscope</a> · <a href="../cards/">Card Meanings</a> · <a href="../privacy/">Privacy</a></p>
+  <p class="note foot-links"><a href="../tarot/">Card of the Day</a> · <a href="../yes-no/">Yes or No</a> · <a href="../reading/">Grand Reading</a> · <a href="../2027/">Your 2027</a> · <a href="../horoscope/">Zodiac Horoscope</a> · <a href="../horoscope/natal/">Natal Chart</a> · <a href="../horoscope/transit/">Your Transits</a></p>
+  <p class="note foot-links"><a href="../cards/">Card Meanings</a> · <a href="../guide/">Beginner&#x27;s Guide</a> · <a href="../cats/">Meet the Cats</a> · <a href="../stamps/">LINE Stickers</a> · <a href="../privacy/">Privacy</a></p>
 </footer>
 
-<script src="../../js/common.js?v=34"></script>
+<script src="../../js/common.js?v=35"></script>
 </body>
 </html>

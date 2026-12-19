@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#1b2542">
-<link rel="stylesheet" href="../css/style.css?v=34">
+<link rel="stylesheet" href="../css/style.css?v=35">
 </head>
 <body data-root="../" data-page="horoscope" data-natal="natal/">
 <canvas id="sky" class="sky" aria-hidden="true"></canvas>
@@ -36,13 +36,14 @@
 <header class="site-head">
   <a class="site-logo" href="../">猫タロット</a>
   <nav class="site-nav" aria-label="サイトのメニュー">
-    <a href="../tarot/" data-page="tarot">占う</a>
-    <a href="../reading/" data-page="reading">本格占い</a>
-    <a href="../cats/" data-page="cats">猫たち</a>
-    <a href="../stamps/" data-page="stamps">スタンプ</a>
+    <a href="../tarot/">タロット</a>
+    <a href="../horoscope/" aria-current="true">星占い</a>
+    <a href="../cards/">カード<span class="ls-long">の意味</span></a>
+    <a href="../cats/">猫たち</a>
     <a class="lang-switch" href="../en/horoscope/" hreflang="en" lang="en"><span class="ls-long">English</span><span class="ls-short" aria-hidden="true">EN</span></a>
   </nav>
 </header>
+<nav class="sub-nav" aria-label="関連するページ"><a href="../horoscope/" aria-current="page">12星座占い</a><a href="../horoscope/natal/">ネイタルチャート</a><a href="../horoscope/transit/">今の運勢</a></nav>
 
 <main>
   <section class="section horo">
@@ -283,17 +284,27 @@
     <p class="g-end"><a class="btn" href="natal/">ネイタルチャートでくわしく占う</a><a class="btn" href="transit/">今の運勢（トランジット）</a><a class="btn" href="../tarot/">タロットで占う</a><a class="btn" href="../cats/">22匹の猫たちを見る</a></p>
   </section>
 </main>
+<aside class="more-f" aria-labelledby="moreF">
+  <h2 id="moreF">ほかの占い</h2>
+    <div class="m-rows">
+      <a class="m-row" href="../horoscope/natal/"><img src="../img/cards/17.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>ネイタルチャート</b><small>生まれた日時と場所から、くわしく</small></span></a>
+      <a class="m-row" href="../horoscope/transit/"><img src="../img/cards/19.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>今の運勢</b><small>いま空にある星が、届けていること</small></span></a>
+      <a class="m-row" href="../tarot/"><img src="../img/cards/00.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>今日の1枚</b><small>いまのきみへ、猫からひと言</small></span></a>
+    </div>
+  <p><a href="../#menu">すべての占いを見る →</a></p>
+</aside>
 
 <footer class="footer">
   <div class="ornament small" aria-hidden="true"></div>
   <p>またいつでも、猫たちに会いにきてね。</p>
   <p class="note">占いの結果は、日々を楽しむためのヒントです。</p>
-  <p class="note"><a href="../guide/">はじめてのタロット</a> ・ <a href="../horoscope/">12星座占い</a> ・ <a href="../cards/">カードの意味</a> ・ <a href="../privacy/">プライバシーについて</a></p>
+  <p class="note foot-links"><a href="../tarot/">今日の1枚</a> ・ <a href="../yes-no/">イエス・ノー</a> ・ <a href="../reading/">本格占い</a> ・ <a href="../2027/">2027年の運勢</a> ・ <a href="../horoscope/">12星座占い</a> ・ <a href="../horoscope/natal/">ネイタルチャート</a> ・ <a href="../horoscope/transit/">今の運勢</a></p>
+  <p class="note foot-links"><a href="../cards/">カードの意味</a> ・ <a href="../guide/">はじめてのタロット</a> ・ <a href="../cats/">猫たちの紹介</a> ・ <a href="../stamps/">LINEスタンプ</a> ・ <a href="../privacy/">プライバシー</a></p>
 </footer>
 
 <script>window.SIGNS = [{"id": "aries", "sym": "♈︎", "name": "牡羊座", "start": [3, 21], "card": 4, "voice": "われは皇帝。きみの勢いは、群れを動かす大きな力だ。走りだす前に、ひとつだけ計画を立ててみよ。勢いに土台が加われば、だれにも止められぬ。"}, {"id": "taurus", "sym": "♉︎", "name": "牡牛座", "start": [4, 20], "card": 5, "voice": "わたしは教皇。きみの「ゆっくり、確かに」は、立派な才能だよ。ただ、ときには新しい教えにも耳を貸してごらん。根っこが深いきみなら、少し枝をのばしても倒れないからね。"}, {"id": "gemini", "sym": "♊︎", "name": "双子座", "start": [5, 21], "card": 6, "voice": "ぼくたちは恋人。きみの中には、いつもふたりの声があるよね。迷ったら、両方の話を聞いてあげて。最後は「好き」と思えるほうを選べば、きっと楽しい道になるよ。"}, {"id": "cancer", "sym": "♋︎", "name": "蟹座", "start": [6, 22], "card": 7, "voice": "おれは戦車。守りたいものがあるやつは、強い。殻にこもりたくなったら、その殻ごと前に進め！ 大事な仲間を乗せて走るとき、きみはだれより速くなれるぞ。"}, {"id": "leo", "sym": "♌︎", "name": "獅子座", "start": [7, 23], "card": 8, "voice": "ぼくは力。きみのたてがみは、とってもりっぱだよ。でも、ほんとうに強い獅子は、ほえなくても伝わるんだ。やさしい気持ちのままで胸をはれば、みんな自然についてくるよ。"}, {"id": "virgo", "sym": "♍︎", "name": "乙女座", "start": [8, 23], "card": 9, "voice": "わたしは隠者。きみのランプは、細かいところまでよく照らすね。ただ、ときには明かりを自分の足もとにも向けてごらん。完ぺきでなくても、きみはもう十分に役に立っているよ。"}, {"id": "libra", "sym": "♎︎", "name": "天秤座", "start": [9, 23], "card": 11, "voice": "わたしは正義。きみの天秤は、いつも人のためによく働いていますね。でも、お皿にはきみ自身の気持ちものせてください。それでこそ、ほんとうに公平な答えになります。"}, {"id": "scorpio", "sym": "♏︎", "name": "蠍座", "start": [10, 24], "card": 13, "voice": "ぼくは死神。きみは、終わりと始まりのひみつを知っている星座だね。手放すのはさみしいけど、こわくないよ。古い皮をぬぐたびに、きみはもっと深く、強くなっていくんだ。"}, {"id": "sagittarius", "sym": "♐︎", "name": "射手座", "start": [11, 23], "card": 14, "voice": "わたしは節制。遠くへ放つ矢も、ちょうどいい力かげんがあると、まっすぐ届きます。旅の合間に、お茶を一杯どうぞ。ひと息つくことも、冒険を長く楽しむコツですよ。"}, {"id": "capricorn", "sym": "♑︎", "name": "山羊座", "start": [12, 22], "card": 15, "voice": "おいらは悪魔。まじめなきみに、とっておきの誘惑をひとつ。たまには、ごほうびのおやつを食べなよ。肩の力をぬいたほうが、山はずっと登りやすいんだよ。"}, {"id": "aquarius", "sym": "♒︎", "name": "水瓶座", "start": [1, 20], "card": 17, "voice": "わたしは星。水がめから注ぐ水みたいに、きみのアイデアは、みんなの未来をうるおすよ。人とちがっていても大丈夫。その光は、ちゃんと空に届いているから。"}, {"id": "pisces", "sym": "♓︎", "name": "魚座", "start": [2, 19], "card": 18, "voice": "わたしは月。夢と現実のあいだを泳ぐのが、きみは上手ね。ほかの人の気持ちに流されそうになったら、月明かりの下でひと休み。きみの心の声は、静かな夜によく聞こえるの。"}];</script>
-<script src="../js/common.js?v=34"></script>
-<script src="../js/cards.js?v=34"></script>
-<script src="../js/horoscope.js?v=34"></script>
+<script src="../js/common.js?v=35"></script>
+<script src="../js/cards.js?v=35"></script>
+<script src="../js/horoscope.js?v=35"></script>
 </body>
 </html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タロットのイエス・ノー占い（無料）― 黒猫が1枚で答える ― 猫タロット</title>
+<meta name="description" content="質問をひとつ思いうかべて1枚引くと、黒猫が「イエス」「ノー」「まだ決めないで」で答える無料のタロット占い。22枚の正位置・逆位置の答えの一覧つき。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="猫タロット">
+<meta property="og:title" content="タロットのイエス・ノー占い（無料）― 黒猫が1枚で答える ― 猫タロット">
+<meta property="og:description" content="質問をひとつ思いうかべて1枚引くと、黒猫が「イエス」「ノー」「まだ決めないで」で答える無料のタロット占い。22枚の正位置・逆位置の答えの一覧つき。">
+<meta property="og:url" content="https://smbgames.net/cat-tarot/yes-no/">
+<meta property="og:image" content="https://smbgames.net/cat-tarot/img/ogp_yesno.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://smbgames.net/cat-tarot/yes-no/">
+<link rel="alternate" hreflang="ja" href="https://smbgames.net/cat-tarot/yes-no/">
+<link rel="alternate" hreflang="en" href="https://smbgames.net/cat-tarot/en/yes-no/">
+<link rel="alternate" hreflang="x-default" href="https://smbgames.net/cat-tarot/yes-no/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "猫タロット", "item": "https://smbgames.net/cat-tarot/"}, {"@type": "ListItem", "position": 2, "name": "イエス・ノー占い", "item": "https://smbgames.net/cat-tarot/yes-no/"}]}</script>
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#1b2542">
+<link rel="stylesheet" href="../css/style.css?v=35">
+</head>
+<body data-root="../" data-page="yesno">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+<canvas id="sparks" class="sparks" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../">猫タロット</a>
+  <nav class="site-nav" aria-label="サイトのメニュー">
+    <a href="../tarot/" aria-current="true">タロット</a>
+    <a href="../horoscope/">星占い</a>
+    <a href="../cards/">カード<span class="ls-long">の意味</span></a>
+    <a href="../cats/">猫たち</a>
+    <a class="lang-switch" href="../en/yes-no/" hreflang="en" lang="en"><span class="ls-long">English</span><span class="ls-short" aria-hidden="true">EN</span></a>
+  </nav>
+</header>
+<nav class="sub-nav" aria-label="関連するページ"><a href="../tarot/">1枚・3枚</a><a href="../yes-no/" aria-current="page">イエス・ノー</a><a href="../reading/">本格占い</a><a href="../2027/">2027年</a></nav>
+
+<main>
+  <section class="section">
+    <h1 class="page-title"><span class="h-en" aria-hidden="true">Yes or No</span>イエス・ノー占い</h1>
+    <p class="section-lead">黒猫に聞いてみたいことを、ひとつだけ思いうかべて。<br>1枚引いたら、はいか、いいえで答えるわ。</p>
+    <p class="yn-tip">「イエス」か「ノー」で答えられる形にすると、うまくいきます。例：「今週、連絡してもいい？」</p>
+    <div class="stage" id="stage">
+      <div class="slots" id="slots" aria-live="polite"></div>
+      <div class="deck" id="deck" aria-hidden="true"></div>
+      <div class="fan" id="fan" role="group" aria-label="伏せたカード"></div>
+    </div>
+    <p class="hint" id="hint"></p>
+    <div class="actions"><button class="btn" id="drawBtn">カードを混ぜる</button></div>
+    <div class="readings" id="readings"></div>
+  </section>
+
+  <section class="section doc">
+    <h2>上手な聞きかた</h2>
+    <ul>
+      <li><b>質問はひとつずつ。</b>「転職して、引っこしもするべき？」は、2回に分けて聞きます。</li>
+      <li><b>時期を入れる。</b>「うまくいく？」よりも「今月中に話してもいい？」のほうが、答えを使いやすくなります。</li>
+      <li><b>同じ質問は1日1回まで。</b>気に入る答えが出るまで引くと、最初の答えの意味が薄れてしまいます。</li>
+      <li>体のこと、契約やお金の大きな決断は、カードではなく専門の人に相談してください。</li>
+    </ul>
+    <h2 id="list">22枚のイエス・ノー一覧</h2>
+    <p>カードを手もとでお持ちの方も、答えを調べられます。イエス・ノーの決めかたは本や占い師によって違い、ここでは猫タロットでの読み方をのせています。</p>
+    <ul class="yn-list">
+      <li id="yn-0"><a href="../cards/fool/"><img src="../img/cards/00.webp?v=2" alt="" width="300" height="514" loading="lazy">愚者</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>イエスよ。準備が半分でも、出かけてしまったほうが楽しいわ。</p></div><div class="yn-side" data-side="rev" data-v="n"><span>逆位置</span><b class="yn-v yn-n">ノー</b><p>今はノー。足もとを見ていないみたい。忘れものを確かめてから、もう一度考えて。</p></div></li>
+      <li id="yn-1"><a href="../cards/magician/"><img src="../img/cards/01.webp?v=2" alt="" width="300" height="514" loading="lazy">魔術師</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>わたしのカードね。答えはイエス。道具はそろっているから、あとは手を動かすだけよ。</p></div><div class="yn-side" data-side="rev" data-v="n"><span>逆位置</span><b class="yn-v yn-n">ノー</b><p>ノーよ。見せかけの話がまざっているみたい。種も仕掛けも、先に確かめて。</p></div></li>
+      <li id="yn-2"><a href="../cards/high-priestess/"><img src="../img/cards/02.webp?v=2" alt="" width="300" height="514" loading="lazy">女教皇</a><div class="yn-side" data-side="up" data-v="w"><span>正位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。あなたの知らないことが、ひとつ残っているわ。静かに待っていれば見えてくるの。</p></div><div class="yn-side" data-side="rev" data-v="n"><span>逆位置</span><b class="yn-v yn-n">ノー</b><p>ノーね。考えすぎて、ほんとうの気持ちが聞こえなくなっているのよ。</p></div></li>
+      <li id="yn-3"><a href="../cards/empress/"><img src="../img/cards/03.webp?v=2" alt="" width="300" height="514" loading="lazy">女帝</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>イエス。ゆっくり育つ話だから、あせらずに世話をしてあげて。</p></div><div class="yn-side" data-side="rev" data-v="w"><span>逆位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。居心地のよさに流されていない？ いちど立ち上がってから考えましょう。</p></div></li>
+      <li id="yn-4"><a href="../cards/emperor/"><img src="../img/cards/04.webp?v=2" alt="" width="300" height="514" loading="lazy">皇帝</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>イエスよ。ただし、決めたら最後まで責任を持つこと。その覚悟があるなら大丈夫。</p></div><div class="yn-side" data-side="rev" data-v="n"><span>逆位置</span><b class="yn-v yn-n">ノー</b><p>ノー。ひとりで決めようとして、力が入りすぎているわ。だれかの意見を聞いて。</p></div></li>
+      <li id="yn-5"><a href="../cards/hierophant/"><img src="../img/cards/05.webp?v=2" alt="" width="300" height="514" loading="lazy">教皇</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>イエス。昔からの知り合いや、経験のある人が味方になってくれるわ。</p></div><div class="yn-side" data-side="rev" data-v="w"><span>逆位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。「こうするべき」と「こうしたい」を、分けて書き出してみて。</p></div></li>
+      <li id="yn-6"><a href="../cards/lovers/"><img src="../img/cards/06.webp?v=2" alt="" width="300" height="514" loading="lazy">恋人</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>イエスね。あなたの心は、もう選んでいるみたい。</p></div><div class="yn-side" data-side="rev" data-v="n"><span>逆位置</span><b class="yn-v yn-n">ノー</b><p>今はノー。気持ちがすれ違っているわ。先に話をするのが順番よ。</p></div></li>
+      <li id="yn-7"><a href="../cards/chariot/"><img src="../img/cards/07.webp?v=2" alt="" width="300" height="514" loading="lazy">戦車</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>はっきりイエス。動くなら早いほうがいいわ。</p></div><div class="yn-side" data-side="rev" data-v="n"><span>逆位置</span><b class="yn-v yn-n">ノー</b><p>ノーよ。勢いだけで走っているみたい。行き先を決めるのが先ね。</p></div></li>
+      <li id="yn-8"><a href="../cards/strength/"><img src="../img/cards/08.webp?v=2" alt="" width="300" height="514" loading="lazy">力</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>イエス。時間はかかるけれど、やさしく続ければ必ず進むわ。</p></div><div class="yn-side" data-side="rev" data-v="w"><span>逆位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。今日は疲れているだけかもしれないの。元気な日に、もう一度考えて。</p></div></li>
+      <li id="yn-9"><a href="../cards/hermit/"><img src="../img/cards/09.webp?v=2" alt="" width="300" height="514" loading="lazy">隠者</a><div class="yn-side" data-side="up" data-v="w"><span>正位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。ひとりで静かに考える時間が、もう少しいるみたい。</p></div><div class="yn-side" data-side="rev" data-v="n"><span>逆位置</span><b class="yn-v yn-n">ノー</b><p>ノーね。ひとりで抱えこんでいるうちは、いい答えにならないわ。だれかに話してみて。</p></div></li>
+      <li id="yn-10"><a href="../cards/wheel-of-fortune/"><img src="../img/cards/10.webp?v=2" alt="" width="300" height="514" loading="lazy">運命の輪</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>イエス！ 風向きがよくなっているわ。この機会をつかまえて。</p></div><div class="yn-side" data-side="rev" data-v="w"><span>逆位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。時期が少しずれているだけなの。しばらくしたら、流れが変わるわ。</p></div></li>
+      <li id="yn-11"><a href="../cards/justice/"><img src="../img/cards/11.webp?v=2" alt="" width="300" height="514" loading="lazy">正義</a><div class="yn-side" data-side="up" data-v="w"><span>正位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。いいところと困るところを、同じ数だけ書き出して。公平に見れば、自分で答えが出せるわ。</p></div><div class="yn-side" data-side="rev" data-v="n"><span>逆位置</span><b class="yn-v yn-n">ノー</b><p>ノーよ。どこかで自分に言い訳をしていない？ 引っかかっているなら、やめておきましょう。</p></div></li>
+      <li id="yn-12"><a href="../cards/hanged-man/"><img src="../img/cards/12.webp?v=2" alt="" width="300" height="514" loading="lazy">吊るされた男</a><div class="yn-side" data-side="up" data-v="w"><span>正位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。今は動かないのがいちばん。待つうちに、別の見方が見つかるわ。</p></div><div class="yn-side" data-side="rev" data-v="n"><span>逆位置</span><b class="yn-v yn-n">ノー</b><p>ノー。がまんを続けても、実りは少ないみたい。そこから降りていいのよ。</p></div></li>
+      <li id="yn-13"><a href="../cards/death/"><img src="../img/cards/13.webp?v=2" alt="" width="300" height="514" loading="lazy">死神</a><div class="yn-side" data-side="up" data-v="n"><span>正位置</span><b class="yn-v yn-n">ノー</b><p>ノーよ。この話は、ひと区切りつくころ。でもね、終わったあとの場所に次が来るの。</p></div><div class="yn-side" data-side="rev" data-v="w"><span>逆位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。手放せないものが残っているみたい。先にそこを片づけましょう。</p></div></li>
+      <li id="yn-14"><a href="../cards/temperance/"><img src="../img/cards/14.webp?v=2" alt="" width="300" height="514" loading="lazy">節制</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>イエス。ただし、ほどほどにね。少しずつ混ぜるように進めるのがこつよ。</p></div><div class="yn-side" data-side="rev" data-v="n"><span>逆位置</span><b class="yn-v yn-n">ノー</b><p>今はノー。疲れがたまって、つりあいがくずれているわ。まず休んで。</p></div></li>
+      <li id="yn-15"><a href="../cards/devil/"><img src="../img/cards/15.webp?v=2" alt="" width="300" height="514" loading="lazy">悪魔</a><div class="yn-side" data-side="up" data-v="n"><span>正位置</span><b class="yn-v yn-n">ノー</b><p>ノーよ。「ちょっとだけ」のつもりが、抜けられなくなりそう。</p></div><div class="yn-side" data-side="rev" data-v="y"><span>逆位置</span><b class="yn-v yn-y">イエス</b><p>イエス。しばられていたものから離れる話なら、今がちょうどいいときよ。</p></div></li>
+      <li id="yn-16"><a href="../cards/tower/"><img src="../img/cards/16.webp?v=2" alt="" width="300" height="514" loading="lazy">塔</a><div class="yn-side" data-side="up" data-v="n"><span>正位置</span><b class="yn-v yn-n">ノー</b><p>ノー。足もとがゆれているわ。急な変更があってもいいように、今は備えておいて。</p></div><div class="yn-side" data-side="rev" data-v="w"><span>逆位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。小さな違和感があるでしょう？ それを確かめるのが先よ。</p></div></li>
+      <li id="yn-17"><a href="../cards/star/"><img src="../img/cards/17.webp?v=2" alt="" width="300" height="514" loading="lazy">星</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>イエスよ。すぐではなくても、願いはそちらの方向にあるわ。</p></div><div class="yn-side" data-side="rev" data-v="w"><span>逆位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。自信をなくしているだけかもしれないの。ひと晩眠ってから決めて。</p></div></li>
+      <li id="yn-18"><a href="../cards/moon/"><img src="../img/cards/18.webp?v=2" alt="" width="300" height="514" loading="lazy">月</a><div class="yn-side" data-side="up" data-v="w"><span>正位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。夜道みたいに、ものの形がはっきりしないの。明るくなるまで待ちましょう。</p></div><div class="yn-side" data-side="rev" data-v="y"><span>逆位置</span><b class="yn-v yn-y">イエス</b><p>イエス。もやもやが晴れてきたわ。こわがっていたほど、悪い話ではないみたい。</p></div></li>
+      <li id="yn-19"><a href="../cards/sun/"><img src="../img/cards/19.webp?v=2" alt="" width="300" height="514" loading="lazy">太陽</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>まぶしいくらいのイエス！ 胸をはって進んで。</p></div><div class="yn-side" data-side="rev" data-v="w"><span>逆位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。悪い話ではないけれど、今日は少し曇り空。元気が戻ってからで間に合うわ。</p></div></li>
+      <li id="yn-20"><a href="../cards/judgement/"><img src="../img/cards/20.webp?v=2" alt="" width="300" height="514" loading="lazy">審判</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>イエス。前にあきらめたことなら、なおさらね。もう一度、手をあげて。</p></div><div class="yn-side" data-side="rev" data-v="n"><span>逆位置</span><b class="yn-v yn-n">ノー</b><p>今はノー。心の準備が追いついていないわ。返事だけして、時間をもらいましょう。</p></div></li>
+      <li id="yn-21"><a href="../cards/world/"><img src="../img/cards/21.webp?v=2" alt="" width="300" height="514" loading="lazy">世界</a><div class="yn-side" data-side="up" data-v="y"><span>正位置</span><b class="yn-v yn-y">イエス</b><p>イエス。きれいに仕上がる話よ。安心して進んで。</p></div><div class="yn-side" data-side="rev" data-v="w"><span>逆位置</span><b class="yn-v yn-w">まだ決めないで</b><p>まだ決めないで。あと少しで足りるところ。やり残しを済ませれば、答えはイエスに変わるわ。</p></div></li>
+    </ul>
+    <p class="g-end y-end"><a class="btn" href="../reading/#choice">2つで迷ったら「二択」</a> <a class="btn btn-sub" href="../tarot/">今日の1枚を引く</a></p>
+  </section>
+</main>
+<aside class="more-f" aria-labelledby="moreF">
+  <h2 id="moreF">ほかの占い</h2>
+    <div class="m-rows">
+      <a class="m-row" href="../reading/#choice"><img src="../img/cards/06.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>二択</b><small>どちらにするか迷ったとき（5枚）</small></span></a>
+      <a class="m-row" href="../tarot/"><img src="../img/cards/00.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>今日の1枚</b><small>いまのきみへ、猫からひと言</small></span></a>
+      <a class="m-row" href="../horoscope/"><img src="../img/cards/18.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>12星座占い</b><small>今日のランキングと、性格・相性</small></span></a>
+    </div>
+  <p><a href="../#menu">すべての占いを見る →</a></p>
+</aside>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>またいつでも、猫たちに会いにきてね。</p>
+  <p class="note">占いの結果は、日々を楽しむためのヒントです。</p>
+  <p class="note foot-links"><a href="../tarot/">今日の1枚</a> ・ <a href="../yes-no/">イエス・ノー</a> ・ <a href="../reading/">本格占い</a> ・ <a href="../2027/">2027年の運勢</a> ・ <a href="../horoscope/">12星座占い</a> ・ <a href="../horoscope/natal/">ネイタルチャート</a> ・ <a href="../horoscope/transit/">今の運勢</a></p>
+  <p class="note foot-links"><a href="../cards/">カードの意味</a> ・ <a href="../guide/">はじめてのタロット</a> ・ <a href="../cats/">猫たちの紹介</a> ・ <a href="../stamps/">LINEスタンプ</a> ・ <a href="../privacy/">プライバシー</a></p>
+</footer>
+
+<script src="../js/common.js?v=35"></script>
+<script src="../js/cards.js?v=35"></script>
+<script src="../js/one.js?v=35"></script>
+<script src="../js/yesno.js?v=35"></script>
+</body>
+</html>

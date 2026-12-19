@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <meta name="theme-color" content="#1b2542">
-<link rel="stylesheet" href="../../../css/style.css?v=34">
+<link rel="stylesheet" href="../../../css/style.css?v=35">
 </head>
 <body data-root="../../../" data-page="horoscope">
 <canvas id="sky" class="sky" aria-hidden="true"></canvas>
@@ -23,13 +23,14 @@
 <header class="site-head">
   <a class="site-logo" href="../../../">猫タロット</a>
   <nav class="site-nav" aria-label="サイトのメニュー">
-    <a href="../../../tarot/" data-page="tarot">占う</a>
-    <a href="../../../reading/" data-page="reading">本格占い</a>
-    <a href="../../../cats/" data-page="cats">猫たち</a>
-    <a href="../../../stamps/" data-page="stamps">スタンプ</a>
+    <a href="../../../tarot/">タロット</a>
+    <a href="../../../horoscope/" aria-current="true">星占い</a>
+    <a href="../../../cards/">カード<span class="ls-long">の意味</span></a>
+    <a href="../../../cats/">猫たち</a>
     <a class="lang-switch" href="../../../en/horoscope/natal/guide/" hreflang="en" lang="en"><span class="ls-long">English</span><span class="ls-short" aria-hidden="true">EN</span></a>
   </nav>
 </header>
+<nav class="sub-nav" aria-label="関連するページ"><a href="../../../horoscope/">12星座占い</a><a href="../../../horoscope/natal/" aria-current="true">ネイタルチャート</a><a href="../../../horoscope/transit/">今の運勢</a></nav>
 
 <main>
   <nav class="crumbs" aria-label="現在地"><ol>
@@ -231,18 +232,28 @@
     </div>
   </article>
 </main>
+<aside class="more-f" aria-labelledby="moreF">
+  <h2 id="moreF">ほかの占い</h2>
+    <div class="m-rows">
+      <a class="m-row" href="../../../horoscope/transit/"><img src="../../../img/cards/19.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>今の運勢</b><small>いま空にある星が、届けていること</small></span></a>
+      <a class="m-row" href="../../../horoscope/"><img src="../../../img/cards/18.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>12星座占い</b><small>今日のランキングと、性格・相性</small></span></a>
+      <a class="m-row" href="../../../tarot/"><img src="../../../img/cards/00.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>今日の1枚</b><small>いまのきみへ、猫からひと言</small></span></a>
+    </div>
+  <p><a href="../../../#menu">すべての占いを見る →</a></p>
+</aside>
 
 <footer class="footer">
   <div class="ornament small" aria-hidden="true"></div>
   <p>またいつでも、猫たちに会いにきてね。</p>
   <p class="note">占いの結果は、日々を楽しむためのヒントです。</p>
-  <p class="note"><a href="../../../guide/">はじめてのタロット</a> ・ <a href="../../">12星座占い</a> ・ <a href="../../../cards/">カードの意味</a> ・ <a href="../../../privacy/">プライバシーについて</a></p>
+  <p class="note foot-links"><a href="../../../tarot/">今日の1枚</a> ・ <a href="../../../yes-no/">イエス・ノー</a> ・ <a href="../../../reading/">本格占い</a> ・ <a href="../../../2027/">2027年の運勢</a> ・ <a href="../../../horoscope/">12星座占い</a> ・ <a href="../../../horoscope/natal/">ネイタルチャート</a> ・ <a href="../../../horoscope/transit/">今の運勢</a></p>
+  <p class="note foot-links"><a href="../../../cards/">カードの意味</a> ・ <a href="../../../guide/">はじめてのタロット</a> ・ <a href="../../../cats/">猫たちの紹介</a> ・ <a href="../../../stamps/">LINEスタンプ</a> ・ <a href="../../../privacy/">プライバシー</a></p>
 </footer>
 
 <script>window.NATAL = {"signs": [{"id": "aries", "sym": "♈︎", "name": "牡羊座", "el": "fire", "card": 4, "cat": "皇帝（メインクーン）"}, {"id": "taurus", "sym": "♉︎", "name": "牡牛座", "el": "earth", "card": 5, "cat": "教皇（スコティッシュフォールド）"}, {"id": "gemini", "sym": "♊︎", "name": "双子座", "el": "air", "card": 6, "cat": "恋人（ラグドール）"}, {"id": "cancer", "sym": "♋︎", "name": "蟹座", "el": "water", "card": 7, "cat": "戦車（ベンガル）"}, {"id": "leo", "sym": "♌︎", "name": "獅子座", "el": "fire", "card": 8, "cat": "力（茶トラ）"}, {"id": "virgo", "sym": "♍︎", "name": "乙女座", "el": "earth", "card": 9, "cat": "隠者（シャム）"}, {"id": "libra", "sym": "♎︎", "name": "天秤座", "el": "air", "card": 11, "cat": "正義（金の目の白猫）"}, {"id": "scorpio", "sym": "♏︎", "name": "蠍座", "el": "water", "card": 13, "cat": "死神（スフィンクス）"}, {"id": "sagittarius", "sym": "♐︎", "name": "射手座", "el": "fire", "card": 14, "cat": "節制（ソマリ）"}, {"id": "capricorn", "sym": "♑︎", "name": "山羊座", "el": "earth", "card": 15, "cat": "悪魔（デボンレックス）"}, {"id": "aquarius", "sym": "♒︎", "name": "水瓶座", "el": "air", "card": 17, "cat": "星（青い目の白猫）"}, {"id": "pisces", "sym": "♓︎", "name": "魚座", "el": "water", "card": 18, "cat": "月（サビ猫）"}], "bodies": [{"id": "sun", "sym": "☉", "name": "太陽", "mean": "性格の中心・生きる力"}, {"id": "moon", "sym": "☽", "name": "月", "mean": "心の素顔・安心できること"}, {"id": "asc", "sym": "AC", "name": "アセンダント", "mean": "第一印象・ふるまい"}, {"id": "mercury", "sym": "☿", "name": "水星", "mean": "考え方・話し方"}, {"id": "venus", "sym": "♀", "name": "金星", "mean": "愛し方・好きなもの"}, {"id": "mars", "sym": "♂", "name": "火星", "mean": "行動力・情熱"}]};</script>
-<script src="../../../js/common.js?v=34"></script>
-<script src="../../../js/astro.js?v=34"></script>
-<script src="../../../js/natal.js?v=34"></script>
+<script src="../../../js/common.js?v=35"></script>
+<script src="../../../js/astro.js?v=35"></script>
+<script src="../../../js/natal.js?v=35"></script>
 <script>document.getElementById("ngWheel").innerHTML = window.NatalWheel(Astro.chart(Astro.toUTC(2000, 4, 1, 9, 0, "Asia/Tokyo"), 35.69, 139.69));</script>
 <script>document.getElementById("ngWheel2").innerHTML = window.NatalWheel(Astro.chart(Astro.toUTC(1995, 5, 13, 12, 0, "Asia/Tokyo"), 35.69, 139.69));</script>
 </body>

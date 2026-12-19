@@ -107,11 +107,7 @@
     };
   })();
 
-  // ---- 今いるページのメニューに印を付ける ------------------------------------------
-  var here = document.body.dataset.page;
-  document.querySelectorAll(".site-nav a").forEach(function (a) {
-    if (a.dataset.page === here) a.setAttribute("aria-current", "page");
-  });
+  // メニュー・関連ページの帯・ほかの占い・下のリンクは HTML に直接書いてある（tools/web_nav.py が全ページへ入れる）
 
   // ---- アクセス数の計測（Cloudflare Web Analytics） ------------------------------------
   // Cloudflare でサイトを登録したときにもらえる token をここ1か所に入れる。空のあいだは何も送らない。

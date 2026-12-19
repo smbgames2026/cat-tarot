@@ -40,7 +40,7 @@ window.SPREADS = [
     ]
   },
   {
-    id: "horoscope", name: "ホロスコープ", count: 12, ar: "1 / 1", cw: 10.5,
+    id: "horoscope", name: "12ハウス", count: 12, ar: "1 / 1", cw: 10.5,
     lead: "占星術の12のハウスに並べて、暮らしの分野ごとに読む",
     pos: [
       { label: "第1ハウス 自分", note: "性格・第一印象・体" },

@@ -2,79 +2,18 @@
 // 結果の画像はこの端末の中で canvas に描くだけで、どこにも送らない。
 (function () {
   "use strict";
-  var S = window.Site, CARDS = window.CARDS, $ = S.$, T = S.t, esc = S.esc, reduce = S.reduce, BACK = S.BACK;
-  var stage = $("stage"), slots = $("slots"), deckEl = $("deck"), fan = $("fan"), readings = $("readings"), hint = $("hint"), drawBtn = $("drawBtn");
-  var order = [], busy = false, picked = -1, open = false, run = 0;
-
+  var S = window.Site, CARDS = window.CARDS, $ = S.$, T = S.t, esc = S.esc;
   function text(i) {
     var o = {};
     document.querySelectorAll('.y-item[data-i="' + i + '"] [data-f]').forEach(function (el) { o[el.dataset.f] = el.textContent; });
     return o;
   }
 
-  function idle() {
-    stage.className = "stage spread-1 is-idle";
-    deckEl.innerHTML = "";
-    for (var i = 0; i < 7; i++) deckEl.insertAdjacentHTML("beforeend", '<img src="' + BACK + '" alt="" style="--i:' + i + '">');
-  }
-
-  async function shuffle() {
-    if (busy) return;
-    busy = true; picked = -1; open = false; run++;
-    drawBtn.hidden = true;
-    readings.innerHTML = ""; fan.innerHTML = "";
-    slots.innerHTML = '<div class="slot"><div class="slot-place"></div></div>';
-    stage.className = "stage spread-1 is-shuffling";
-    hint.textContent = T("カードを混ぜているよ…", "Shuffling the cards…");
-    order = CARDS.map(function (_, i) { return i; });
-    for (var j = order.length - 1; j > 0; j--) {
-      var k = Math.floor(Math.random() * (j + 1)), t = order[j]; order[j] = order[k]; order[k] = t;
-    }
-    await S.wait(1700);
-    stage.className = "stage spread-1 is-fanned";
-    fan.innerHTML = order.map(function (_, i) {
-      return '<button class="fan-card" style="--t:' + (i / (order.length - 1) - 0.5).toFixed(3) + ";--d:" + (i * 0.025).toFixed(3) + 's" data-k="' + i +
-        '" aria-label="' + T((i + 1) + "枚目のカードを選ぶ", "Choose card " + (i + 1)) + '"><img src="' + BACK + '" alt=""></button>';
-    }).join("");
-    hint.textContent = T("2027年の1枚をえらんでね", "Pick your card for 2027");
-    busy = false;
-  }
-
-  function pick(btn) {
-    if (busy || picked >= 0) return;
-    picked = order[Number(btn.dataset.k)];
-    var c = CARDS[picked], from = btn.getBoundingClientRect();
-    btn.classList.add("is-picked");
-    var place = slots.querySelector(".slot-place");
-    place.innerHTML = '<button class="card" aria-label="' + T("カードをめくる", "Turn over the card") + '"><div class="card-inner">' +
-      '<div class="card-face back"><img src="' + BACK + '" alt=""></div><div class="card-face front"><img src="' + S.cardImg(picked) + '" alt="' +
-      esc(T(c.name + "のカード（" + c.cat + "）", c.name + " card (" + c.cat + ")")) + '"></div></div></button>';
-    var card = place.firstChild, to = card.getBoundingClientRect();
-    if (!reduce) {
-      var dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2);
-      card.animate([{ transform: "translate(" + dx + "px," + dy + "px) scale(" + (from.width / to.width) + ")" }, { transform: "none" }],
-        { duration: 650, easing: "cubic-bezier(.2,.8,.3,1)" });
-    }
-    stage.classList.add("is-chosen");
-    hint.textContent = T("カードをタップしてめくってね", "Tap the card to turn it over");
-  }
-
-  function flip(el) {
-    if (open) return;
-    open = true;
-    var i = picked, my = run;
-    el.classList.add("is-open");
-    el.setAttribute("aria-label", CARDS[i].name);
-    hint.textContent = "";
-    setTimeout(function () { el.classList.add("flash"); S.burst(el); }, reduce ? 0 : 380);
-    setTimeout(function () { show(i, my); }, reduce ? 0 : 900);
-  }
-
-  function show(i, my) {
+  function show(i, rev, current) {
     var c = CARDS[i], t = text(i);
     var labels = T({ work: "仕事・学び", love: "人づきあい・恋", money: "お金・くらし", step: "はじめの一歩" },
       { work: "Work & study", love: "People & love", money: "Money & home", step: "First step" });
-    readings.innerHTML = '<article class="reading y-reading"><p class="r-no">' + c.no + (c.en ? " · " + c.en : "") + " — " + c.name + "</p>" +
+    $("readings").innerHTML = '<article class="reading y-reading"><p class="r-no">' + c.no + (c.en ? " · " + c.en : "") + " — " + c.name + "</p>" +
       "<h2>" + esc(t.theme) + "</h2>" +
       '<p class="r-text">' + esc(t.text) + "</p>" + '<p class="r-cat">— ' + T(c.cat + "より", "from " + c.cat) + "</p>" +
       '<dl class="r-detail">' + ["work", "love", "money", "step"].map(function (k) {
@@ -83,11 +22,8 @@
       '<div class="y-save" id="ySave"></div>' +
       S.shareBlock(T("2027年の運勢は「" + c.name + "」\n" + t.theme + "\n— " + c.cat + "より", "My card for 2027: " + c.name + "\n" + t.theme + "\n— from " + c.cat)) +
       S.stampPromo([i]);
-    drawBtn.textContent = T("もう一度引く", "Draw again");
-    drawBtn.hidden = false;
-    readings.firstElementChild.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    makeImage(i, t).then(function (blob) { if (my === run) saveBox(i, t, blob); })
-      .catch(function () { var b = $("ySave"); if (b && my === run) b.remove(); });   // 画像が作れなくても、占いはそのまま読める
+    makeImage(i, t).then(function (blob) { if (current()) saveBox(i, t, blob); })
+      .catch(function () { var b = $("ySave"); if (b && current()) b.remove(); });   // 画像が作れなくても、占いはそのまま読める
   }
 
   // ---- 結果の画像（1080×1350、SNS の縦長に合う 4:5） ------------------------------------
@@ -161,12 +97,8 @@
     fr.readAsDataURL(blob);
   }
 
-  drawBtn.addEventListener("click", shuffle);
-  deckEl.addEventListener("click", function () { if (stage.classList.contains("is-idle")) shuffle(); });
-  fan.addEventListener("click", function (e) { var b = e.target.closest(".fan-card"); if (b) pick(b); });
-  slots.addEventListener("click", function (e) { var b = e.target.closest(".card"); if (b) flip(b); });
+  window.OneCard({ pickHint: T("2027年の1枚をえらんでね", "Pick your card for 2027"), again: T("もう一度引く", "Draw again"), onShow: show });
   // #star のような住所で来たら、そのカードの文章を開く
   function openHash() { var d = location.hash.length > 1 && $(location.hash.slice(1)); if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); } }
   addEventListener("hashchange", openHash); openHash();
-  idle();
 })();

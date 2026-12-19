@@ -37,11 +37,20 @@
   $("spreads").addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b || busy) return;
-    spread = SPREADS[Number(b.dataset.i)];
-    choose("spreads", Number(b.dataset.i));
+    setSpread(Number(b.dataset.i));
+  });
+  function setSpread(i) {
+    spread = SPREADS[i];
+    choose("spreads", i);
     $("choiceNames").hidden = !spread.choice;
     drawBoard();
-  });
+  }
+  // reading/#celtic のような住所で来たら、その並べ方を選んでおく（トップの一覧から）
+  function fromHash() {
+    var i = SPREADS.findIndex(function (s) { return "#" + s.id === location.hash; });
+    if (i >= 0 && !busy && !picks.length) setSpread(i);
+  }
+  addEventListener("hashchange", fromHash);
 
   // ---- 盤（並べ方の形） -----------------------------------------------------------
   function posLabel(k) {
@@ -302,4 +311,5 @@
   deckEl.addEventListener("click", function () { if (stage.classList.contains("is-idle")) shuffle(); });
 
   reset();
+  fromHash();
 })();

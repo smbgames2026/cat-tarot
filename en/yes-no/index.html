@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yes or No Tarot: Ask the Black Cat (Free, One Card) ― Cat Tarot</title>
+<meta name="description" content="Think of one question, draw a card, and the black cat answers yes, no or not yet. A free yes or no tarot reading, with a list of answers for all 22 cards, upright and reversed.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cat Tarot">
+<meta property="og:title" content="Yes or No Tarot: Ask the Black Cat (Free, One Card) ― Cat Tarot">
+<meta property="og:description" content="Think of one question, draw a card, and the black cat answers yes, no or not yet. A free yes or no tarot reading, with a list of answers for all 22 cards, upright and reversed.">
+<meta property="og:url" content="https://smbgames.net/cat-tarot/en/yes-no/">
+<meta property="og:image" content="https://smbgames.net/cat-tarot/img/ogp_yesno_en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://smbgames.net/cat-tarot/en/yes-no/">
+<link rel="alternate" hreflang="ja" href="https://smbgames.net/cat-tarot/yes-no/">
+<link rel="alternate" hreflang="en" href="https://smbgames.net/cat-tarot/en/yes-no/">
+<link rel="alternate" hreflang="x-default" href="https://smbgames.net/cat-tarot/yes-no/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cat Tarot", "item": "https://smbgames.net/cat-tarot/en/"}, {"@type": "ListItem", "position": 2, "name": "Yes or No Tarot", "item": "https://smbgames.net/cat-tarot/en/yes-no/"}]}</script>
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#1b2542">
+<link rel="stylesheet" href="../../css/style.css?v=35">
+</head>
+<body data-root="../../" data-page="yesno">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+<canvas id="sparks" class="sparks" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="site-logo" href="../">Cat Tarot</a>
+  <nav class="site-nav" aria-label="Site menu">
+    <a href="../tarot/" aria-current="true">Tarot</a>
+    <a href="../horoscope/">Astrology</a>
+    <a href="../cards/">Cards</a>
+    <a href="../cats/">Cats</a>
+    <a class="lang-switch" href="../../yes-no/" hreflang="ja" lang="ja"><span class="ls-long">日本語</span><span class="ls-short" aria-hidden="true">JA</span></a>
+  </nav>
+</header>
+<nav class="sub-nav" aria-label="Related pages"><a href="../tarot/">1 or 3 Cards</a><a href="../yes-no/" aria-current="page">Yes or No</a><a href="../reading/">Grand Reading</a><a href="../2027/">2027</a></nav>
+
+<main>
+  <section class="section">
+    <h1 class="page-title"><span class="h-en" aria-hidden="true">Ask the Black Cat</span>Yes or No Tarot</h1>
+    <p class="section-lead">Think of one thing you'd like to ask the black cat.<br>Draw a card, and she'll tell you yes or no.</p>
+    <p class="yn-tip">Ask something that can be answered with yes or no. For example: &quot;Is it all right to message them this week?&quot;</p>
+    <div class="stage" id="stage">
+      <div class="slots" id="slots" aria-live="polite"></div>
+      <div class="deck" id="deck" aria-hidden="true"></div>
+      <div class="fan" id="fan" role="group" aria-label="Face-down cards"></div>
+    </div>
+    <p class="hint" id="hint"></p>
+    <div class="actions"><button class="btn" id="drawBtn">Shuffle the cards</button></div>
+    <div class="readings" id="readings"></div>
+  </section>
+
+  <section class="section doc">
+    <h2>How to Ask a Good Question</h2>
+    <ul>
+      <li><b>One question at a time.</b> Split "Should I change jobs and move house?" into two readings.</li>
+      <li><b>Add a time.</b> "Is it all right to bring it up this month?" gives you a more useful answer than "Will it work out?"</li>
+      <li><b>Ask the same thing only once a day.</b> If you keep drawing until you like the answer, the first one loses its meaning.</li>
+      <li>For your health, contracts or big money decisions, talk to a professional rather than the cards.</li>
+    </ul>
+    <h2 id="list">Yes or No for All 22 Cards</h2>
+    <p>You can look up cards from your own deck here, too. Readers and books disagree about which cards mean yes or no; this is how Cat Tarot reads them.</p>
+    <ul class="yn-list">
+      <li id="yn-0"><a href="../cards/fool/"><img src="../../img/cards/en/00.webp?v=2" alt="" width="300" height="514" loading="lazy">The Fool</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>Yes. Even half packed, you&#x27;ll have more fun if you set off.</p></div><div class="yn-side" data-side="rev" data-v="n"><span>Reversed</span><b class="yn-v yn-n">No</b><p>Not now. You aren&#x27;t watching your step. Check what you&#x27;ve forgotten, then think again.</p></div></li>
+      <li id="yn-1"><a href="../cards/magician/"><img src="../../img/cards/en/01.webp?v=2" alt="" width="300" height="514" loading="lazy">The Magician</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>My own card! The answer is yes. You have the tools, so just start moving your paws.</p></div><div class="yn-side" data-side="rev" data-v="n"><span>Reversed</span><b class="yn-v yn-n">No</b><p>No. There&#x27;s a bit of show in this. Check for the trick first.</p></div></li>
+      <li id="yn-2"><a href="../cards/high-priestess/"><img src="../../img/cards/en/02.webp?v=2" alt="" width="300" height="514" loading="lazy">The High Priestess</a><div class="yn-side" data-side="up" data-v="w"><span>Upright</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. There&#x27;s one thing you don&#x27;t know. Wait quietly and you&#x27;ll see it.</p></div><div class="yn-side" data-side="rev" data-v="n"><span>Reversed</span><b class="yn-v yn-n">No</b><p>No. You&#x27;ve thought so hard that you can&#x27;t hear how you feel.</p></div></li>
+      <li id="yn-3"><a href="../cards/empress/"><img src="../../img/cards/en/03.webp?v=2" alt="" width="300" height="514" loading="lazy">The Empress</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>Yes. This one grows slowly, so look after it without rushing.</p></div><div class="yn-side" data-side="rev" data-v="w"><span>Reversed</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. Are you just too comfortable? Stand up first, then think.</p></div></li>
+      <li id="yn-4"><a href="../cards/emperor/"><img src="../../img/cards/en/04.webp?v=2" alt="" width="300" height="514" loading="lazy">The Emperor</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>Yes, as long as you&#x27;ll see it through. If you&#x27;re ready for that, you&#x27;ll be fine.</p></div><div class="yn-side" data-side="rev" data-v="n"><span>Reversed</span><b class="yn-v yn-n">No</b><p>No. You&#x27;re trying too hard to settle it alone. Ask someone&#x27;s opinion.</p></div></li>
+      <li id="yn-5"><a href="../cards/hierophant/"><img src="../../img/cards/en/05.webp?v=2" alt="" width="300" height="514" loading="lazy">The Hierophant</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>Yes. An old friend or someone with experience will be on your side.</p></div><div class="yn-side" data-side="rev" data-v="w"><span>Reversed</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. Write down what you should do and what you want to do, separately.</p></div></li>
+      <li id="yn-6"><a href="../cards/lovers/"><img src="../../img/cards/en/06.webp?v=2" alt="" width="300" height="514" loading="lazy">The Lovers</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>Yes. It looks as if your heart has already chosen.</p></div><div class="yn-side" data-side="rev" data-v="n"><span>Reversed</span><b class="yn-v yn-n">No</b><p>Not now. Your feelings have crossed paths. Talk first.</p></div></li>
+      <li id="yn-7"><a href="../cards/chariot/"><img src="../../img/cards/en/07.webp?v=2" alt="" width="300" height="514" loading="lazy">The Chariot</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>A clear yes. If you&#x27;re going to move, move soon.</p></div><div class="yn-side" data-side="rev" data-v="n"><span>Reversed</span><b class="yn-v yn-n">No</b><p>No. You&#x27;re running on speed alone. Choose where you&#x27;re going first.</p></div></li>
+      <li id="yn-8"><a href="../cards/strength/"><img src="../../img/cards/en/08.webp?v=2" alt="" width="300" height="514" loading="lazy">Strength</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>Yes. It takes time, but gentle persistence will move it along.</p></div><div class="yn-side" data-side="rev" data-v="w"><span>Reversed</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. You may just be tired today. Think again on a better day.</p></div></li>
+      <li id="yn-9"><a href="../cards/hermit/"><img src="../../img/cards/en/09.webp?v=2" alt="" width="300" height="514" loading="lazy">The Hermit</a><div class="yn-side" data-side="up" data-v="w"><span>Upright</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. You need a little more quiet time alone with this.</p></div><div class="yn-side" data-side="rev" data-v="n"><span>Reversed</span><b class="yn-v yn-n">No</b><p>No. No good answer comes while you carry it alone. Talk to someone.</p></div></li>
+      <li id="yn-10"><a href="../cards/wheel-of-fortune/"><img src="../../img/cards/en/10.webp?v=2" alt="" width="300" height="514" loading="lazy">Wheel of Fortune</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>Yes! The wind is turning your way. Catch this chance.</p></div><div class="yn-side" data-side="rev" data-v="w"><span>Reversed</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. The timing is a little off, that&#x27;s all. The tide will turn before long.</p></div></li>
+      <li id="yn-11"><a href="../cards/justice/"><img src="../../img/cards/en/11.webp?v=2" alt="" width="300" height="514" loading="lazy">Justice</a><div class="yn-side" data-side="up" data-v="w"><span>Upright</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. List as many drawbacks as benefits. Look fairly and you&#x27;ll find the answer yourself.</p></div><div class="yn-side" data-side="rev" data-v="n"><span>Reversed</span><b class="yn-v yn-n">No</b><p>No. Are you making excuses to yourself? If something bothers you, leave it.</p></div></li>
+      <li id="yn-12"><a href="../cards/hanged-man/"><img src="../../img/cards/en/12.webp?v=2" alt="" width="300" height="514" loading="lazy">The Hanged Man</a><div class="yn-side" data-side="up" data-v="w"><span>Upright</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. Staying still is best for now. Another way of seeing it will come.</p></div><div class="yn-side" data-side="rev" data-v="n"><span>Reversed</span><b class="yn-v yn-n">No</b><p>No. More endurance won&#x27;t bring much. You&#x27;re allowed to climb down.</p></div></li>
+      <li id="yn-13"><a href="../cards/death/"><img src="../../img/cards/en/13.webp?v=2" alt="" width="300" height="514" loading="lazy">Death</a><div class="yn-side" data-side="up" data-v="n"><span>Upright</span><b class="yn-v yn-n">No</b><p>No. This matter is reaching its end. But something new will come into the space it leaves.</p></div><div class="yn-side" data-side="rev" data-v="w"><span>Reversed</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. There&#x27;s something you haven&#x27;t let go of. Tidy that up first.</p></div></li>
+      <li id="yn-14"><a href="../cards/temperance/"><img src="../../img/cards/en/14.webp?v=2" alt="" width="300" height="514" loading="lazy">Temperance</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>Yes, in moderation. The trick is to blend it in a little at a time.</p></div><div class="yn-side" data-side="rev" data-v="n"><span>Reversed</span><b class="yn-v yn-n">No</b><p>Not now. You&#x27;re tired and out of balance. Rest first.</p></div></li>
+      <li id="yn-15"><a href="../cards/devil/"><img src="../../img/cards/en/15.webp?v=2" alt="" width="300" height="514" loading="lazy">The Devil</a><div class="yn-side" data-side="up" data-v="n"><span>Upright</span><b class="yn-v yn-n">No</b><p>No. &quot;Just a little&quot; could become hard to get out of.</p></div><div class="yn-side" data-side="rev" data-v="y"><span>Reversed</span><b class="yn-v yn-y">Yes</b><p>Yes. If this is about breaking free of something, now is the time.</p></div></li>
+      <li id="yn-16"><a href="../cards/tower/"><img src="../../img/cards/en/16.webp?v=2" alt="" width="300" height="514" loading="lazy">The Tower</a><div class="yn-side" data-side="up" data-v="n"><span>Upright</span><b class="yn-v yn-n">No</b><p>No. The ground is shaking. Prepare for sudden changes for now.</p></div><div class="yn-side" data-side="rev" data-v="w"><span>Reversed</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. You&#x27;ve noticed something slightly off, haven&#x27;t you? Look into it first.</p></div></li>
+      <li id="yn-17"><a href="../cards/star/"><img src="../../img/cards/en/17.webp?v=2" alt="" width="300" height="514" loading="lazy">The Star</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>Yes. It may not be right away, but your wish lies in that direction.</p></div><div class="yn-side" data-side="rev" data-v="w"><span>Reversed</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. You may have only lost confidence. Sleep on it.</p></div></li>
+      <li id="yn-18"><a href="../cards/moon/"><img src="../../img/cards/en/18.webp?v=2" alt="" width="300" height="514" loading="lazy">The Moon</a><div class="yn-side" data-side="up" data-v="w"><span>Upright</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. It&#x27;s like a road at night, and shapes aren&#x27;t clear. Wait until it&#x27;s light.</p></div><div class="yn-side" data-side="rev" data-v="y"><span>Reversed</span><b class="yn-v yn-y">Yes</b><p>Yes. The mist is clearing. It isn&#x27;t as bad as you feared.</p></div></li>
+      <li id="yn-19"><a href="../cards/sun/"><img src="../../img/cards/en/19.webp?v=2" alt="" width="300" height="514" loading="lazy">The Sun</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>A dazzling yes! Go ahead with your head held high.</p></div><div class="yn-side" data-side="rev" data-v="w"><span>Reversed</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. It isn&#x27;t bad, but today is a little cloudy. There&#x27;s time once your energy is back.</p></div></li>
+      <li id="yn-20"><a href="../cards/judgement/"><img src="../../img/cards/en/20.webp?v=2" alt="" width="300" height="514" loading="lazy">Judgement</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>Yes, all the more if you once gave up on it. Raise your paw again.</p></div><div class="yn-side" data-side="rev" data-v="n"><span>Reversed</span><b class="yn-v yn-n">No</b><p>Not now. Your heart hasn&#x27;t caught up. Reply, and ask for some time.</p></div></li>
+      <li id="yn-21"><a href="../cards/world/"><img src="../../img/cards/en/21.webp?v=2" alt="" width="300" height="514" loading="lazy">The World</a><div class="yn-side" data-side="up" data-v="y"><span>Upright</span><b class="yn-v yn-y">Yes</b><p>Yes. This one will come together nicely. Go ahead with an easy mind.</p></div><div class="yn-side" data-side="rev" data-v="w"><span>Reversed</span><b class="yn-v yn-w">Not yet</b><p>Don&#x27;t decide yet. You&#x27;re almost there. Finish what&#x27;s left and the answer turns to yes.</p></div></li>
+    </ul>
+    <p class="g-end y-end"><a class="btn" href="../reading/#choice">Torn between two? Try Two Choices</a> <a class="btn btn-sub" href="../tarot/">Draw today&#x27;s card</a></p>
+  </section>
+</main>
+<aside class="more-f" aria-labelledby="moreF">
+  <h2 id="moreF">More Readings</h2>
+    <div class="m-rows">
+      <a class="m-row" href="../reading/#choice"><img src="../../img/cards/en/06.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>Two Choices</b><small>When you&#x27;re torn between two (5 cards)</small></span></a>
+      <a class="m-row" href="../tarot/"><img src="../../img/cards/en/00.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>Card of the Day</b><small>A word from the cats for you now</small></span></a>
+      <a class="m-row" href="../horoscope/"><img src="../../img/cards/en/18.webp?v=2" alt="" width="300" height="514" loading="lazy"><span><b>Zodiac Horoscope</b><small>Daily ranking, personality and compatibility</small></span></a>
+    </div>
+  <p><a href="../#menu">See every reading →</a></p>
+</aside>
+
+<footer class="footer">
+  <div class="ornament small" aria-hidden="true"></div>
+  <p>Come back and visit the cats anytime.</p>
+  <p class="note">Tarot readings are hints for enjoying your days.</p>
+  <p class="note foot-links"><a href="../tarot/">Card of the Day</a> · <a href="../yes-no/">Yes or No</a> · <a href="../reading/">Grand Reading</a> · <a href="../2027/">Your 2027</a> · <a href="../horoscope/">Zodiac Horoscope</a> · <a href="../horoscope/natal/">Natal Chart</a> · <a href="../horoscope/transit/">Your Transits</a></p>
+  <p class="note foot-links"><a href="../cards/">Card Meanings</a> · <a href="../guide/">Beginner&#x27;s Guide</a> · <a href="../cats/">Meet the Cats</a> · <a href="../stamps/">LINE Stickers</a> · <a href="../privacy/">Privacy</a></p>
+</footer>
+
+<script src="../../js/common.js?v=35"></script>
+<script src="../../js/en/cards.js?v=35"></script>
+<script src="../../js/one.js?v=35"></script>
+<script src="../../js/yesno.js?v=35"></script>
+</body>
+</html>

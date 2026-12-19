@@ -182,5 +182,8 @@
   });
   deckEl.addEventListener("click", function () { if (stage.classList.contains("is-idle")) shuffle(); });
 
-  reset();
+  // tarot/#three で来たら、3枚引きを選んでおく
+  function fromHash() { setMode(location.hash === "#three" ? 3 : 1); }
+  addEventListener("hashchange", fromHash);
+  fromHash();
 })();
