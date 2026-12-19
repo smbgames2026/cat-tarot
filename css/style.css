@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Kaisei Decol";
-  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=33") format("woff");
+  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=34") format("woff");
   font-weight: 700;
   font-display: swap;
 }
@@ -1053,3 +1053,30 @@ text.nw-tr { stroke: none; }
 }
 .lead-link-wrap { text-align: center; margin: -12px 0 20px; }
 .r-more { text-align: right; margin: 8px 0 0; font-size: 14px; } .r-more a, .p-text .r-more a { color: var(--gold); }
+
+/* ---- 2027年の運勢（2026-12-19） ---- */
+.y-reading { text-align: center; scroll-margin-top: 14px; }
+.y-reading h2 { margin: 4px 0 10px; font-size: clamp(20px, 5.6vw, 30px); letter-spacing: .03em; line-height: 1.5; word-break: auto-phrase; text-wrap: balance; }
+.y-reading .r-text, .y-reading .r-detail { text-align: left; }
+.y-save { text-align: center; padding: 10px 0 0; }
+.y-save img { width: min(320px, 78vw); height: auto; margin: 0 auto 14px; border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
+.y-save .note { font-size: 13px; opacity: .75; margin: 8px 0 0; }
+.y-dl { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1a2238; border-color: var(--gold); }
+.y-dl:hover { background: var(--gold-hi); }
+.y-item { border-bottom: 1px solid rgba(222, 184, 110, .25); padding: 10px 2px; scroll-margin-top: 16px; }
+.y-item summary { display: flex; align-items: center; gap: 14px; cursor: pointer; list-style: none; }
+.y-item summary::-webkit-details-marker { display: none; }
+.y-item summary::after { content: "＋"; margin-left: auto; color: var(--gold); }
+.y-item[open] summary::after { content: "−"; }
+.y-item summary img { width: 44px; height: auto; border-radius: 4px; flex: none; }
+.y-item summary b { display: block; font-family: var(--display); color: var(--gold); font-size: 17px; line-height: 1.5; }
+.y-item summary i { display: block; font-style: normal; font-size: 14.5px; line-height: 1.5; }
+.y-end { text-align: center; margin-top: 30px; }
+.year-banner {
+  display: block; max-width: 560px; margin: 0 auto 34px; padding: 14px 18px; text-align: center; text-decoration: none; color: var(--cream);
+  border: 1px solid var(--gold); border-radius: 14px; background: linear-gradient(180deg, rgba(36, 48, 85, .95), rgba(20, 28, 50, .95));
+  transition: box-shadow .2s, transform .2s;
+}
+.year-banner:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(222, 184, 110, .35); }
+.year-banner b { display: block; font-family: var(--display); font-size: 22px; line-height: 1.5; color: var(--gold-hi); }
+.year-banner small { font-size: 14px; }

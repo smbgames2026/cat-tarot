@@ -408,4 +408,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://smbgames.net/cat-tarot/en/cards/world/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames.net/cat-tarot/cards/world/"/>
   </url>
+  <url>
+    <loc>https://smbgames.net/cat-tarot/2027/</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames.net/cat-tarot/2027/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smbgames.net/cat-tarot/en/2027/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames.net/cat-tarot/2027/"/>
+  </url>
+  <url>
+    <loc>https://smbgames.net/cat-tarot/en/2027/</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://smbgames.net/cat-tarot/2027/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smbgames.net/cat-tarot/en/2027/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames.net/cat-tarot/2027/"/>
+  </url>
 </urlset>
