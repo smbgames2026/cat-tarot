@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Kaisei Decol";
-  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=35") format("woff");
+  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=36") format("woff");
   font-weight: 700;
   font-display: swap;
 }
@@ -1136,3 +1136,12 @@ text.nw-tr { stroke: none; }
   .yn-list li { grid-template-columns: 70px 1fr; }
   .yn-list li > a { grid-row: span 2; }
 }
+
+/* ---- カードの意味：恋愛・相手の気持ち・仕事（2026-12-19） ---- */
+.cd-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 26px 0 0; }
+.cd-toc a { text-decoration: none; font-size: 14px; line-height: 1.6; padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(222, 184, 110, .45); }
+.cd-toc a:hover { background: rgba(222, 184, 110, .14); }
+.cd-sec { scroll-margin-top: 12px; }
+.cd-topic h3 { font-family: var(--display); font-size: 16px; color: var(--gold); margin: 18px 0 2px; }
+.cd-topic h3 + p { margin: 0; line-height: 1.95; }
+.cd-topic .yn-v { font-size: 19px; margin-left: 12px; }
