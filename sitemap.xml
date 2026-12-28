@@ -432,4 +432,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://smbgames.net/cat-tarot/en/yes-no/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://smbgames.net/cat-tarot/yes-no/"/>
   </url>
+  <url>
+    <loc>https://smbgames.net/cat-tarot/room/</loc><lastmod>2026-12-28</lastmod>
+  </url>
 </urlset>

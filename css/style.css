@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Kaisei Decol";
-  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=36") format("woff");
+  src: url("../fonts/KaiseiDecol-Bold-sub.woff?v=37") format("woff");
   font-weight: 700;
   font-display: swap;
 }
@@ -1145,3 +1145,16 @@ text.nw-tr { stroke: none; }
 .cd-topic h3 { font-family: var(--display); font-size: 16px; color: var(--gold); margin: 18px 0 2px; }
 .cd-topic h3 + p { margin: 0; line-height: 1.95; }
 .cd-topic .yn-v { font-size: 19px; margin-left: 12px; }
+
+/* 謎解き「占い師の部屋」の入口（2026-12-20） */
+.room-banner { position: relative; display: block; width: min(100%, 720px); margin: 40px auto 0; border-radius: 14px; overflow: hidden; color: var(--cream); text-decoration: none; box-shadow: 0 0 0 1px rgba(222, 184, 110, .5), 0 12px 30px rgba(0, 0, 0, .4); transition: transform .25s, box-shadow .25s; }
+.room-banner:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--gold), 0 14px 34px rgba(0, 0, 0, .5), 0 0 26px rgba(222, 184, 110, .35); }
+.room-banner img { display: block; width: 100%; height: auto; }
+.room-banner span { position: absolute; inset: 0 44% 0 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 0 0 26px; text-shadow: 0 1px 6px #000, 0 0 16px #000; }
+.room-banner b { font-family: var(--display); font-size: 21px; line-height: 1.5; color: var(--gold); text-wrap: balance; }
+.room-banner small { font-size: 13.5px; line-height: 1.7; }
+@media (max-width: 560px) {
+  .room-banner span { position: static; padding: 12px 16px 14px; background: rgba(13, 19, 40, .92); text-shadow: none; }
+  .room-banner b { font-size: 17px; }
+}
+main:not(.section) > .room-banner { width: min(100% - 32px, 720px); margin-bottom: 10px; }
