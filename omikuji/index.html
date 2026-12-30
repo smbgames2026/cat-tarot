@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>猫の初みくじ（1月1日〜3日）― 猫タロット</title>
+<meta name="description" content="三が日だけ引ける、猫のおみくじ。箱をふると、お正月の猫が今日の運勢を届けます。無料、1日1回。結果は画像で保存できます。">
+<link rel="canonical" href="https://smbgames.net/cat-tarot/omikuji/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="猫タロット">
+<meta property="og:title" content="猫の初みくじ（1月1日〜3日）">
+<meta property="og:description" content="三が日だけ引ける、猫のおみくじ。1日1回、無料です。">
+<meta property="og:url" content="https://smbgames.net/cat-tarot/omikuji/">
+<meta property="og:image" content="https://smbgames.net/cat-tarot/img/ogp_omikuji.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#0f1a33">
+<style>
+@font-face{font-family:KD;src:url(kaisei.woff?v=1) format("woff");font-display:swap}
+:root{--navy:#0f1a33;--gold:#deb86e;--hi:#ffecb2;--red:#b23a2c;--paper:#fbf4e4;--ink:#2a2436}
+*{box-sizing:border-box;margin:0}
+html{background:var(--navy);-webkit-text-size-adjust:100%}
+body{font-family:KD,"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--hi);min-height:100svh;line-height:1.75;overflow-x:hidden}
+button,a{font:inherit;touch-action:manipulation}
+#room{position:relative;height:100svh;min-height:520px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#2b3a63,var(--navy) 70%)}
+.stage{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;aspect-ratio:832/1216;max-width:none;background:url(bg.webp?v=1) center/100% 100%;container-type:size}
+h1{position:absolute;left:0;right:0;top:18.2cqh;text-align:center;font-weight:400;font-size:5.1cqh;line-height:1.2;color:#1a2140;letter-spacing:.06em}
+h1 small{display:block;font-size:.36em;letter-spacing:.16em;margin-bottom:.35em}
+.box{position:absolute;left:50%;bottom:15.5cqh;height:38cqh;aspect-ratio:0.6678;margin-left:calc(38cqh*0.6678/-2);border:0;background:none;padding:0;cursor:pointer;transform-origin:50% 90%}
+.box>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1.4cqh 1.2cqh #0a122899)}
+.hole{position:absolute;left:50%;bottom:91.6%;width:7.6%;height:46%;margin-left:-3.8%;overflow:hidden}
+.stick{position:absolute;inset:4% 0 0;transform:translateY(100%);background:linear-gradient(90deg,#b98a4e,#f0d6a0 40%,#cfa565);border-radius:3px 3px 0 0;border-top:1.5cqh solid var(--red);color:#5b2a1c;font-size:2.1cqh;line-height:1;writing-mode:vertical-rl;display:flex;align-items:center;padding-top:1cqh;white-space:nowrap}
+.box:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #7fb4ff;outline-offset:3px}
+.go{position:absolute;left:0;right:0;bottom:5.6cqh;text-align:center}
+.btn{display:inline-block;border:1px solid var(--gold);border-radius:99px;background:#17224280;background:#172242;color:var(--hi);padding:.6em 1.7em;font-size:1rem;text-decoration:none;cursor:pointer;min-height:44px}
+.btn:hover{background:#26345f}
+.btn.main{background:var(--red);border-color:#e9b98a;color:#fff6e2}.btn.main:hover{background:#c74a3a}
+.shake .box{animation:sh .16s linear 9 alternate}
+@keyframes sh{0%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(2deg) translateY(-2.4cqh)}100%{transform:rotate(8deg) translateY(0)}}
+.out .stick{transform:none;transition:transform .7s cubic-bezier(.2,1.25,.5,1)}
+.shake .go,.out .go{visibility:hidden}
+#paper{display:none;padding:26px 14px 48px;min-height:100svh;background:radial-gradient(circle at 50% 0,#2b3a63,var(--navy) 60%)}
+.got #room{display:none}.got #paper{display:block}
+.slip{max-width:430px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:6px;padding:20px 20px 22px;position:relative;box-shadow:0 10px 34px #0009;outline:1px solid #c9a05c;outline-offset:-9px;animation:un .8s cubic-bezier(.2,.8,.3,1) both}
+@keyframes un{from{clip-path:inset(0 0 100% 0);transform:translateY(-14px)}to{clip-path:inset(-40px -40px -60px -40px);transform:none}}
+.no{text-align:center;font-size:.86rem;letter-spacing:.14em;color:#7a5a2c;padding-top:4px}
+.luck{text-align:center;font-weight:400;font-size:3.5rem;line-height:1.15;color:var(--red);letter-spacing:.12em;text-indent:.12em;margin:.02em 0 .16em}
+.pic{display:block;width:100%;aspect-ratio:7/9;object-fit:cover;border-radius:4px;background:#1b2542}
+.say{margin:14px 4px 10px;font-size:1.1rem;line-height:1.8;text-align:left;text-wrap:pretty}
+.say b{display:block;font-weight:400;font-size:.84rem;color:#7a5a2c}
+dl{border-top:1px solid #d9bf8c;margin:0 4px}
+dl div{display:grid;grid-template-columns:5.4em 1fr;gap:.6em;padding:8px 0;border-bottom:1px solid #e7d6b1;font-size:.95rem;line-height:1.6}
+dt{color:var(--red)}dd{margin:0;word-break:auto-phrase;text-wrap:pretty}
+.lucky{text-align:center;margin-top:12px}.lucky span{color:var(--red);margin-right:.7em}
+.acts{max-width:430px;margin:22px auto 0;display:grid;gap:11px;text-align:center}
+.note{font-size:.92rem;color:#e6d8b4}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+#shut{display:none;min-height:100svh;padding:24px;place-items:center;text-align:center;background:linear-gradient(#0f1a33b3,#0f1a33e6),url(bg.webp?v=1) center/cover}
+.shut #room,.shut #paper{display:none}.shut #shut{display:grid}
+#shut p{font-size:1.3rem;margin-bottom:1.2em}
+#dev{position:fixed;left:0;right:0;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:5px;background:#000b;font:12px sans-serif}
+.t #paper{padding-top:52px}#dev button{font:12px sans-serif;padding:6px 9px;border:1px solid #999;border-radius:4px;background:#222;color:#fff}#dev button.on{background:#b23a2c}
+@media(min-width:860px){.slip{max-width:860px;display:grid;grid-template-columns:380px 1fr;column-gap:28px;padding:30px 34px}.slip .pic{grid-row:1/7;height:100%;aspect-ratio:auto;min-height:480px}.say{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.shake .box,.slip{animation:none}.out .stick{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="room" aria-label="おみくじ箱">
+  <div class="stage">
+    <h1><small>一月一日から三日まで</small>猫の初みくじ</h1>
+    <button class="box" type="button" aria-label="おみくじ箱をふる"><img src="box.webp?v=1" alt=""><span class="hole" aria-hidden="true"><span class="stick"></span></span></button>
+    <div class="go"><button class="btn main" type="button">箱をふる</button></div>
+  </div>
+</section>
+<section id="paper" aria-live="polite"></section>
+<section id="shut"><div><p></p><div class="links"><a class="btn" href="../2027/">2027年の運勢</a><a class="btn" href="../tarot/">今日の1枚</a></div></div></section>
+</main>
+<script>
+const DATA=[["maneki","大吉","三毛猫","鈴をつけて、待っていたの。いいことは、もうそこまで来ているわ。",["声に出して言うと、手伝ってくれる人が見つかる。","新しく始めるなら今。最初の一歩は小さくていい。","久しぶりの人から便りあり。返事は早めに。","入ってくる年。使い道を先に決めておくと残る。","思ったより近くにある。棚の上を見て。"],"五円玉"],["sunrise","大吉","アビシニアン","おはよう！ 朝いちばんの光は、早起きした人のものだよ。",["日の当たるほうへ進めば、道はひらける。","午前中がはかどる。大事なことは朝に回す。","明るいあいさつが、いちばんの贈りもの。","派手に増えなくても、減らない工夫がうまくいく。","明るい時間に探せば、すぐ出てくる。"],"朝の散歩"],["sheep","吉","灰色の猫","今年は羊さんの年だね。ぼくもいっしょに、のんびり歩くよ。",["あせらず歩けば、春のころに形が見えてくる。","ひとりで抱えず、仲間と分けると早く進む。","聞き役にまわると、相手がよく笑う。","あたたかいものに使うお金は、むだにならない。","人に話しているうちに、場所を思い出す。"],"毛糸のもの"],["tsubaki","吉","白猫","雪の中でも、椿は咲く。背すじをのばして、待つといい。",["まっすぐな願いほど、遠回りしない。","約束の時間を守ると、信用がひとつ増える。","正直に言ったほうが、あとが楽になる。","書きとめるだけで、出ていくお金が減る。","元の場所に戻す習慣が、いちばんの近道。"],"赤い花"],["fan","中吉","黒猫","扇は、開くときがいちばん楽しいの。隠している特技、そろそろ見せたら？",["やってみせると、かなう日が近づく。","得意なことを人に教えると、自分ものびる。","少し大げさにほめるくらいで、ちょうどいい。","道具に使うなら吉。迷ったら一晩おいて。","もう一度、カバンの底を。"],"扇子"],["mochi","小吉","茶トラ","おもち、もうひとつ食べる？ よくかんで、ゆっくりね。",["ねばり強さで勝つ。途中の休けいは多めに。","量より、続けること。毎日少しずつで十分。","いっしょに食べると、話がまとまる。","食べものに使いすぎやすい。それも正月のうち。","台所のあたりに気配あり。"],"おもち"],["dream","末吉","サビ猫","……むにゃ。いい夢を見ている途中なの。続きは、これから。",["今は種の時期。あとから大きく育つ。","急ぎの用でなければ、明日でもいい。","返事が遅くても、気にしないで大丈夫。","大きな買いものは、よく寝てから。","忘れたころに、ひょっこり出てくる。"],"昼寝"]],ITEMS=["願いごと","仕事・勉強","人づきあい","お金","探しもの"],IMG=["maneki.webp?v=1","sunrise.webp?v=1","sheep.webp?v=1","tsubaki.webp?v=1","fan.webp?v=1","mochi.webp?v=1","dream.webp?v=1"],FROM="2027-01-01",TO="2027-01-03",KEY="cat_hatsumikuji";
+const $=q=>document.querySelector(q),B=document.body,KAN="一二三四五六七";
+const LOCAL=["","localhost","127.0.0.1"].includes(location.hostname);
+let fake=LOCAL?FROM:null,busy=false,mem={};
+const today=()=>fake||new Date(Date.now()+324e5).toISOString().slice(0,10); // 日本時間の日付
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return mem}};
+const save=o=>{mem=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+const jp=d=>`令和九年 一月${KAN[+d.slice(8)-1]}日`;
+function draw(){ // その日の1回目だけ引く。前の日と同じ猫は出さない
+  const o=load(),d=today();if(DATA[o[d]])return o[d];
+  const used=Object.values(o),left=DATA.map((_,i)=>i).filter(i=>!used.includes(i));
+  o[d]=left[crypto.getRandomValues(new Uint32Array(1))[0]%left.length];save(o);return o[d]}
+function show(i){
+  const f=DATA[i],d=today(),last=d>=TO;
+  $("#paper").innerHTML=`<article class="slip"><img class="pic" src="${IMG[i]}" alt="${f[2]}の絵"><p class="no">第${KAN[i]}番　${jp(d)}</p><h2 class="luck">${f[1]}</h2><p class="say"><b>${f[2]}</b>「${f[3]}」</p><dl>${ITEMS.map((t,k)=>`<div><dt>${t}</dt><dd>${f[4][k]}</dd></div>`).join("")}</dl><p class="lucky"><span>縁起もの</span>${f[5]}</p></article>
+<div class="acts"><div><button class="btn main" type="button" id="save">画像で保存する</button></div><p class="note">${last?"今年のおみくじは、今日でおしまいです。":"おみくじは1日1回。<br>明日は、別の猫が待っています。"}</p><div class="links"><a class="btn" href="../2027/">2027年の運勢</a><a class="btn" href="../">猫タロットのトップ</a></div></div>`;
+  B.className="got";scrollTo(0,0);$("#save").onclick=()=>pic(i).catch(()=>{$("#save").textContent="保存できませんでした"})}
+const wait=t=>new Promise(r=>setTimeout(r,t));
+async function shake(){
+  if(busy)return;busy=true;const i=draw(),r=$("#room"),im=new Image;im.src=IMG[i];
+  $(".stick").textContent=`第${KAN[i]}番`;r.className="shake";await wait(1450);r.className="out";await wait(1500);
+  await im.decode().catch(()=>{});r.className="";busy=false;show(i)}
+async function pic(i){
+  const f=DATA[i],W=1080,H=1620,c=document.createElement("canvas"),x=c.getContext("2d");c.width=W;c.height=H;
+  await document.fonts.load('40px KD',"猫");const F=s=>x.font=`${s}px KD,serif`;
+  x.fillStyle="#fbf4e4";x.fillRect(0,0,W,H);x.strokeStyle="#c9a05c";x.lineWidth=4;x.strokeRect(26,26,W-52,H-52);x.lineWidth=1.5;x.strokeRect(38,38,W-76,H-76);
+  const im=new Image;im.src=IMG[i];await im.decode();const pw=600,ph=750,sw=im.width,sh=Math.min(im.height,sw*ph/pw);
+  x.drawImage(im,0,(im.height-sh)*.4,sw,sh,(W-pw)/2-150,80,pw,ph);
+  x.textAlign="center";x.fillStyle="#7a5a2c";F(32);const cx=885;x.fillText(`第${KAN[i]}番`,cx,150);
+  x.fillStyle="#b23a2c";F(190);[...f[1]].forEach((t,k)=>x.fillText(t,cx,380+k*215));x.fillStyle="#7a5a2c";F(26);x.fillText(jp(today()),cx,790);
+  const wrap=(t,X,y,w,l)=>{let s="";for(const h of t){if(x.measureText(s+h).width>w&&!"。、」？！".includes(h)){x.fillText(s,X,y);y+=l;s=h}else s+=h}x.fillText(s,X,y);return y};
+  x.textAlign="left";x.fillStyle="#2a2436";F(38);let y=wrap(`「${f[3]}」`,85,905,W-170,58)+48;
+  ITEMS.forEach((t,k)=>{x.strokeStyle="#e0cb9c";x.beginPath();x.moveTo(85,y);x.lineTo(W-85,y);x.stroke();F(31);x.fillStyle="#b23a2c";x.fillText(t,90,y+52);x.fillStyle="#2a2436";y=wrap(f[4][k],285,y+52,W-375,42)+26});
+  x.beginPath();x.moveTo(85,y);x.lineTo(W-85,y);x.stroke();x.textAlign="center";F(34);x.fillStyle="#b23a2c";x.fillText(`縁起もの　${f[5]}`,W/2,y+62);
+  F(26);x.fillStyle="#7a5a2c";x.fillText("猫の初みくじ ・ 猫タロット　smbgames.net/cat-tarot",W/2,H-66);window.__pic=[y+62,H-66];
+  const b=await new Promise(r=>c.toBlob(r,"image/png")),n=`猫の初みくじ_${f[1]}.png`,file=new File([b],n,{type:"image/png"});
+  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name=="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+function start(){
+  const d=today();$("#shut p").innerHTML=d<FROM?"猫の初みくじは、<br>1月1日の0時から引けます。":"三が日のおみくじは、おしまいです。<br>引いてくれて、ありがとう。";
+  B.className="";if(d<FROM||d>TO){B.className="shut";return}
+  const o=load();if(DATA[o[d]])show(o[d])}
+$(".box").onclick=$(".go button").onclick=shake;
+if(LOCAL){const v=document.createElement("div");v.id="dev";v.innerHTML=[["2026-12-31","大みそか"],["2027-01-01","1日"],["2027-01-02","2日"],["2027-01-03","3日"],["2027-01-04","4日"]].map(a=>`<button data-d="${a[0]}">${a[1]}</button>`).join("")+'<button data-r="1">記録を消す</button>';B.append(v);document.documentElement.className="t";
+  const on=()=>v.querySelectorAll("[data-d]").forEach(b=>b.className=b.dataset.d==fake?"on":"");v.onclick=e=>{const t=e.target.dataset;if(t.d)fake=t.d;else if(t.r)save({});else return;on();start()};on()}
+start();
+</script>
+<script>if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var cf=document.createElement('script');cf.type='module';cf.src='https://static.cloudflareinsights.com/beacon.min.js';cf.setAttribute('data-cf-beacon',JSON.stringify({token:'c56fb2d764ad4a008e352bc10e51dcc6'}));document.head.appendChild(cf)}</script>
+</body>
+</html>
